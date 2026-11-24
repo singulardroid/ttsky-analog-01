@@ -1,0 +1,148 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1783618154
+<< psubdiffcont >>
+rect 14 3734 1686 3822
+rect 14 9054 1686 9142
+rect 14 3822 102 9054
+rect 1598 3822 1686 9054
+<< psubdiff >>
+rect 0 3720 1700 3836
+rect 0 9040 1700 9156
+rect 0 3822 116 9054
+rect 1584 3822 1700 9054
+<< metal1 >>
+rect 2 3722 1698 3834
+rect 2 9042 1698 9154
+rect 2 3822 114 9054
+rect 1586 3822 1698 9054
+rect 2916 3828 4412 3940
+rect 2916 8456 4412 8568
+rect 2916 3928 3028 8468
+rect 4300 3928 4412 8468
+<< nsubdiffcont >>
+rect 2928 3840 4400 3928
+rect 2928 8468 4400 8556
+rect 2928 3928 3016 8468
+rect 4312 3928 4400 8468
+<< nsubdiff >>
+rect 2914 3826 4414 3942
+rect 2914 8454 4414 8570
+rect 2914 3928 3030 8468
+rect 4298 3928 4414 8468
+<< nwell >>
+rect 2808 3720 4520 8676
+use D_pd_8x8  D1
+timestamp 1735046874
+transform 1 0 1460 0 1 -800
+box -314 -314 1914 1914
+use D_mom_20f_2667x682  Cg
+timestamp 1730943115
+transform 1 0 0 0 1 1414
+box 0 0 2666 616
+use D_mom_10f_1333x682  Cc
+timestamp 1754157357
+transform 1 0 3187 0 1 1414
+box 0 0 1333 616
+use D_n_4_0p5_m1_g0  x2_Msf
+timestamp 1795550444
+transform 1 0 384 0 1 4470
+box -162 -528 162 528
+use D_n_2_1_m1_g0  x2_Mb
+timestamp 1795550443
+transform 1 0 862 0 1 4270
+box -212 -328 212 328
+use D_n_2_1_m1_g0  x2_Mb1
+timestamp 1795550443
+transform 1 0 434 0 1 5426
+box -212 -328 212 328
+use D_n_2_1_m1_g0  x3_x1_Mn
+timestamp 1795550443
+transform 1 0 962 0 1 5426
+box -212 -328 212 328
+use D_n_2_1_m1_g0  x4_Mdn
+timestamp 1795550443
+transform 1 0 434 0 1 6182
+box -212 -328 212 328
+use D_n_2_1_m1_g0  x5_Moff
+timestamp 1795550443
+transform 1 0 962 0 1 6182
+box -212 -328 212 328
+use D_n_2_1_m1_g0  x5_Mon
+timestamp 1795550443
+transform 1 0 434 0 1 6938
+box -212 -328 212 328
+use D_n_2_0p28_m1_g0  xe_Msw
+timestamp 1795550443
+transform 1 0 890 0 1 6938
+box -140 -328 140 328
+use D_n_1_1_m2_g0  xe_Mk2
+timestamp 1795550443
+transform 1 0 586 0 1 7594
+box -364 -228 364 228
+use D_n_1_1_m1_g0  x3_x1_Mfb
+timestamp 1795550443
+transform 1 0 1266 0 1 7594
+box -212 -228 212 228
+use D_n_1_1_m1_g0  xe_Mks
+timestamp 1795550443
+transform 1 0 434 0 1 8150
+box -212 -228 212 228
+use D_n_1_0p5_m1_g0  xe_Men
+timestamp 1795550442
+transform 1 0 912 0 1 8150
+box -162 -228 162 228
+use D_n_1_0p28_m1_g0  xi1_Mn
+timestamp 1795550442
+transform 1 0 1318 0 1 8150
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xi2_Mn
+timestamp 1795550442
+transform 1 0 362 0 1 8706
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xi3_Mn
+timestamp 1795550442
+transform 1 0 746 0 1 8706
+box -140 -228 140 228
+use D_n_0p42_0p5_m1_g0  x4_Mr
+timestamp 1795550442
+transform 1 0 1152 0 1 8648
+box -162 -170 162 170
+use D_p_2_2_m1_g0  x3_x1_Mp
+timestamp 1795550445
+transform 1 0 3510 0 1 4438
+box -374 -390 374 390
+use D_p_2_2_m1_g0  x4_Mdp
+timestamp 1795550445
+transform 1 0 3510 0 1 5318
+box -374 -390 374 390
+use D_p_2_1_m1_g0  x5_Mpon
+timestamp 1795550444
+transform 1 0 3410 0 1 6198
+box -274 -390 274 390
+use D_p_2_1_m1_g0  x5_Mpoff
+timestamp 1795550444
+transform 1 0 3410 0 1 7078
+box -274 -390 274 390
+use D_p_2_0p28_m1_g0  xi1_Mp
+timestamp 1795550444
+transform 1 0 3990 0 1 7078
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xi2_Mp
+timestamp 1795550444
+transform 1 0 3338 0 1 7958
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xi3_Mp
+timestamp 1795550444
+transform 1 0 3846 0 1 7958
+box -202 -390 202 390
+use D_mom_200f_3911x3719  C1
+timestamp 1731521811
+transform 1 0 0 0 1 9620
+box 0 0 3911 3640
+use D_mom_20f_489x3719  C2
+timestamp 1779842490
+transform 1 0 4128 0 1 9620
+box 0 0 392 3719
+<< end >>

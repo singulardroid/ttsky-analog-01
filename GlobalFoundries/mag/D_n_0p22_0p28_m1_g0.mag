@@ -1,0 +1,56 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1795550442
+<< checkpaint >>
+rect -2144 -2164 2144 2164
+<< pwell >>
+rect -144 -164 144 164
+<< nmos >>
+rect -28 -22 28 22
+<< ndiff >>
+rect -120 23 -48 36
+rect -120 -23 -107 23
+rect -61 22 -48 23
+rect 48 23 120 36
+rect 48 22 61 23
+rect -61 -22 -28 22
+rect 28 -22 61 22
+rect -61 -23 -48 -22
+rect -120 -36 -48 -23
+rect 48 -23 61 -22
+rect 107 -23 120 23
+rect 48 -36 120 -23
+<< ndiffc >>
+rect -107 -23 -61 23
+rect 61 -23 107 23
+<< polysilicon >>
+rect -36 127 36 140
+rect -36 81 -23 127
+rect 23 81 36 127
+rect -36 68 36 81
+rect -28 22 28 68
+rect -28 -68 28 -22
+rect -36 -81 36 -68
+rect -36 -127 -23 -81
+rect 23 -127 36 -81
+rect -36 -140 36 -127
+<< polycontact >>
+rect -23 81 23 127
+rect -23 -127 23 -81
+<< metal1 >>
+rect -66 81 -34 127
+rect 34 81 66 127
+rect -181 -23 -118 23
+rect 118 -23 181 23
+rect -66 -127 -34 -81
+rect 34 -127 66 -81
+rect -34 81 -23 127
+rect 23 81 34 127
+rect -118 -23 -107 23
+rect -61 -23 -50 23
+rect 50 -23 61 23
+rect 107 -23 118 23
+rect -34 -127 -23 -81
+rect 23 -127 34 -81
+<< end >>

@@ -1,0 +1,30 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1735046874
+<< nwell >>
+rect 0 0 1600 1600
+<< nsubdiff >>
+rect 106 1386 1494 1514
+<< nsubdiffcont >>
+rect 120 1400 1480 1500
+<< metal1 >>
+rect 108 1388 1492 1512
+rect -312 -312 1912 -188
+rect -312 1788 1912 1912
+rect -312 -200 -188 1800
+rect 1788 -200 1912 1800
+<< psubdiff >>
+rect -314 -314 1914 -186
+rect -314 1786 1914 1914
+rect -314 -200 -186 1800
+rect 1786 -200 1914 1800
+<< psubdiffcont >>
+rect -300 -300 1900 -200
+rect -300 1800 1900 1900
+rect -300 -200 -200 1800
+rect 1800 -200 1900 1800
+<< labels >>
+flabel metal1 s 120 1400 1480 1500 0 FreeSans 60 0 0 0 K
+flabel metal1 s -300 -300 -200 -200 0 FreeSans 60 0 0 0 A
+<< end >>

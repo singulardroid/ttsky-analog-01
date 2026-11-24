@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="700" version="1.1">
+<style type="text/css">
+.l0{
+ fill: #ffffff;
+  stroke: #ffffff;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l1{
+ fill: #0044ee;
+  stroke: #0044ee;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l2{
+  fill: none;
+  stroke: #aaaaaa;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l3{
+ fill: #222222; fill-opacity: 0.5;
+  stroke: #222222;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l4{
+ fill: #229900;
+  stroke: #229900;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l5{
+ fill: #bb2200;
+  stroke: #bb2200;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l6{
+ fill: #00ccee; fill-opacity: 0.5;
+  stroke: #00ccee;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l7{
+ fill: #ff0000; fill-opacity: 0.5;
+  stroke: #ff0000;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l8{
+ fill: #888800; fill-opacity: 0.5;
+  stroke: #888800;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l9{
+ fill: #00aaaa; fill-opacity: 0.5;
+  stroke: #00aaaa;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l10{
+ fill: #880088;
+  stroke: #880088;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l11{
+ fill: #00ff00; fill-opacity: 0.5;
+  stroke: #00ff00;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l12{
+ fill: #0000cc; fill-opacity: 0.5;
+  stroke: #0000cc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l13{
+ fill: #666600; fill-opacity: 0.5;
+  stroke: #666600;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l14{
+  fill: none;
+  stroke: #557755;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l15{
+ fill: #aa2222; fill-opacity: 0.5;
+  stroke: #aa2222;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l16{
+ fill: #7ccc40; fill-opacity: 0.5;
+  stroke: #7ccc40;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l17{
+  fill: none;
+  stroke: #00ffcc;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l18{
+ fill: #ce0097; fill-opacity: 0.5;
+  stroke: #ce0097;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l19{
+  fill: none;
+  stroke: #d2d46b;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l20{
+  fill: none;
+  stroke: #ef6158;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+.l21{
+  fill: none;
+  stroke: #fdb200;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width: 0.566218;
+}
+text {font-family: Sans-Serif;}
+</style>
+<rect class="l0" x="0" y="0" width="1000" height="700"/>
+<text fill="#229900"  xml:space="preserve" font-size="16.3574" transform="translate(163.1, 14.867)" >tb_photo_emul  -  block 1 testbench, GF180MCU-D</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" transform="translate(58.2453, 531.716)" >pin model: 500 ohm + 5 pF (TT analog path; GF180 numbers not published, SKY130 spec used)</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(238.778, 360.431)" >VDD</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(238.778, 370.917)" >iin</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(255.608, 381.402)" >0</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(481.598, 370.917)" >iout</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(114.582, 326.376) rotate(270)" >VDD</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(112.782, 416.054) rotate(270)" >0</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(193.223, 247.735) rotate(270)" >VDD</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(191.424, 371.073) rotate(270)" >net_i</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(193.223, 326.376) rotate(270)" >net_i</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(191.424, 432.884) rotate(270)" >pad</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(193.223, 405.017) rotate(270)" >pad</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(191.424, 511.525) rotate(270)" >iin</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(271.865, 405.017) rotate(270)" >pad</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(270.065, 494.695) rotate(270)" >0</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(534.003, 378.804) rotate(270)" >iout</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="8.99657" transform="translate(532.203, 468.481) rotate(270)" >0</text>
+<text fill="#0044ee"  xml:space="preserve" font-size="5.45247" transform="translate(114.605, 437.493)" >0</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" transform="translate(341.354, 340.356)" >photo_emul</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(443.588, 340.502)" >x1</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(307.276, 359.376)" >VDD</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(307.276, 369.861)" >IIN</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(307.276, 380.347)" >VSS</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(417.945, 369.861)" >IOUT</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(121.158, 362.128)" >V1</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(121.158, 375.235)" >3.3</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(199.8, 288.074)" >Iin</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(199.8, 294.328)" >dc 1u pulse(1u 10u 1u 1n 1n 5u 10u)</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(197.178, 362.128)" >Vamm</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(171.25, 443.391)" >R1</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(197.178, 448.634)" >500</text>
+<text fill="#666600"  xml:space="preserve" font-size="5.45247" transform="translate(178.971, 436.837)" >1</text>
+<text fill="#666600"  xml:space="preserve" font-size="5.45247" transform="translate(178.971, 459.119)" >2</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(166.15, 451.255)" >m=1</text>
+<text fill="#666600"  xml:space="preserve" font-size="5.45247" transform="translate(260.234, 436.837)" >1</text>
+<text fill="#666600"  xml:space="preserve" font-size="5.45247" transform="translate(260.234, 459.119)" >2</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(275.82, 440.77)" >C1</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(275.82, 447.323)" >5p</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(275.82, 453.876)" >m=1</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(540.579, 414.556)" >Vout</text>
+<text fill="#222222"  xml:space="preserve" font-size="5.45247" transform="translate(540.579, 427.663)" >1.65</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" transform="translate(34.6529, 620.843)" >MODELS</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(39.8956, 643.331)" >.option klu</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(39.8956, 652.712)" >.include $::180MCU_MODELS/design.ngspice</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(39.8956, 662.093)" >.lib $::180MCU_MODELS/sm141064.ngspice typical</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(39.8956, 671.474)" >.lib $::180MCU_MODELS/sm141064.ngspice diode_typical</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(39.8956, 680.855)" >.lib $::180MCU_MODELS/sm141064.ngspice moscap_typical</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" transform="translate(689.998, 17.9263)" >CONTROL</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 40.4141)" >.option savecurrents</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 49.7951)" >.control</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 59.1761)" >save all</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 68.557)" >* 1: Iin 100 nA .. 100 uA at Vout = 1.65 V (mid-rail)</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 77.938)" >dc Iin 100n 100u 100n</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 87.319)" >let ratio = abs(i(vout))/abs(i(vamm))</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 96.6999)" >plot abs(i(vout)) abs(i(vamm)) xlog ylog title 'Iout and Iin vs Iin'</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 106.081)" >plot ratio xlog title 'mirror ratio Iout/Iin (ideal 0.01)'</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 115.462)" >meas dc r_100n find ratio at=100n</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 124.843)" >meas dc r_1u   find ratio at=1u</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 134.224)" >meas dc r_10u  find ratio at=10u</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 143.605)" >meas dc r_99u  find ratio at=99u</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 152.986)" >meas dc vgs_10u find v(iin) at=10u</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 162.367)" >write tb_photo_emul.raw</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 171.748)" >set appendwrite</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 181.129)" >* 2: low end 10 nA .. 1 uA</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 190.51)" >dc Iin 10n 1u 10n</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 199.891)" >let ratio_lo = abs(i(vout))/abs(i(vamm))</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 209.272)" >meas dc r_10n find ratio_lo at=10n</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 218.653)" >write tb_photo_emul.raw</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 228.034)" >* 3: Vout = 0.5 / 1.5 / 2.5 V (where the emulator output sits)</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 237.415)" >dc Iin 100n 100u 100n Vout 0.5 2.5 1.0</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 246.795)" >plot abs(i(vout)) xlog ylog title 'Iout at Vout = 0.5 / 1.5 / 2.5 V'</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 256.176)" >write tb_photo_emul.raw</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 265.557)" >* 4: leakage floor with the input off, 27 and 85 C</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 274.938)" >alter Iin dc=0</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 284.319)" >op</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 293.7)" >print abs(i(vout))</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 303.081)" >option temp=85</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 312.462)" >op</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 321.843)" >print abs(i(vout))</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 331.224)" >option temp=27</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 340.605)" >* 5: transient 1 -&gt; 10 -&gt; 1 uA through the pin model</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 349.986)" >alter Iin dc=1u</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 359.367)" >tran 10n 12u</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 368.748)" >plot v(pad) v(iin) title 'pad and gate node during the step'</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 378.129)" >plot abs(i(vout))*100 abs(i(vamm)) title 'Iin and 100 x Iout'</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 387.51)" >meas tran iout_lo find i(vout) at=0.9u</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 396.891)" >meas tran iout_hi find i(vout) at=5.9u</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 406.272)" >write tb_photo_emul.raw</text>
+<text fill="#222222"  xml:space="preserve" font-size="8.1787" style="font-family:Monospace;" transform="translate(695.24, 415.653)" >.endc</text>
+<path class="l4" d="M294.169 356.522L304.655 356.522"/>
+<path class="l4" d="M294.169 367.008L304.655 367.008"/>
+<path class="l4" d="M294.169 377.493L304.655 377.493"/>
+<path class="l4" d="M440.967 367.008L451.452 367.008"/>
+<path class="l4" style="fill:none;" d="M304.655 346.036L440.967 346.036L440.967 387.979L304.655 387.979L304.655 346.036"/>
+<path class="l4" d="M111.984 355.211L114.605 355.211"/>
+<path class="l4" d="M113.294 353.901L113.294 356.522"/>
+<path class="l4" d="M110.673 351.279L110.673 382.736"/>
+<circle class="l4" cx="110.673" cy="367.008" r="7.86414" style="fill:none;"/>
+<path class="l4" d="M189.314 272.638L189.314 280.502"/>
+<path class="l4" d="M189.314 296.23L189.314 304.094"/>
+<path class="l4" d="M190.625 276.57L193.246 276.57"/>
+<path class="l4" d="M191.936 275.259L191.936 277.881"/>
+<path class="l4" d="M189.314 284.434L189.314 289.677L190.625 289.677L189.314 293.609L188.004 289.677L189.314 289.677L189.314 284.434"/>
+<circle class="l4" cx="189.314" cy="288.366" r="7.86414" style="fill:none;"/>
+<path class="l4" d="M189.314 351.279L189.314 382.736"/>
+<path class="l4" d="M185.382 367.008L189.314 372.25"/>
+<path class="l4" d="M189.314 372.25L193.246 367.008"/>
+<path class="l4" d="M189.314 456.134L189.314 461.377"/>
+<path class="l4" d="M189.314 456.134L193.246 454.824"/>
+<path class="l4" d="M185.382 452.202L193.246 454.824"/>
+<path class="l4" d="M185.382 452.202L193.246 449.581"/>
+<path class="l4" d="M185.382 446.96L193.246 449.581"/>
+<path class="l4" d="M185.382 446.96L193.246 444.338"/>
+<path class="l4" d="M185.382 441.717L193.246 444.338"/>
+<path class="l4" d="M185.382 441.717L193.246 439.095"/>
+<path class="l4" d="M185.382 436.474L193.246 439.095"/>
+<path class="l4" d="M185.382 436.474L189.314 435.163"/>
+<path class="l4" d="M189.314 429.921L189.314 435.163"/>
+<path class="l4" d="M190.625 433.853L193.246 433.853"/>
+<path class="l4" d="M191.936 432.542L191.936 435.163"/>
+<path class="l4" d="M267.956 448.27L267.956 461.377"/>
+<path class="l4" d="M267.956 429.921L267.956 443.027"/>
+<path class="l4" d="M262.713 443.027L273.198 443.027"/>
+<path class="l4" d="M262.713 448.27L273.198 448.27"/>
+<path class="l4" d="M269.266 433.853L271.888 433.853"/>
+<path class="l4" d="M270.577 432.542L270.577 435.163"/>
+<path class="l4" d="M531.404 407.639L534.025 407.639"/>
+<path class="l4" d="M532.715 406.328L532.715 408.95"/>
+<path class="l4" d="M530.093 403.707L530.093 435.163"/>
+<circle class="l4" cx="530.093" cy="419.435" r="7.86414" style="fill:none;"/>
+<path class="l4" d="M110.673 429.921L110.673 436.474"/>
+<path class="l4" d="M108.051 436.474L113.294 436.474"/>
+<path class="l4" d="M110.673 439.095L113.294 436.474"/>
+<path class="l4" d="M108.051 436.474L110.673 439.095"/>
+<path class="l4" d="M32.0315 623.903L68.7308 623.903"/>
+<path class="l4" d="M32.0315 623.903L32.0315 634.388"/>
+<path class="l4" d="M687.376 20.9855L724.075 20.9855"/>
+<path class="l4" d="M687.376 20.9855L687.376 31.471"/>
+<path class="l5" d="M292.859 355.211L295.48 355.211L295.48 357.833L292.859 357.833L292.859 355.211z"/>
+<path class="l5" d="M292.859 365.697L295.48 365.697L295.48 368.318L292.859 368.318L292.859 365.697z"/>
+<path class="l5" d="M292.859 376.182L295.48 376.182L295.48 378.804L292.859 378.804L292.859 376.182z"/>
+<path class="l5" d="M450.141 365.697L452.763 365.697L452.763 368.318L450.141 368.318L450.141 365.697z"/>
+<path class="l5" d="M267.3 355.867L268.611 355.867L268.611 357.177L267.3 357.177L267.3 355.867z"/>
+<path class="l5" d="M267.3 366.352L268.611 366.352L268.611 367.663L267.3 367.663L267.3 366.352z"/>
+<path class="l5" d="M267.3 376.838L268.611 376.838L268.611 378.148L267.3 378.148L267.3 376.838z"/>
+<path class="l5" d="M477.011 366.352L478.321 366.352L478.321 367.663L477.011 367.663L477.011 366.352z"/>
+<path class="l5" d="M109.362 349.969L111.984 349.969L111.984 352.59L109.362 352.59L109.362 349.969z"/>
+<path class="l5" d="M109.362 381.425L111.984 381.425L111.984 384.046L109.362 384.046L109.362 381.425z"/>
+<path class="l5" d="M110.017 329.653L111.328 329.653L111.328 330.964L110.017 330.964L110.017 329.653z"/>
+<path class="l5" d="M110.017 403.051L111.328 403.051L111.328 404.362L110.017 404.362L110.017 403.051z"/>
+<path class="l5" d="M188.004 271.327L190.625 271.327L190.625 273.949L188.004 273.949L188.004 271.327z"/>
+<path class="l5" d="M188.004 302.784L190.625 302.784L190.625 305.405L188.004 305.405L188.004 302.784z"/>
+<path class="l5" d="M188.659 251.011L189.97 251.011L189.97 252.322L188.659 252.322L188.659 251.011z"/>
+<path class="l5" d="M188.659 324.41L189.97 324.41L189.97 325.721L188.659 325.721L188.659 324.41z"/>
+<path class="l5" d="M188.004 349.969L190.625 349.969L190.625 352.59L188.004 352.59L188.004 349.969z"/>
+<path class="l5" d="M188.004 381.425L190.625 381.425L190.625 384.046L188.004 384.046L188.004 381.425z"/>
+<path class="l5" d="M188.659 329.653L189.97 329.653L189.97 330.964L188.659 330.964L188.659 329.653z"/>
+<path class="l5" d="M188.659 403.051L189.97 403.051L189.97 404.362L188.659 404.362L188.659 403.051z"/>
+<path class="l5" d="M188.004 428.61L190.625 428.61L190.625 431.231L188.004 431.231L188.004 428.61z"/>
+<path class="l5" d="M188.004 460.066L190.625 460.066L190.625 462.688L188.004 462.688L188.004 460.066z"/>
+<path class="l5" d="M188.659 408.294L189.97 408.294L189.97 409.605L188.659 409.605L188.659 408.294z"/>
+<path class="l5" d="M188.659 481.693L189.97 481.693L189.97 483.004L188.659 483.004L188.659 481.693z"/>
+<path class="l5" d="M266.645 428.61L269.266 428.61L269.266 431.231L266.645 431.231L266.645 428.61z"/>
+<path class="l5" d="M266.645 460.066L269.266 460.066L269.266 462.688L266.645 462.688L266.645 460.066z"/>
+<path class="l5" d="M267.3 408.294L268.611 408.294L268.611 409.605L267.3 409.605L267.3 408.294z"/>
+<path class="l5" d="M267.3 481.693L268.611 481.693L268.611 483.004L267.3 483.004L267.3 481.693z"/>
+<path class="l5" d="M528.783 402.396L531.404 402.396L531.404 405.017L528.783 405.017L528.783 402.396z"/>
+<path class="l5" d="M528.783 433.853L531.404 433.853L531.404 436.474L528.783 436.474L528.783 433.853z"/>
+<path class="l5" d="M529.438 382.08L530.749 382.08L530.749 383.391L529.438 383.391L529.438 382.08z"/>
+<path class="l5" d="M529.438 455.479L530.749 455.479L530.749 456.79L529.438 456.79L529.438 455.479z"/>
+<path class="l5" d="M109.362 428.61L111.984 428.61L111.984 431.231L109.362 431.231L109.362 428.61z"/>
+<path class="l1" d="M267.956 356.522L294.169 356.522"/>
+<path class="l1" d="M267.956 367.008L294.169 367.008"/>
+<path class="l1" d="M267.956 377.493L294.169 377.493"/>
+<path class="l1" d="M451.452 367.008L477.666 367.008"/>
+<path class="l1" d="M110.673 330.308L110.673 351.279"/>
+<path class="l1" d="M110.673 382.736L110.673 403.707"/>
+<path class="l1" d="M189.314 251.667L189.314 272.638"/>
+<path class="l1" d="M189.314 304.094L189.314 325.065"/>
+<path class="l1" d="M189.314 330.308L189.314 351.279"/>
+<path class="l1" d="M189.314 382.736L189.314 403.707"/>
+<path class="l1" d="M189.314 408.95L189.314 429.921"/>
+<path class="l1" d="M189.314 461.377L189.314 482.348"/>
+<path class="l1" d="M267.956 408.95L267.956 429.921"/>
+<path class="l1" d="M267.956 461.377L267.956 482.348"/>
+<path class="l1" d="M530.093 382.736L530.093 403.707"/>
+<path class="l1" d="M530.093 435.163L530.093 456.134"/>
+</svg>

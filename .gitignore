@@ -13,3 +13,9 @@ xschem/simulation/
 xschem/*.raw
 xschem/*.spice
 xschem/test_ac.*
+_to_delete/
+GlobalFoundries/mag/_chk/
+__pycache__/
+*.ext
+GlobalFoundries/xschem/simulation/
+GlobalFoundries/xschem/logs/

@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAVIS tile 3×3 floorplan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{ /* layout: one column, drawings full width, text held to a reading measure */
+  --bg:#f3f5f7; --panel:#ffffff; --ink:#17212b; --dim:#5d6b79; --line:#c9d1d9;
+  --a:#c23b2e; --b:#2e8a45; --c:#2b6cb8; --accent:#8a5a00; --band:#6b5fa8; --rail:#b9862b; --chan:#0e8a8a;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark;
+  --bg:#12171d; --panel:#1a2129; --ink:#e6ecf2; --dim:#9aa8b6; --line:#36424f;
+  --a:#ef7a6d; --b:#63c27b; --c:#6aa8ee; --accent:#e0b060; --band:#a79be0; --rail:#e0b060; --chan:#4fc7c7; } }
+:root[data-theme="dark"]{ color-scheme:dark;
+  --bg:#12171d; --panel:#1a2129; --ink:#e6ecf2; --dim:#9aa8b6; --line:#36424f;
+  --a:#ef7a6d; --b:#63c27b; --c:#6aa8ee; --accent:#e0b060; --band:#a79be0; --rail:#e0b060; --chan:#4fc7c7; }
+*{box-sizing:border-box} html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 60px;display:flex;flex-direction:column;gap:26px}
+h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:23px;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 10px;max-width:72ch} .sub{color:var(--dim);margin-top:6px}
+.verdict{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--b);padding:16px 20px;border-radius:6px}
+.verdict p{max-width:86ch} .verdict strong{font-weight:600}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:760px}
+figcaption{color:var(--dim);font-size:14.5px;margin-top:10px;max-width:110ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 2px 0;font-size:14px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:7px} .sw{width:18px;height:12px;border-radius:2px;display:inline-block;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)} .tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)} tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:13.5px;color:var(--dim);white-space:nowrap} td.n,th.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.rec{color:var(--b)} .open{color:var(--accent)} .fix{color:var(--a)}
+ol.dec{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:d}
+ol.dec li{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px 12px 52px;position:relative;counter-increment:d}
+ol.dec li::before{content:counter(d);position:absolute;left:16px;top:11px;font-family:var(--mono);font-size:19px;color:var(--dim)}
+ol.dec b{font-weight:600} ol.dec p{margin:4px 0 0;max-width:92ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch} .steps div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:14.5px;flex:1 1 150px}
+.steps b{display:block;font-family:var(--mono);font-size:12.5px;color:var(--dim);font-weight:500}
+/* drawing */
+svg text{font-family:var(--body);fill:var(--ink)} .lbl{font-size:12px} .sm{font-size:11px} .strong{font-weight:600} svg text.mut{fill:var(--dim)}
+.inv{fill:var(--panel)} svg text.inv{fill:var(--panel);font-weight:600}
+.pinl{font-size:11.5px;font-family:var(--mono)} .bandl{font-size:11.5px;fill:var(--band)} svg text.bandl{fill:var(--band)}
+.diml{font-size:12px;font-family:var(--mono);fill:var(--ink)} .side{font-size:13.5px} .sideA{fill:var(--a);font-weight:600} .sideB{fill:var(--b);font-weight:600} .sideC{fill:var(--c);font-weight:600}
+svg text.sideA{fill:var(--a)} svg text.sideB{fill:var(--b)} svg text.sideC{fill:var(--c)}
+.tile{fill:var(--panel);stroke:var(--ink);stroke-width:1.5} .ucell{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.band{fill:var(--band);fill-opacity:.10} .bandh{fill:url(#hatch);} .bandh2{fill:url(#hatch2)} .hatchline{stroke:var(--band);stroke-width:1;stroke-opacity:.35}
+.ttv{fill:var(--rail);fill-opacity:.9} .ttg{fill:var(--dim);fill-opacity:.8} .rail{fill:var(--rail);fill-opacity:.85}
+.px{stroke-width:1.1} .pxA{fill:var(--a);fill-opacity:.13;stroke:var(--a)} .pxB{fill:var(--b);fill-opacity:.13;stroke:var(--b)} .pxC{fill:var(--c);fill-opacity:.13;stroke:var(--c)}
+.cap{stroke-width:.6} .capA{fill:var(--a);fill-opacity:.30;stroke:var(--a)} .capB{fill:var(--b);fill-opacity:.30;stroke:var(--b)} .capC{fill:var(--c);fill-opacity:.30;stroke:var(--c)}
+.pd{fill:var(--ink)} .pdcell{fill:var(--ink);fill-opacity:.25;stroke:var(--ink);stroke-width:.6}
+.nclu{fill:var(--panel);stroke:var(--ink);stroke-width:.9} .pclu{fill:var(--panel);stroke:var(--ink);stroke-width:.9;stroke-dasharray:4 2}
+.pxl{font-size:12px;font-family:var(--mono);font-weight:500} svg text.pxlA{fill:var(--a)} svg text.pxlB{fill:var(--b)} svg text.pxlC{fill:var(--c)}
+.chan{fill:var(--chan);fill-opacity:.22} .trunk{fill:none;stroke:var(--dim);stroke-width:.9;stroke-dasharray:3 4}
+.bus{fill:var(--chan);fill-opacity:.85} .slot{fill:var(--chan);fill-opacity:.07;stroke:var(--chan);stroke-width:1.4;stroke-dasharray:7 5}
+.per{fill:var(--ink);fill-opacity:.08;stroke:var(--ink);stroke-width:1} .pin{fill:var(--ink)} .tick{stroke:var(--ink);stroke-width:1}
+.wire{fill:none;stroke:var(--chan);stroke-width:1.8} .awp{fill:var(--chan)} .dimline,.scale{stroke:var(--ink);stroke-width:1} .scale{stroke-width:3} .ahp{fill:var(--ink)} .lead{stroke:var(--dim);stroke-width:.8;stroke-dasharray:2 3}
+@media (max-width:520px){h1{font-size:27px} body{font-size:15px}}
+
+.stripe{fill:var(--band);fill-opacity:.16;stroke:var(--band);stroke-opacity:.45;stroke-width:.6}
+.stripeh{fill:url(#hatch)} .stripeh2{fill:url(#hatch2)} .stripeh3{fill:url(#hatch3)}
+.pdring{fill:var(--ink);fill-opacity:.16;stroke:var(--ink);stroke-width:.7}
+.barbg{fill:var(--bg);stroke:var(--line);stroke-width:1} .barm{fill:var(--band);fill-opacity:.55;stroke:var(--band);stroke-width:.8}
+.baro{fill:var(--b);fill-opacity:.16} svg text.good{fill:var(--b);font-weight:600} svg text.bad{fill:var(--a);font-weight:600}
+.src{font-size:14.5px;color:var(--dim)} .src code{font-family:var(--mono);font-size:13px;color:var(--ink)}
+code{font-family:var(--mono);font-size:.92em}
+
+.sig{fill:var(--chan);fill-opacity:.30} .sigl{stroke:var(--chan);stroke-width:1.1} .glob{stroke:var(--dim);stroke-width:1.1}
+.col{stroke-width:1;stroke-dasharray:4 3;fill-opacity:.07} .colA{fill:var(--a);stroke:var(--a)} .colB{fill:var(--b);stroke:var(--b)} .colC{fill:var(--c);stroke:var(--c)}
+.trk{fill:none;stroke:var(--dim);stroke-width:1;stroke-dasharray:3 4}
+svg text.hdA{fill:var(--a);font-weight:600;font-size:13.5px} svg text.hdB{fill:var(--b);font-weight:600;font-size:13.5px} svg text.hdC{fill:var(--c);font-weight:600;font-size:13.5px}
+</style></head><body><main>
+<header><h1>DAVIS tile: 3 × 3 floorplan for review</h1>
+<p class="sub">GF180 Tiny Tapeout analog 1×2 tile · 27 pixels · revision 3 of 23 Nov 2026, vertical pixels · a drawing only, no layout has been started</p></header>
+
+<section class="verdict">
+<p><strong>Vertical pixels fit, square 3 × 3 at 82.32 µm, with the three verified pixels unchanged.</strong> Each pixel is now a column: its photodiode alone in the middle of the open gap, 14.3 µm from the metal on either side, its transistors under the stripes above, its amplifier capacitors above those. Columns are 24, 24 and 34 µm wide for A, B and C.</p>
+<p>All wiring between pixels runs sideways: power, biases and the ON/OFF lines are horizontal Metal4 buses over the transistors, straight into the readout slot on the right. The vertical routing channel of the earlier versions is gone.</p>
+</section>
+
+<section>
+<h2>The tile</h2>
+<figure><svg viewBox="0 0 1201 1183" role="img" aria-label="Tile floorplan to scale: 27 pixels as vertical columns, one row of photodiodes centred in each gap between the Metal5 stripes">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hatchline"/></pattern><marker id="ah" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="ahp"/></marker><marker id="aw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="awp"/></marker></defs>
+<rect x="62.0" y="64.0" width="1109.2" height="1041.2" class="tile"/>
+<rect x="62.0" y="1006.4" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="1006.4" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="62.0" y="956.5" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="956.5" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="62.0" y="906.6" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="906.6" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="62.0" y="743.0" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="743.0" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="62.0" y="693.1" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="693.1" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="62.0" y="643.2" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="643.2" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="62.0" y="479.6" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="479.6" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="62.0" y="429.7" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="429.7" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="62.0" y="379.7" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="379.7" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="62.0" y="216.2" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="216.2" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="62.0" y="166.2" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="166.2" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="62.0" y="116.3" width="1109.2" height="46.4" class="stripe"/>
+<rect x="62.0" y="116.3" width="1109.2" height="46.4" class="stripeh"/>
+<rect x="65.2" y="64.0" width="6.4" height="1041.2" class="ttv"/>
+<rect x="74.8" y="64.0" width="6.4" height="1041.2" class="ttg"/>
+<rect x="87.6" y="634.6" width="72.3" height="231.2" class="col colA"/>
+<rect x="105.9" y="830.2" width="35.6" height="35.6" class="pdring"/>
+<rect x="87.6" y="814.5" width="42.7" height="10.9" class="cap capA"/>
+<rect x="138.6" y="814.5" width="21.3" height="10.9" class="cap capA"/>
+<rect x="87.6" y="702.0" width="34.2" height="86.5" class="nclu"/>
+<rect x="127.5" y="700.2" width="32.5" height="88.3" class="pclu"/>
+<rect x="87.6" y="634.6" width="62.6" height="59.5" class="cap capA"/>
+<rect x="152.1" y="634.6" width="7.8" height="59.5" class="cap capA"/>
+<rect x="111.0" y="835.2" width="25.6" height="25.6" class="pd"/>
+<text x="123.8" y="888.8" class="pxl pxlA" text-anchor="middle">A00</text>
+<rect x="164.4" y="634.6" width="72.3" height="231.2" class="col colB"/>
+<rect x="182.7" y="830.2" width="35.6" height="35.6" class="pdring"/>
+<rect x="164.4" y="814.5" width="42.7" height="10.9" class="cap capB"/>
+<rect x="215.4" y="814.5" width="21.3" height="10.9" class="cap capB"/>
+<rect x="164.4" y="702.0" width="29.6" height="86.5" class="nclu"/>
+<rect x="206.7" y="709.2" width="30.0" height="79.3" class="pclu"/>
+<rect x="164.4" y="634.6" width="62.6" height="59.5" class="cap capB"/>
+<rect x="228.9" y="634.6" width="7.8" height="59.5" class="cap capB"/>
+<rect x="187.8" y="835.2" width="25.6" height="25.6" class="pd"/>
+<text x="200.6" y="888.8" class="pxl pxlB" text-anchor="middle">B00</text>
+<rect x="241.2" y="638.2" width="105.3" height="227.6" class="col colC"/>
+<rect x="276.0" y="830.2" width="35.6" height="35.6" class="pdring"/>
+<rect x="241.2" y="803.8" width="86.2" height="21.6" class="cap capC"/>
+<rect x="335.8" y="803.8" width="10.8" height="21.6" class="cap capC"/>
+<rect x="241.2" y="700.2" width="45.1" height="88.3" class="nclu"/>
+<rect x="297.2" y="700.2" width="49.4" height="88.3" class="pclu"/>
+<rect x="241.2" y="658.7" width="105.3" height="35.3" class="cap capC"/>
+<rect x="241.2" y="638.2" width="40.1" height="18.6" class="cap capC"/>
+<rect x="283.2" y="638.2" width="40.1" height="18.6" class="cap capC"/>
+<rect x="325.2" y="638.2" width="6.3" height="18.6" class="cap capC"/>
+<rect x="333.4" y="638.2" width="6.3" height="18.6" class="cap capC"/>
+<rect x="341.5" y="638.2" width="5.0" height="18.6" class="cap capC"/>
+<rect x="281.1" y="835.2" width="25.6" height="25.6" class="pd"/>
+<text x="293.9" y="888.8" class="pxl pxlC" text-anchor="middle">C00</text>
+<rect x="351.0" y="634.6" width="72.3" height="231.2" class="col colA"/>
+<rect x="369.4" y="830.2" width="35.6" height="35.6" class="pdring"/>
+<rect x="351.0" y="814.5" width="42.7" height="10.9" class="cap capA"/>
+<rect x="402.0" y="814.5" width="21.3" height="10.9" class="cap capA"/>
+<rect x="351.0" y="702.0" width="34.2" height="86.5" class="nclu"/>
+<rect x="390.9" y="700.2" width="32.5" height="88.3" class="pclu"/>
+<rect x="351.0" y="634.6" width="62.6" height="59.5" class="cap capA"/>
+<rect x="415.5" y="634.6" width="7.8" height="59.5" class="cap capA"/>
+<rect x="374.4" y="835.2" width="25.6" height="25.6" class="pd"/>
+<text x="387.2" y="888.8" class="pxl pxlA" text-anchor="middle">A01</text>
+<rect x="427.8" y="634.6" width="72.3" height="231.2" class="col colB"/>
+<rect x="446.2" y="830.2" width="35.6" height="35.6" class="pdring"/>
+<rect x="427.8" y="814.5" width="42.7" height="10.9" class="cap capB"/>
+<rect x="478.8" y="814.5" width="21.3" height="10.9" class="cap capB"/>
+<rect x="427.8" y="702.0" width="29.6" height="86.5" class="nclu"/>
+<rect x="470.2" y="709.2" width="30.0" height="79.3" class="pclu"/>
+<rect x="427.8" y="634.6" width="62.6" height="59.5" class="cap capB"/>
+<rect x="492.3" y="634.6" width="7.8" height="59.5" class="cap capB"/>
+<rect x="451.2" y="835.2" width="25.6" height="25.6" class="pd"/>
+<text x="464.0" y="888.8" class="pxl pxlB" text-anchor="middle">B01</text>
+<rect x="504.6" y="638.2" width="105.3" height="227.6" class="col colC"/>
+<rect x="539.5" y="830.2" width="35.6" height="35.6" class="pdring"/>
+<rect x="504.6" y="803.8" width="86.2" height="21.6" class="cap capC"/>
+<rect x="599.2" y="803.8" width="10.8" height="21.6" class="cap capC"/>
+<rect x="504.6" y="700.2" width="45.1" height="88.3" class="nclu"/>
+<rect x="560.6" y="700.2" width="49.4" height="88.3" class="pclu"/>
+<rect x="504.6" y="658.7" width="105.3" height="35.3" class="cap capC"/>
+<rect x="504.6" y="638.2" width="40.1" height="18.6" class="cap capC"/>
+<rect x="546.6" y="638.2" width="40.1" height="18.6" class="cap capC"/>
+<rect x="588.6" y="638.2" width="6.3" height="18.6" class="cap capC"/>
+<rect x="596.8" y="638.2" width="6.3" height="18.6" class="cap capC"/>
+<rect x="605.0" y="638.2" width="5.0" height="18.6" class="cap capC"/>
+<rect x="544.5" y="835.2" width="25.6" height="25.6" class="pd"/>
+<text x="557.3" y="888.8" class="pxl pxlC" text-anchor="middle">C01</text>
+<rect x="614.4" y="634.6" width="72.3" height="231.2" class="col colA"/>
+<rect x="632.8" y="830.2" width="35.6" height="35.6" class="pdring"/>
+<rect x="614.4" y="814.5" width="42.7" height="10.9" class="cap capA"/>
+<rect x="665.4" y="814.5" width="21.3" height="10.9" class="cap capA"/>
+<rect x="614.4" y="702.0" width="34.2" height="86.5" class="nclu"/>
+<rect x="654.3" y="700.2" width="32.5" height="88.3" class="pclu"/>
+<rect x="614.4" y="634.6" width="62.6" height="59.5" class="cap capA"/>
+<rect x="678.9" y="634.6" width="7.8" height="59.5" class="cap capA"/>
+<rect x="637.8" y="835.2" width="25.6" height="25.6" class="pd"/>
+<text x="650.6" y="888.8" class="pxl pxlA" text-anchor="middle">A02</text>
+<rect x="691.2" y="634.6" width="72.3" height="231.2" class="col colB"/>
+<rect x="709.6" y="830.2" width="35.6" height="35.6" class="pdring"/>
+<rect x="691.2" y="814.5" width="42.7" height="10.9" class="cap capB"/>
+<rect x="742.2" y="814.5" width="21.3" height="10.9" class="cap capB"/>
+<rect x="691.2" y="702.0" width="29.6" height="86.5" class="nclu"/>
+<rect x="733.6" y="709.2" width="30.0" height="79.3" class="pclu"/>
+<rect x="691.2" y="634.6" width="62.6" height="59.5" class="cap capB"/>
+<rect x="755.7" y="634.6" width="7.8" height="59.5" class="cap capB"/>
+<rect x="714.6" y="835.2" width="25.6" height="25.6" class="pd"/>
+<text x="727.4" y="888.8" class="pxl pxlB" text-anchor="middle">B02</text>
+<rect x="768.0" y="638.2" width="105.3" height="227.6" class="col colC"/>
+<rect x="802.9" y="830.2" width="35.6" height="35.6" class="pdring"/>
+<rect x="768.0" y="803.8" width="86.2" height="21.6" class="cap capC"/>
+<rect x="862.6" y="803.8" width="10.8" height="21.6" class="cap capC"/>
+<rect x="768.0" y="700.2" width="45.1" height="88.3" class="nclu"/>
+<rect x="824.0" y="700.2" width="49.4" height="88.3" class="pclu"/>
+<rect x="768.0" y="658.7" width="105.3" height="35.3" class="cap capC"/>
+<rect x="768.0" y="638.2" width="40.1" height="18.6" class="cap capC"/>
+<rect x="810.0" y="638.2" width="40.1" height="18.6" class="cap capC"/>
+<rect x="852.0" y="638.2" width="6.3" height="18.6" class="cap capC"/>
+<rect x="860.2" y="638.2" width="6.3" height="18.6" class="cap capC"/>
+<rect x="868.4" y="638.2" width="5.0" height="18.6" class="cap capC"/>
+<rect x="807.9" y="835.2" width="25.6" height="25.6" class="pd"/>
+<text x="820.7" y="888.8" class="pxl pxlC" text-anchor="middle">C02</text>
+<rect x="87.6" y="371.2" width="72.3" height="231.2" class="col colA"/>
+<rect x="105.9" y="566.8" width="35.6" height="35.6" class="pdring"/>
+<rect x="87.6" y="551.0" width="42.7" height="10.9" class="cap capA"/>
+<rect x="138.6" y="551.0" width="21.3" height="10.9" class="cap capA"/>
+<rect x="87.6" y="438.5" width="34.2" height="86.5" class="nclu"/>
+<rect x="127.5" y="436.7" width="32.5" height="88.3" class="pclu"/>
+<rect x="87.6" y="371.2" width="62.6" height="59.5" class="cap capA"/>
+<rect x="152.1" y="371.2" width="7.8" height="59.5" class="cap capA"/>
+<rect x="111.0" y="571.8" width="25.6" height="25.6" class="pd"/>
+<text x="123.8" y="625.4" class="pxl pxlA" text-anchor="middle">A10</text>
+<rect x="164.4" y="371.2" width="72.3" height="231.2" class="col colB"/>
+<rect x="182.7" y="566.8" width="35.6" height="35.6" class="pdring"/>
+<rect x="164.4" y="551.0" width="42.7" height="10.9" class="cap capB"/>
+<rect x="215.4" y="551.0" width="21.3" height="10.9" class="cap capB"/>
+<rect x="164.4" y="438.5" width="29.6" height="86.5" class="nclu"/>
+<rect x="206.7" y="445.8" width="30.0" height="79.3" class="pclu"/>
+<rect x="164.4" y="371.2" width="62.6" height="59.5" class="cap capB"/>
+<rect x="228.9" y="371.2" width="7.8" height="59.5" class="cap capB"/>
+<rect x="187.8" y="571.8" width="25.6" height="25.6" class="pd"/>
+<text x="200.6" y="625.4" class="pxl pxlB" text-anchor="middle">B10</text>
+<rect x="241.2" y="374.8" width="105.3" height="227.6" class="col colC"/>
+<rect x="276.0" y="566.8" width="35.6" height="35.6" class="pdring"/>
+<rect x="241.2" y="540.4" width="86.2" height="21.6" class="cap capC"/>
+<rect x="335.8" y="540.4" width="10.8" height="21.6" class="cap capC"/>
+<rect x="241.2" y="436.7" width="45.1" height="88.3" class="nclu"/>
+<rect x="297.2" y="436.7" width="49.4" height="88.3" class="pclu"/>
+<rect x="241.2" y="395.3" width="105.3" height="35.3" class="cap capC"/>
+<rect x="241.2" y="374.8" width="40.1" height="18.6" class="cap capC"/>
+<rect x="283.2" y="374.8" width="40.1" height="18.6" class="cap capC"/>
+<rect x="325.2" y="374.8" width="6.3" height="18.6" class="cap capC"/>
+<rect x="333.4" y="374.8" width="6.3" height="18.6" class="cap capC"/>
+<rect x="341.5" y="374.8" width="5.0" height="18.6" class="cap capC"/>
+<rect x="281.1" y="571.8" width="25.6" height="25.6" class="pd"/>
+<text x="293.9" y="625.4" class="pxl pxlC" text-anchor="middle">C10</text>
+<rect x="351.0" y="371.2" width="72.3" height="231.2" class="col colA"/>
+<rect x="369.4" y="566.8" width="35.6" height="35.6" class="pdring"/>
+<rect x="351.0" y="551.0" width="42.7" height="10.9" class="cap capA"/>
+<rect x="402.0" y="551.0" width="21.3" height="10.9" class="cap capA"/>
+<rect x="351.0" y="438.5" width="34.2" height="86.5" class="nclu"/>
+<rect x="390.9" y="436.7" width="32.5" height="88.3" class="pclu"/>
+<rect x="351.0" y="371.2" width="62.6" height="59.5" class="cap capA"/>
+<rect x="415.5" y="371.2" width="7.8" height="59.5" class="cap capA"/>
+<rect x="374.4" y="571.8" width="25.6" height="25.6" class="pd"/>
+<text x="387.2" y="625.4" class="pxl pxlA" text-anchor="middle">A11</text>
+<rect x="427.8" y="371.2" width="72.3" height="231.2" class="col colB"/>
+<rect x="446.2" y="566.8" width="35.6" height="35.6" class="pdring"/>
+<rect x="427.8" y="551.0" width="42.7" height="10.9" class="cap capB"/>
+<rect x="478.8" y="551.0" width="21.3" height="10.9" class="cap capB"/>
+<rect x="427.8" y="438.5" width="29.6" height="86.5" class="nclu"/>
+<rect x="470.2" y="445.8" width="30.0" height="79.3" class="pclu"/>
+<rect x="427.8" y="371.2" width="62.6" height="59.5" class="cap capB"/>
+<rect x="492.3" y="371.2" width="7.8" height="59.5" class="cap capB"/>
+<rect x="451.2" y="571.8" width="25.6" height="25.6" class="pd"/>
+<text x="464.0" y="625.4" class="pxl pxlB" text-anchor="middle">B11</text>
+<rect x="504.6" y="374.8" width="105.3" height="227.6" class="col colC"/>
+<rect x="539.5" y="566.8" width="35.6" height="35.6" class="pdring"/>
+<rect x="504.6" y="540.4" width="86.2" height="21.6" class="cap capC"/>
+<rect x="599.2" y="540.4" width="10.8" height="21.6" class="cap capC"/>
+<rect x="504.6" y="436.7" width="45.1" height="88.3" class="nclu"/>
+<rect x="560.6" y="436.7" width="49.4" height="88.3" class="pclu"/>
+<rect x="504.6" y="395.3" width="105.3" height="35.3" class="cap capC"/>
+<rect x="504.6" y="374.8" width="40.1" height="18.6" class="cap capC"/>
+<rect x="546.6" y="374.8" width="40.1" height="18.6" class="cap capC"/>
+<rect x="588.6" y="374.8" width="6.3" height="18.6" class="cap capC"/>
+<rect x="596.8" y="374.8" width="6.3" height="18.6" class="cap capC"/>
+<rect x="605.0" y="374.8" width="5.0" height="18.6" class="cap capC"/>
+<rect x="544.5" y="571.8" width="25.6" height="25.6" class="pd"/>
+<text x="557.3" y="625.4" class="pxl pxlC" text-anchor="middle">C11</text>
+<rect x="614.4" y="371.2" width="72.3" height="231.2" class="col colA"/>
+<rect x="632.8" y="566.8" width="35.6" height="35.6" class="pdring"/>
+<rect x="614.4" y="551.0" width="42.7" height="10.9" class="cap capA"/>
+<rect x="665.4" y="551.0" width="21.3" height="10.9" class="cap capA"/>
+<rect x="614.4" y="438.5" width="34.2" height="86.5" class="nclu"/>
+<rect x="654.3" y="436.7" width="32.5" height="88.3" class="pclu"/>
+<rect x="614.4" y="371.2" width="62.6" height="59.5" class="cap capA"/>
+<rect x="678.9" y="371.2" width="7.8" height="59.5" class="cap capA"/>
+<rect x="637.8" y="571.8" width="25.6" height="25.6" class="pd"/>
+<text x="650.6" y="625.4" class="pxl pxlA" text-anchor="middle">A12</text>
+<rect x="691.2" y="371.2" width="72.3" height="231.2" class="col colB"/>
+<rect x="709.6" y="566.8" width="35.6" height="35.6" class="pdring"/>
+<rect x="691.2" y="551.0" width="42.7" height="10.9" class="cap capB"/>
+<rect x="742.2" y="551.0" width="21.3" height="10.9" class="cap capB"/>
+<rect x="691.2" y="438.5" width="29.6" height="86.5" class="nclu"/>
+<rect x="733.6" y="445.8" width="30.0" height="79.3" class="pclu"/>
+<rect x="691.2" y="371.2" width="62.6" height="59.5" class="cap capB"/>
+<rect x="755.7" y="371.2" width="7.8" height="59.5" class="cap capB"/>
+<rect x="714.6" y="571.8" width="25.6" height="25.6" class="pd"/>
+<text x="727.4" y="625.4" class="pxl pxlB" text-anchor="middle">B12</text>
+<rect x="768.0" y="374.8" width="105.3" height="227.6" class="col colC"/>
+<rect x="802.9" y="566.8" width="35.6" height="35.6" class="pdring"/>
+<rect x="768.0" y="540.4" width="86.2" height="21.6" class="cap capC"/>
+<rect x="862.6" y="540.4" width="10.8" height="21.6" class="cap capC"/>
+<rect x="768.0" y="436.7" width="45.1" height="88.3" class="nclu"/>
+<rect x="824.0" y="436.7" width="49.4" height="88.3" class="pclu"/>
+<rect x="768.0" y="395.3" width="105.3" height="35.3" class="cap capC"/>
+<rect x="768.0" y="374.8" width="40.1" height="18.6" class="cap capC"/>
+<rect x="810.0" y="374.8" width="40.1" height="18.6" class="cap capC"/>
+<rect x="852.0" y="374.8" width="6.3" height="18.6" class="cap capC"/>
+<rect x="860.2" y="374.8" width="6.3" height="18.6" class="cap capC"/>
+<rect x="868.4" y="374.8" width="5.0" height="18.6" class="cap capC"/>
+<rect x="807.9" y="571.8" width="25.6" height="25.6" class="pd"/>
+<text x="820.7" y="625.4" class="pxl pxlC" text-anchor="middle">C12</text>
+<rect x="87.6" y="107.7" width="72.3" height="231.2" class="col colA"/>
+<rect x="105.9" y="303.3" width="35.6" height="35.6" class="pdring"/>
+<rect x="87.6" y="287.6" width="42.7" height="10.9" class="cap capA"/>
+<rect x="138.6" y="287.6" width="21.3" height="10.9" class="cap capA"/>
+<rect x="87.6" y="175.1" width="34.2" height="86.5" class="nclu"/>
+<rect x="127.5" y="173.3" width="32.5" height="88.3" class="pclu"/>
+<rect x="87.6" y="107.7" width="62.6" height="59.5" class="cap capA"/>
+<rect x="152.1" y="107.7" width="7.8" height="59.5" class="cap capA"/>
+<rect x="111.0" y="308.4" width="25.6" height="25.6" class="pd"/>
+<text x="123.8" y="362.0" class="pxl pxlA" text-anchor="middle">A20</text>
+<rect x="164.4" y="107.7" width="72.3" height="231.2" class="col colB"/>
+<rect x="182.7" y="303.3" width="35.6" height="35.6" class="pdring"/>
+<rect x="164.4" y="287.6" width="42.7" height="10.9" class="cap capB"/>
+<rect x="215.4" y="287.6" width="21.3" height="10.9" class="cap capB"/>
+<rect x="164.4" y="175.1" width="29.6" height="86.5" class="nclu"/>
+<rect x="206.7" y="182.3" width="30.0" height="79.3" class="pclu"/>
+<rect x="164.4" y="107.7" width="62.6" height="59.5" class="cap capB"/>
+<rect x="228.9" y="107.7" width="7.8" height="59.5" class="cap capB"/>
+<rect x="187.8" y="308.4" width="25.6" height="25.6" class="pd"/>
+<text x="200.6" y="362.0" class="pxl pxlB" text-anchor="middle">B20</text>
+<rect x="241.2" y="111.4" width="105.3" height="227.6" class="col colC"/>
+<rect x="276.0" y="303.3" width="35.6" height="35.6" class="pdring"/>
+<rect x="241.2" y="276.9" width="86.2" height="21.6" class="cap capC"/>
+<rect x="335.8" y="276.9" width="10.8" height="21.6" class="cap capC"/>
+<rect x="241.2" y="173.3" width="45.1" height="88.3" class="nclu"/>
+<rect x="297.2" y="173.3" width="49.4" height="88.3" class="pclu"/>
+<rect x="241.2" y="131.9" width="105.3" height="35.3" class="cap capC"/>
+<rect x="241.2" y="111.4" width="40.1" height="18.6" class="cap capC"/>
+<rect x="283.2" y="111.4" width="40.1" height="18.6" class="cap capC"/>
+<rect x="325.2" y="111.4" width="6.3" height="18.6" class="cap capC"/>
+<rect x="333.4" y="111.4" width="6.3" height="18.6" class="cap capC"/>
+<rect x="341.5" y="111.4" width="5.0" height="18.6" class="cap capC"/>
+<rect x="281.1" y="308.4" width="25.6" height="25.6" class="pd"/>
+<text x="293.9" y="362.0" class="pxl pxlC" text-anchor="middle">C20</text>
+<rect x="351.0" y="107.7" width="72.3" height="231.2" class="col colA"/>
+<rect x="369.4" y="303.3" width="35.6" height="35.6" class="pdring"/>
+<rect x="351.0" y="287.6" width="42.7" height="10.9" class="cap capA"/>
+<rect x="402.0" y="287.6" width="21.3" height="10.9" class="cap capA"/>
+<rect x="351.0" y="175.1" width="34.2" height="86.5" class="nclu"/>
+<rect x="390.9" y="173.3" width="32.5" height="88.3" class="pclu"/>
+<rect x="351.0" y="107.7" width="62.6" height="59.5" class="cap capA"/>
+<rect x="415.5" y="107.7" width="7.8" height="59.5" class="cap capA"/>
+<rect x="374.4" y="308.4" width="25.6" height="25.6" class="pd"/>
+<text x="387.2" y="362.0" class="pxl pxlA" text-anchor="middle">A21</text>
+<rect x="427.8" y="107.7" width="72.3" height="231.2" class="col colB"/>
+<rect x="446.2" y="303.3" width="35.6" height="35.6" class="pdring"/>
+<rect x="427.8" y="287.6" width="42.7" height="10.9" class="cap capB"/>
+<rect x="478.8" y="287.6" width="21.3" height="10.9" class="cap capB"/>
+<rect x="427.8" y="175.1" width="29.6" height="86.5" class="nclu"/>
+<rect x="470.2" y="182.3" width="30.0" height="79.3" class="pclu"/>
+<rect x="427.8" y="107.7" width="62.6" height="59.5" class="cap capB"/>
+<rect x="492.3" y="107.7" width="7.8" height="59.5" class="cap capB"/>
+<rect x="451.2" y="308.4" width="25.6" height="25.6" class="pd"/>
+<text x="464.0" y="362.0" class="pxl pxlB" text-anchor="middle">B21</text>
+<rect x="504.6" y="111.4" width="105.3" height="227.6" class="col colC"/>
+<rect x="539.5" y="303.3" width="35.6" height="35.6" class="pdring"/>
+<rect x="504.6" y="276.9" width="86.2" height="21.6" class="cap capC"/>
+<rect x="599.2" y="276.9" width="10.8" height="21.6" class="cap capC"/>
+<rect x="504.6" y="173.3" width="45.1" height="88.3" class="nclu"/>
+<rect x="560.6" y="173.3" width="49.4" height="88.3" class="pclu"/>
+<rect x="504.6" y="131.9" width="105.3" height="35.3" class="cap capC"/>
+<rect x="504.6" y="111.4" width="40.1" height="18.6" class="cap capC"/>
+<rect x="546.6" y="111.4" width="40.1" height="18.6" class="cap capC"/>
+<rect x="588.6" y="111.4" width="6.3" height="18.6" class="cap capC"/>
+<rect x="596.8" y="111.4" width="6.3" height="18.6" class="cap capC"/>
+<rect x="605.0" y="111.4" width="5.0" height="18.6" class="cap capC"/>
+<rect x="544.5" y="308.4" width="25.6" height="25.6" class="pd"/>
+<text x="557.3" y="362.0" class="pxl pxlC" text-anchor="middle">C21</text>
+<rect x="614.4" y="107.7" width="72.3" height="231.2" class="col colA"/>
+<rect x="632.8" y="303.3" width="35.6" height="35.6" class="pdring"/>
+<rect x="614.4" y="287.6" width="42.7" height="10.9" class="cap capA"/>
+<rect x="665.4" y="287.6" width="21.3" height="10.9" class="cap capA"/>
+<rect x="614.4" y="175.1" width="34.2" height="86.5" class="nclu"/>
+<rect x="654.3" y="173.3" width="32.5" height="88.3" class="pclu"/>
+<rect x="614.4" y="107.7" width="62.6" height="59.5" class="cap capA"/>
+<rect x="678.9" y="107.7" width="7.8" height="59.5" class="cap capA"/>
+<rect x="637.8" y="308.4" width="25.6" height="25.6" class="pd"/>
+<text x="650.6" y="362.0" class="pxl pxlA" text-anchor="middle">A22</text>
+<rect x="691.2" y="107.7" width="72.3" height="231.2" class="col colB"/>
+<rect x="709.6" y="303.3" width="35.6" height="35.6" class="pdring"/>
+<rect x="691.2" y="287.6" width="42.7" height="10.9" class="cap capB"/>
+<rect x="742.2" y="287.6" width="21.3" height="10.9" class="cap capB"/>
+<rect x="691.2" y="175.1" width="29.6" height="86.5" class="nclu"/>
+<rect x="733.6" y="182.3" width="30.0" height="79.3" class="pclu"/>
+<rect x="691.2" y="107.7" width="62.6" height="59.5" class="cap capB"/>
+<rect x="755.7" y="107.7" width="7.8" height="59.5" class="cap capB"/>
+<rect x="714.6" y="308.4" width="25.6" height="25.6" class="pd"/>
+<text x="727.4" y="362.0" class="pxl pxlB" text-anchor="middle">B22</text>
+<rect x="768.0" y="111.4" width="105.3" height="227.6" class="col colC"/>
+<rect x="802.9" y="303.3" width="35.6" height="35.6" class="pdring"/>
+<rect x="768.0" y="276.9" width="86.2" height="21.6" class="cap capC"/>
+<rect x="862.6" y="276.9" width="10.8" height="21.6" class="cap capC"/>
+<rect x="768.0" y="173.3" width="45.1" height="88.3" class="nclu"/>
+<rect x="824.0" y="173.3" width="49.4" height="88.3" class="pclu"/>
+<rect x="768.0" y="131.9" width="105.3" height="35.3" class="cap capC"/>
+<rect x="768.0" y="111.4" width="40.1" height="18.6" class="cap capC"/>
+<rect x="810.0" y="111.4" width="40.1" height="18.6" class="cap capC"/>
+<rect x="852.0" y="111.4" width="6.3" height="18.6" class="cap capC"/>
+<rect x="860.2" y="111.4" width="6.3" height="18.6" class="cap capC"/>
+<rect x="868.4" y="111.4" width="5.0" height="18.6" class="cap capC"/>
+<rect x="807.9" y="308.4" width="25.6" height="25.6" class="pd"/>
+<text x="820.7" y="362.0" class="pxl pxlC" text-anchor="middle">C22</text>
+<rect x="87.6" y="721.3" width="825.6" height="60.9" class="sig"/>
+<rect x="87.6" y="698.9" width="825.6" height="9.0" class="rail"/>
+<rect x="87.6" y="709.8" width="825.6" height="9.0" class="rail"/>
+<line x1="890.8" y1="751.7" x2="942.0" y2="751.7" class="wire" marker-end="url(#aw)"/>
+<rect x="87.6" y="457.9" width="825.6" height="60.9" class="sig"/>
+<rect x="87.6" y="435.5" width="825.6" height="9.0" class="rail"/>
+<rect x="87.6" y="446.3" width="825.6" height="9.0" class="rail"/>
+<line x1="890.8" y1="488.3" x2="942.0" y2="488.3" class="wire" marker-end="url(#aw)"/>
+<rect x="87.6" y="194.4" width="825.6" height="60.9" class="sig"/>
+<rect x="87.6" y="172.0" width="825.6" height="9.0" class="rail"/>
+<rect x="87.6" y="182.9" width="825.6" height="9.0" class="rail"/>
+<line x1="890.8" y1="224.9" x2="942.0" y2="224.9" class="wire" marker-end="url(#aw)"/>
+<rect x="879.6" y="172.0" width="30.4" height="824.3" class="trk"/>
+<rect x="913.2" y="110.0" width="251.5" height="758.4" class="slot"/>
+<text x="1039.0" y="567.6" class="lbl strong" text-anchor="middle">AER readout slot</text>
+<text x="1039.0" y="583.6" class="lbl" text-anchor="middle">78.6 × 237 µm</text>
+<text x="1039.0" y="605.6" class="lbl mut" text-anchor="middle">event lines arrive</text>
+<text x="1039.0" y="620.6" class="lbl mut" text-anchor="middle">from the left, row by row</text>
+<rect x="913.2" y="114.8" width="251.5" height="91.2" class="per"/>
+<text x="1039.0" y="157.4" class="lbl" text-anchor="middle">output selector</text>
+<text x="1039.0" y="172.4" class="lbl" text-anchor="middle">8 × 8:1</text>
+<rect x="167.6" y="73.8" width="348.8" height="8.6" class="per"/>
+<text x="162.6" y="82.1" class="lbl sm" text-anchor="end">tie-low ×16</text>
+<rect x="394.8" y="944.5" width="230.4" height="147.8" class="per"/>
+<text x="510.0" y="1022.4" class="lbl" text-anchor="middle">monitor mux 32:1</text>
+<rect x="638.0" y="1054.0" width="64.0" height="38.4" class="per"/>
+<text x="670.0" y="1049.0" class="lbl" text-anchor="middle">C dividers</text>
+<rect x="718.0" y="1004.7" width="155.8" height="87.7" class="per"/>
+<text x="795.9" y="1052.5" class="lbl" text-anchor="middle">bias generator</text>
+<rect x="944.2" y="1036.7" width="50.6" height="55.7" class="per"/>
+<text x="969.5" y="1031.7" class="lbl" text-anchor="middle">obuf</text>
+<rect x="1022.0" y="1065.5" width="125.1" height="26.9" class="per"/>
+<text x="1084.6" y="1060.5" class="lbl" text-anchor="middle">emulator mirror</text>
+<polyline points="932.4,114.8 932.4,94.0 539.4,94.0" class="wire"/>
+<text x="750.0" y="90.0" class="lbl sm" text-anchor="middle">uo[7:0]</text>
+<rect x="1104.6" y="1100.4" width="9.6" height="3.2" class="pin"/>
+<line x1="1109.4" y1="1105.2" x2="1109.4" y2="1117.2" class="tick" />
+<text x="1109.4" y="1131.2" class="pinl" text-anchor="middle">ua[0]</text>
+<text x="1109.4" y="1146.2" class="pinl strong" text-anchor="middle">IPH</text>
+<rect x="964.8" y="1100.4" width="9.6" height="3.2" class="pin"/>
+<line x1="969.6" y1="1105.2" x2="969.6" y2="1117.2" class="tick" />
+<text x="969.6" y="1131.2" class="pinl" text-anchor="middle">ua[1]</text>
+<text x="969.6" y="1146.2" class="pinl strong" text-anchor="middle">AMON</text>
+<rect x="825.1" y="1100.4" width="9.6" height="3.2" class="pin"/>
+<line x1="829.9" y1="1105.2" x2="829.9" y2="1117.2" class="tick" />
+<text x="829.9" y="1131.2" class="pinl" text-anchor="middle">ua[2]</text>
+<text x="829.9" y="1146.2" class="pinl strong" text-anchor="middle">IBIAS</text>
+<rect x="685.3" y="1100.4" width="9.6" height="3.2" class="pin"/>
+<line x1="690.1" y1="1105.2" x2="690.1" y2="1117.2" class="tick" />
+<text x="690.1" y="1131.2" class="pinl" text-anchor="middle">ua[3]</text>
+<text x="690.1" y="1146.2" class="pinl strong" text-anchor="middle">VON</text>
+<rect x="545.5" y="1100.4" width="9.6" height="3.2" class="pin"/>
+<line x1="550.3" y1="1105.2" x2="550.3" y2="1117.2" class="tick" />
+<text x="550.3" y="1131.2" class="pinl" text-anchor="middle">ua[4]</text>
+<text x="550.3" y="1146.2" class="pinl strong" text-anchor="middle">VOFF</text>
+<rect x="405.7" y="1100.4" width="9.6" height="3.2" class="pin"/>
+<line x1="410.5" y1="1105.2" x2="410.5" y2="1117.2" class="tick" />
+<text x="410.5" y="1131.2" class="pinl" text-anchor="middle">ua[5]</text>
+<text x="410.5" y="1146.2" class="pinl strong" text-anchor="middle">VPR</text>
+<rect x="266.0" y="1100.4" width="9.6" height="3.2" class="pin"/>
+<line x1="270.8" y1="1105.2" x2="270.8" y2="1117.2" class="tick" />
+<text x="270.8" y="1131.2" class="pinl" text-anchor="middle">ua[6]</text>
+<text x="270.8" y="1146.2" class="pinl mut" text-anchor="middle">—</text>
+<rect x="126.2" y="1100.4" width="9.6" height="3.2" class="pin"/>
+<line x1="131.0" y1="1105.2" x2="131.0" y2="1117.2" class="tick" />
+<text x="131.0" y="1131.2" class="pinl" text-anchor="middle">ua[7]</text>
+<text x="131.0" y="1146.2" class="pinl mut" text-anchor="middle">—</text>
+<line x1="329.9" y1="64.0" x2="329.9" y2="57.0" class="tick" />
+<line x1="306.6" y1="64.0" x2="306.6" y2="57.0" class="tick" />
+<line x1="283.3" y1="64.0" x2="283.3" y2="57.0" class="tick" />
+<line x1="260.0" y1="64.0" x2="260.0" y2="57.0" class="tick" />
+<line x1="236.7" y1="64.0" x2="236.7" y2="57.0" class="tick" />
+<line x1="213.4" y1="64.0" x2="213.4" y2="57.0" class="tick" />
+<line x1="190.1" y1="64.0" x2="190.1" y2="57.0" class="tick" />
+<line x1="166.8" y1="64.0" x2="166.8" y2="57.0" class="tick" />
+<line x1="516.3" y1="64.0" x2="516.3" y2="57.0" class="tick" />
+<line x1="493.0" y1="64.0" x2="493.0" y2="57.0" class="tick" />
+<line x1="469.7" y1="64.0" x2="469.7" y2="57.0" class="tick" />
+<line x1="446.4" y1="64.0" x2="446.4" y2="57.0" class="tick" />
+<line x1="423.1" y1="64.0" x2="423.1" y2="57.0" class="tick" />
+<line x1="399.8" y1="64.0" x2="399.8" y2="57.0" class="tick" />
+<line x1="376.5" y1="64.0" x2="376.5" y2="57.0" class="tick" />
+<line x1="353.2" y1="64.0" x2="353.2" y2="57.0" class="tick" />
+<line x1="702.6" y1="64.0" x2="702.6" y2="57.0" class="tick" />
+<line x1="679.3" y1="64.0" x2="679.3" y2="57.0" class="tick" />
+<line x1="656.0" y1="64.0" x2="656.0" y2="57.0" class="tick" />
+<line x1="632.8" y1="64.0" x2="632.8" y2="57.0" class="tick" />
+<line x1="609.5" y1="64.0" x2="609.5" y2="57.0" class="tick" />
+<line x1="586.2" y1="64.0" x2="586.2" y2="57.0" class="tick" />
+<line x1="562.9" y1="64.0" x2="562.9" y2="57.0" class="tick" />
+<line x1="539.6" y1="64.0" x2="539.6" y2="57.0" class="tick" />
+<line x1="889.0" y1="64.0" x2="889.0" y2="57.0" class="tick" />
+<line x1="865.7" y1="64.0" x2="865.7" y2="57.0" class="tick" />
+<line x1="842.4" y1="64.0" x2="842.4" y2="57.0" class="tick" />
+<line x1="819.1" y1="64.0" x2="819.1" y2="57.0" class="tick" />
+<line x1="795.8" y1="64.0" x2="795.8" y2="57.0" class="tick" />
+<line x1="772.5" y1="64.0" x2="772.5" y2="57.0" class="tick" />
+<line x1="749.2" y1="64.0" x2="749.2" y2="57.0" class="tick" />
+<line x1="725.9" y1="64.0" x2="725.9" y2="57.0" class="tick" />
+<line x1="1075.4" y1="64.0" x2="1075.4" y2="57.0" class="tick" />
+<line x1="1052.1" y1="64.0" x2="1052.1" y2="57.0" class="tick" />
+<line x1="1028.8" y1="64.0" x2="1028.8" y2="57.0" class="tick" />
+<line x1="1005.5" y1="64.0" x2="1005.5" y2="57.0" class="tick" />
+<line x1="982.2" y1="64.0" x2="982.2" y2="57.0" class="tick" />
+<line x1="958.9" y1="64.0" x2="958.9" y2="57.0" class="tick" />
+<line x1="935.6" y1="64.0" x2="935.6" y2="57.0" class="tick" />
+<line x1="912.3" y1="64.0" x2="912.3" y2="57.0" class="tick" />
+<line x1="1098.7" y1="64.0" x2="1098.7" y2="57.0" class="tick" />
+<line x1="1122.0" y1="64.0" x2="1122.0" y2="57.0" class="tick" />
+<line x1="1145.3" y1="64.0" x2="1145.3" y2="57.0" class="tick" />
+<line x1="166.8" y1="54.0" x2="329.9" y2="54.0" class="tick" />
+<text x="248.4" y="48.0" class="pinl" text-anchor="middle">uio_oe[7:0]</text>
+<line x1="353.2" y1="54.0" x2="516.3" y2="54.0" class="tick" />
+<text x="434.7" y="48.0" class="pinl" text-anchor="middle">uio_out[7:0]</text>
+<line x1="539.6" y1="54.0" x2="702.6" y2="54.0" class="tick" />
+<text x="621.1" y="48.0" class="pinl" text-anchor="middle">uo_out[7:0]</text>
+<line x1="725.9" y1="54.0" x2="889.0" y2="54.0" class="tick" />
+<text x="807.5" y="48.0" class="pinl" text-anchor="middle">uio_in[7:0]</text>
+<line x1="912.3" y1="54.0" x2="1075.4" y2="54.0" class="tick" />
+<text x="993.8" y="48.0" class="pinl" text-anchor="middle">ui_in[7:0]</text>
+<text x="1121.8" y="48.0" class="pinl" text-anchor="middle">rst_n clk ena</text>
+<text x="62.0" y="28.0" class="pinl mut" text-anchor="start">digital pins (top edge, Metal4)</text>
+<text x="62.0" y="1167.2" class="pinl mut" text-anchor="start">analog pins (bottom edge, Metal4)</text>
+<text x="1165.2" y="1033.6" class="bandl" text-anchor="end">vdpwr</text>
+<text x="1165.2" y="983.7" class="bandl" text-anchor="end">vgnd</text>
+<text x="1165.2" y="933.8" class="bandl" text-anchor="end">vapwr</text>
+<line x1="123.8" y1="932.4" x2="387.2" y2="932.4" class="dimline" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="255.5" y="927.4" class="diml" text-anchor="middle">82.32 µm</text>
+<line x1="123.8" y1="945.2" x2="123.8" y2="898.8" class="lead" />
+<line x1="387.2" y1="945.2" x2="387.2" y2="898.8" class="lead" />
+<line x1="33.2" y1="848.0" x2="33.2" y2="584.6" class="dimline" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="27.2" y="716.3" class="diml" text-anchor="middle" transform="rotate(-90 27.2 716.3)">82.32 µm</text>
+<line x1="23.6" y1="848.0" x2="105.9" y2="848.0" class="lead" />
+<line x1="23.6" y1="584.6" x2="105.9" y2="584.6" class="lead" />
+<text x="616.6" y="1167.2" class="pinl mut" text-anchor="middle">tile 346.64 × 325.36 µm</text>
+<line x1="995.2" y1="1163.2" x2="1155.2" y2="1163.2" class="scale" />
+<text x="1075.2" y="1177.2" class="pinl" text-anchor="middle">50 µm</text>
+</svg>
+<div class="legend">
+<span><i class="sw" style="background:var(--a);opacity:.5"></i>A standard DAVIS</span><span><i class="sw" style="background:var(--b);opacity:.5"></i>B classic DVS</span><span><i class="sw" style="background:var(--c);opacity:.5"></i>C high-sensitivity DAVIS</span>
+<span><i class="sw" style="background:var(--ink)"></i>photodiode 8 × 8 µm</span><span><i class="sw" style="background:var(--band);opacity:.35"></i>Tiny Tapeout Metal5 stripes</span>
+<span><i class="sw" style="background:var(--rail)"></i>our VDD / VSS rails, Metal4</span><span><i class="sw" style="background:var(--chan);opacity:.45"></i>row buses, event lines, slot</span><span><i class="sw" style="border:1px dashed var(--dim);background:none"></i>bias + control trunk, Metal3</span>
+</div>
+<figcaption>To scale. Pixel names are architecture, row, column. In every open gap there is one row of nine photodiodes; diodes of the same architecture are 82.32 µm apart both ways, so each architecture has its own square 3 × 3 lattice, shifted sideways from the other two. White boxes are transistor clusters, darker patches are capacitors. Bias and control lines come up the dashed trunk and turn into each row; the event lines leave each row to the right.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>One cell: three pixel columns</h2>
+<figure><svg viewBox="0 0 1121 941" role="img" aria-label="One 82.32 micrometre cell with three vertical pixel columns: photodiodes centred in the open window, transistors under the stripes with the row buses over them, amplifier capacitors above">
+<defs><pattern id="hatch2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hatchline"/></pattern><marker id="ah2" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="ahp"/></marker><marker id="aw2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="awp"/></marker></defs>
+<rect x="100.0" y="396.8" width="758.9" height="130.5" class="stripe"/>
+<rect x="100.0" y="396.8" width="758.9" height="130.5" class="stripeh2"/>
+<rect x="100.0" y="256.4" width="758.9" height="130.5" class="stripe"/>
+<rect x="100.0" y="256.4" width="758.9" height="130.5" class="stripeh2"/>
+<rect x="100.0" y="116.0" width="758.9" height="130.5" class="stripe"/>
+<rect x="100.0" y="116.0" width="758.9" height="130.5" class="stripeh2"/>
+<rect x="100.0" y="856.9" width="758.9" height="37.8" class="stripe"/>
+<rect x="100.0" y="856.9" width="758.9" height="37.8" class="stripeh2"/>
+<rect x="109.0" y="86.4" width="203.4" height="661.2" class="col colA"/>
+<rect x="160.6" y="642.0" width="100.3" height="100.3" class="pdring"/>
+<rect x="174.7" y="656.1" width="72.0" height="72.0" class="pd"/>
+<text x="210.7" y="696.1" class="lbl inv" text-anchor="middle">PD A</text>
+<rect x="109.0" y="597.8" width="120.0" height="30.7" class="cap capA"/>
+<text x="169.0" y="617.1" class="lbl" text-anchor="middle">Cg 20 fF</text>
+<rect x="252.4" y="597.8" width="60.0" height="30.7" class="cap capA"/>
+<text x="282.4" y="617.1" class="lbl sm" text-anchor="middle">Cc</text>
+<rect x="109.0" y="281.3" width="96.2" height="243.4" class="nclu"/>
+<text x="157.1" y="513.7" class="lbl sm" text-anchor="middle">NMOS ×21</text>
+<rect x="221.1" y="276.3" width="91.3" height="248.4" class="pclu"/>
+<text x="266.8" y="513.7" class="lbl sm" text-anchor="middle">PMOS ×9</text>
+<rect x="109.0" y="91.8" width="176.0" height="167.4" class="cap capA"/>
+<text x="197.0" y="179.5" class="lbl" text-anchor="middle">C1 200 fF</text>
+<rect x="290.4" y="91.8" width="22.0" height="167.4" class="cap capA"/>
+<polyline points="210.7,642.0 210.7,635.2 240.7,635.2 240.7,524.7" class="wire"/>
+<text x="210.7" y="22.0" class="hdA" text-anchor="middle">A  standard DAVIS</text>
+<text x="210.7" y="38.0" class="lbl mut" text-anchor="middle">30 transistors, 250 fF</text>
+<text x="210.7" y="53.0" class="lbl mut" text-anchor="middle">column 22.6 µm wide</text>
+<rect x="325.0" y="86.4" width="203.4" height="661.2" class="col colB"/>
+<rect x="376.6" y="642.0" width="100.3" height="100.3" class="pdring"/>
+<rect x="390.7" y="656.1" width="72.0" height="72.0" class="pd"/>
+<text x="426.7" y="696.1" class="lbl inv" text-anchor="middle">PD B</text>
+<rect x="325.0" y="597.8" width="120.0" height="30.7" class="cap capB"/>
+<text x="385.0" y="617.1" class="lbl" text-anchor="middle">Cg 20 fF</text>
+<rect x="468.4" y="597.8" width="60.0" height="30.7" class="cap capB"/>
+<text x="498.4" y="617.1" class="lbl sm" text-anchor="middle">Cc</text>
+<rect x="325.0" y="281.3" width="83.4" height="243.4" class="nclu"/>
+<text x="366.7" y="513.7" class="lbl sm" text-anchor="middle">NMOS ×16</text>
+<rect x="444.1" y="301.7" width="84.3" height="223.0" class="pclu"/>
+<text x="486.2" y="513.7" class="lbl sm" text-anchor="middle">PMOS ×7</text>
+<rect x="325.0" y="91.8" width="176.0" height="167.4" class="cap capB"/>
+<text x="413.0" y="179.5" class="lbl" text-anchor="middle">C1 200 fF</text>
+<rect x="506.4" y="91.8" width="22.0" height="167.4" class="cap capB"/>
+<polyline points="426.7,642.0 426.7,635.2 456.7,635.2 456.7,524.7" class="wire"/>
+<text x="426.7" y="22.0" class="hdB" text-anchor="middle">B  classic DVS</text>
+<text x="426.7" y="38.0" class="lbl mut" text-anchor="middle">23 transistors, 250 fF</text>
+<text x="426.7" y="53.0" class="lbl mut" text-anchor="middle">column 22.6 µm wide</text>
+<rect x="541.0" y="96.7" width="296.3" height="650.9" class="col colC"/>
+<rect x="639.0" y="642.0" width="100.3" height="100.3" class="pdring"/>
+<rect x="653.1" y="656.1" width="72.0" height="72.0" class="pd"/>
+<text x="689.1" y="696.1" class="lbl inv" text-anchor="middle">PD C</text>
+<rect x="541.0" y="567.7" width="242.6" height="60.7" class="cap capC"/>
+<text x="662.3" y="602.1" class="lbl" text-anchor="middle">Cg 100 fF</text>
+<rect x="807.0" y="567.7" width="30.3" height="60.7" class="cap capC"/>
+<text x="822.1" y="602.1" class="lbl sm" text-anchor="middle">Cc</text>
+<rect x="541.0" y="276.3" width="126.9" height="248.4" class="nclu"/>
+<text x="604.5" y="513.7" class="lbl sm" text-anchor="middle">NMOS ×33</text>
+<rect x="698.5" y="276.3" width="138.8" height="248.4" class="pclu"/>
+<text x="767.9" y="513.7" class="lbl sm" text-anchor="middle">PMOS ×15</text>
+<rect x="541.0" y="159.8" width="296.3" height="99.4" class="cap capC"/>
+<text x="689.1" y="213.5" class="lbl" text-anchor="middle">C1 200 fF</text>
+<rect x="541.0" y="102.1" width="112.7" height="52.3" class="cap capC"/>
+<text x="597.3" y="132.2" class="lbl" text-anchor="middle">Caz1 40 fF</text>
+<rect x="659.1" y="102.1" width="112.7" height="52.3" class="cap capC"/>
+<text x="715.4" y="132.2" class="lbl" text-anchor="middle">Caz2 40 fF</text>
+<rect x="777.2" y="102.1" width="17.6" height="52.3" class="cap capC"/>
+<rect x="800.2" y="102.1" width="17.6" height="52.3" class="cap capC"/>
+<rect x="823.2" y="102.1" width="14.1" height="52.3" class="cap capC"/>
+<polyline points="689.1,642.0 689.1,635.2 795.3,635.2 795.3,524.7" class="wire"/>
+<text x="689.1" y="22.0" class="hdC" text-anchor="middle">C  high-sensitivity DAVIS</text>
+<text x="689.1" y="38.0" class="lbl mut" text-anchor="middle">48 transistors, 404 fF</text>
+<text x="689.1" y="53.0" class="lbl mut" text-anchor="middle">column 32.9 µm wide</text>
+<rect x="100.0" y="272.7" width="758.9" height="25.2" class="rail"/>
+<text x="122.5" y="289.3" class="lbl inv" text-anchor="start">VDD rail</text>
+<rect x="100.0" y="303.3" width="758.9" height="25.2" class="rail"/>
+<text x="122.5" y="319.9" class="lbl inv" text-anchor="start">VSS rail</text>
+<line x1="100.0" y1="504.5" x2="858.9" y2="504.5" class="glob" />
+<line x1="100.0" y1="499.5" x2="858.9" y2="499.5" class="glob" />
+<line x1="100.0" y1="494.4" x2="858.9" y2="494.4" class="glob" />
+<line x1="100.0" y1="489.4" x2="858.9" y2="489.4" class="glob" />
+<line x1="100.0" y1="484.4" x2="858.9" y2="484.4" class="glob" />
+<line x1="100.0" y1="479.3" x2="858.9" y2="479.3" class="glob" />
+<line x1="100.0" y1="474.3" x2="858.9" y2="474.3" class="glob" />
+<line x1="100.0" y1="469.2" x2="858.9" y2="469.2" class="glob" />
+<line x1="100.0" y1="464.2" x2="858.9" y2="464.2" class="glob" />
+<line x1="100.0" y1="459.2" x2="858.9" y2="459.2" class="glob" />
+<line x1="100.0" y1="454.1" x2="858.9" y2="454.1" class="glob" />
+<line x1="100.0" y1="449.1" x2="858.9" y2="449.1" class="glob" />
+<line x1="100.0" y1="444.1" x2="858.9" y2="444.1" class="glob" />
+<line x1="100.0" y1="439.0" x2="858.9" y2="439.0" class="glob" />
+<line x1="100.0" y1="434.0" x2="858.9" y2="434.0" class="glob" />
+<line x1="100.0" y1="428.9" x2="858.9" y2="428.9" class="glob" />
+<line x1="100.0" y1="423.9" x2="858.9" y2="423.9" class="sigl" />
+<line x1="100.0" y1="418.8" x2="858.9" y2="418.8" class="sigl" />
+<line x1="100.0" y1="413.8" x2="858.9" y2="413.8" class="sigl" />
+<line x1="100.0" y1="408.8" x2="858.9" y2="408.8" class="sigl" />
+<line x1="100.0" y1="403.7" x2="858.9" y2="403.7" class="sigl" />
+<line x1="100.0" y1="398.7" x2="858.9" y2="398.7" class="sigl" />
+<line x1="100.0" y1="393.6" x2="858.9" y2="393.6" class="sigl" />
+<line x1="100.0" y1="388.6" x2="858.9" y2="388.6" class="sigl" />
+<line x1="100.0" y1="383.6" x2="858.9" y2="383.6" class="sigl" />
+<line x1="100.0" y1="378.5" x2="858.9" y2="378.5" class="sigl" />
+<line x1="100.0" y1="373.5" x2="858.9" y2="373.5" class="sigl" />
+<line x1="100.0" y1="368.4" x2="858.9" y2="368.4" class="sigl" />
+<line x1="100.0" y1="363.4" x2="858.9" y2="363.4" class="sigl" />
+<line x1="100.0" y1="358.4" x2="858.9" y2="358.4" class="sigl" />
+<line x1="100.0" y1="353.3" x2="858.9" y2="353.3" class="sigl" />
+<line x1="100.0" y1="348.3" x2="858.9" y2="348.3" class="sigl" />
+<line x1="100.0" y1="343.2" x2="858.9" y2="343.2" class="sigl" />
+<line x1="100.0" y1="338.2" x2="858.9" y2="338.2" class="sigl" />
+<text x="868.9" y="305.6" class="side" text-anchor="start">Power rails, Metal4</text>
+<text x="868.9" y="378.0" class="side" text-anchor="start">18 ON / OFF lines of this row</text>
+<text x="868.9" y="395.0" class="side mut" text-anchor="start">Metal4, to the readout slot →</text>
+<text x="868.9" y="463.7" class="side" text-anchor="start">16 bias and control lines</text>
+<text x="868.9" y="480.7" class="side mut" text-anchor="start">Metal4, from the trunk on the right</text>
+<text x="868.9" y="186.2" class="side bandl" text-anchor="start">Metal5 stripe vapwr</text>
+<text x="868.9" y="272.2" class="side bandl" text-anchor="start">Metal5 stripe vgnd</text>
+<text x="868.9" y="523.3" class="side bandl" text-anchor="start">Metal5 stripe vdpwr</text>
+<text x="868.9" y="689.1" class="side" text-anchor="start">Open window: photodiodes</text>
+<text x="868.9" y="706.1" class="side mut" text-anchor="start">and their small capacitors only</text>
+<text x="868.9" y="94.0" class="side mut" text-anchor="start">Next open window</text>
+<line x1="568.0" y1="856.9" x2="568.0" y2="728.1" class="dimline" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
+<text x="575.0" y="796.5" class="diml" text-anchor="start">14.3 µm clear</text>
+<line x1="554.5" y1="728.1" x2="653.1" y2="728.1" class="lead" />
+<line x1="74.0" y1="856.9" x2="74.0" y2="527.3" class="dimline" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
+<text x="66.0" y="692.1" class="diml" text-anchor="middle" transform="rotate(-90 66.0 692.1)">open 36.62 µm</text>
+<line x1="74.0" y1="527.3" x2="74.0" y2="116.0" class="dimline" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
+<text x="66.0" y="321.6" class="diml" text-anchor="middle" transform="rotate(-90 66.0 321.6)">under Metal5 45.70 µm</text>
+<line x1="30.0" y1="856.9" x2="30.0" y2="116.0" class="dimline" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
+<text x="22.0" y="486.4" class="diml" text-anchor="middle" transform="rotate(-90 22.0 486.4)">row pitch 82.32 µm</text>
+<line x1="20.0" y1="856.9" x2="100.0" y2="856.9" class="lead" />
+<line x1="20.0" y1="527.3" x2="100.0" y2="527.3" class="lead" />
+<line x1="20.0" y1="116.0" x2="100.0" y2="116.0" class="lead" />
+<line x1="109.0" y1="918.7" x2="849.9" y2="918.7" class="dimline" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
+<text x="479.4" y="934.7" class="diml" text-anchor="middle">82.32 µm (lattice pitch)</text>
+</svg>
+<figcaption>One of the nine identical cells, to scale. From the diode upwards each column holds: the two photoreceptor capacitors (the diode wire passes between them), the NMOS and PMOS clusters side by side, then the amplifier capacitors. The 34 horizontal lines and the two rails are drawn at their real pitch; they cross only transistors, never a capacitor, and all of them lie under the Metal5 stripes. The amplifier capacitors end about 10 µm below the photodiodes of the next row.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>Pixel columns</h2>
+<div class="tw"><table>
+<tr><th>Pixel</th><th>Schematic</th><th class="n">Transistors</th><th class="n">Capacitors</th><th class="n">Width, µm</th><th class="n">Height used, µm</th><th class="n">Spare height</th><th class="n">Spare at 0.45</th></tr>
+<tr><td><b style='color:var(--a)'>A</b> standard DAVIS</td><td>davis_pixel_v2</td><td class='n'>30</td><td class='n'>250 fF</td><td class='n'>22.6</td><td class='n'>72.3</td><td class='n'>8.6</td><td class='n'>4.4</td></tr>
+<tr><td><b style='color:var(--b)'>B</b> classic DVS</td><td>dvs_pixel</td><td class='n'>23</td><td class='n'>250 fF</td><td class='n'>22.6</td><td class='n'>72.3</td><td class='n'>8.6</td><td class='n'>4.4</td></tr>
+<tr><td><b style='color:var(--c)'>C</b> high-sensitivity DAVIS</td><td>hs_pixel</td><td class='n'>48</td><td class='n'>404 fF</td><td class='n'>32.9</td><td class='n'>71.1</td><td class='n'>9.7</td><td class='n'>6.0</td></tr>
+</table></div>
+<p class="sub">Spare height is what remains before a column would reach the next row's photodiode. Capacitors are sized at 0.55 fF/µm² (Magic extracts 0.66–0.75 for the corrected finger cell); 0.45 is the parallel-plate lower bound. Transistor clusters use the layout generator's device cells and spacing rules plus 10 % width for wiring. These are block-level estimates, not routed cells.</p>
+</section>
+
+<section>
+<h2>Wiring plan</h2>
+<div class="tw"><table>
+<tr><th>Layer</th><th>Direction</th><th>Carries</th></tr>
+<tr><td>Metal1, Metal2</td><td>inside the column</td><td>pixel wiring, diode wire, capacitor connections</td></tr>
+<tr><td>Metal3</td><td>vertical</td><td>short drops from the row buses into each pixel; the bias and control trunk beside the slot (16 tracks); monitor taps down to the mux</td></tr>
+<tr><td>Metal4</td><td>horizontal</td><td>per row: VDD and VSS rails, 16 bias and control lines, 18 ON/OFF lines = 26 µm in the 28 µm transistor band</td></tr>
+<tr><td>Metal1–4 stacked</td><td>—</td><td>finger capacitors, never under a row bus</td></tr>
+</table></div>
+<p class="sub">Horizontal and vertical wires are on different layers, so nothing crosses on the same layer. One thing to watch in routing: the event lines of the other pixels pass over each pixel's amplifier. A grounded Metal3 plate under them, above the amplifier input, keeps their edges out of it; the post-layout simulation has to confirm that for pixel C, which has the highest gain.</p>
+</section>
+
+<section>
+<h2>The Metal5 power grid this is drawn for</h2>
+<figure><svg viewBox="0 0 925 376" role="img" aria-label="Metal5 coverage of one 82.32 micrometre period in three versions of the Tiny Tapeout power grid">
+<defs><pattern id="hatch3" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hatchline"/></pattern><marker id="ah3" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="ahp"/></marker><marker id="aw3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="awp"/></marker></defs>
+<rect x="16.0" y="75.6" width="658.6" height="36.8" class="barbg"/>
+<rect x="174.0" y="75.6" width="500.6" height="36.8" class="baro"/>
+<rect x="16.0" y="75.6" width="70.0" height="36.8" class="barm"/>
+<rect x="104.0" y="75.6" width="70.0" height="36.8" class="barm"/>
+<text x="16.0" y="53.6" class="lbl strong" text-anchor="start">My first model, now discarded</text>
+<text x="16.0" y="68.6" class="lbl mut" text-anchor="start">2 stripes × 8.75 µm, 2.25 µm apart: the SKY130 values</text>
+<text x="424.3" y="98.0" class="lbl" text-anchor="middle">open 62.57 µm</text>
+<text x="686.6" y="99.0" class="side bad" text-anchor="start">21 % metal · 19.75 µm covered</text>
+<rect x="16.0" y="179.6" width="658.6" height="36.8" class="barbg"/>
+<rect x="256.8" y="179.6" width="417.8" height="36.8" class="baro"/>
+<rect x="16.0" y="179.6" width="116.0" height="36.8" class="barm"/>
+<rect x="140.8" y="179.6" width="116.0" height="36.8" class="barm"/>
+<text x="16.0" y="157.6" class="lbl strong" text-anchor="start">GF180 chip of Dec 2025 (ttgf0p2, digital only)</text>
+<text x="16.0" y="172.6" class="lbl mut" text-anchor="start">2 stripes × 14.5 µm, 1.1 µm apart: vdpwr, vgnd</text>
+<text x="465.7" y="202.0" class="lbl" text-anchor="middle">open 52.22 µm</text>
+<text x="686.6" y="203.0" class="side " text-anchor="start">35 % metal · 30.10 µm covered</text>
+<rect x="16.0" y="283.6" width="658.6" height="36.8" class="barbg"/>
+<rect x="381.6" y="283.6" width="293.0" height="36.8" class="baro"/>
+<rect x="16.0" y="283.6" width="116.0" height="36.8" class="barm"/>
+<rect x="140.8" y="283.6" width="116.0" height="36.8" class="barm"/>
+<rect x="265.6" y="283.6" width="116.0" height="36.8" class="barm"/>
+<text x="16.0" y="261.6" class="lbl strong" text-anchor="start">GF180 build now, with the analog supply</text>
+<text x="16.0" y="276.6" class="lbl mut" text-anchor="start">3 stripes × 14.5 µm, 1.1 µm apart: vdpwr, vgnd, vapwr</text>
+<text x="528.1" y="306.0" class="lbl" text-anchor="middle">open 36.62 µm</text>
+<text x="686.6" y="307.0" class="side good" text-anchor="start">53 % metal · 45.70 µm covered</text>
+<line x1="16.0" y1="354.0" x2="674.6" y2="354.0" class="dimline" marker-start="url(#ah3)" marker-end="url(#ah3)"/>
+<text x="345.3" y="371.0" class="diml" text-anchor="middle">one period, 82.32 µm</text>
+</svg>
+<figcaption>One 82.32 µm period of the horizontal Metal5 stripes, from Tiny Tapeout's GF180 build script (<code>tt-multiplexer</code>, branch <code>dev-gf180mcuD</code>, <code>ol2/tt_top/build.py</code>). The floorplan uses the bottom row: three stripes, 53 % metal. With the diodes centred in the gap, the layout now tolerates a shift of the stripes of up to 14 µm either way.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>What I need you to confirm</h2>
+<ol class="dec">
+<li><b>The floorplan as drawn</b> <span class="chip rec">recommended</span><p>Vertical pixel columns of 24, 24 and 34 µm; one photodiode row per gap; transistors and row buses under the stripes; lattice at x 8–254 µm, trunk at x 255–265 µm, readout slot at x 266–345 µm.</p></li>
+<li><b>Ask Tiny Tapeout one question</b> <span class="chip open">open</span><p>"On the GF180 analog shuttle, is the Metal5 grid three stripes of 14.5 µm per 82.32 µm (vdpwr, vgnd, vapwr), with the middle stripe centred 39.2 µm above the bottom edge of a 1×2 analog tile?" I read this from their build script and could not check it against a finished chip layout. A shift is now harmless up to 14 µm; a fourth stripe would still matter.</p></li>
+<li><b>Pixel C thresholds from on-chip dividers</b> <span class="chip rec">recommended</span><p>VON ÷ 7.6 and VOFF ÷ 4.5 feed the C lattice, so no extra pin is needed. C then sits at about 4 % ON and 5.5 % OFF at typical when A and B are trimmed to 20 %, and stays within roughly 3.5–7 % over the corners and −40 to 85 °C. The cost: C's threshold cannot be swept on its own while A and B are in use. The alternative is two dedicated pins, which means generating VPR and IBIAS on the chip instead.</p></li>
+<li><b>Reset stays one global line from the board</b> <span class="chip open">your call</span><p>Simplest and already simulated. It loses most events of a burst, because one reset re-arms all 27 pixels. Per-pixel reset would add 9 lines to each row bus; the band has room for 3 more as drawn, so it would need the transistor band made about 4 µm taller, plus the sampler logic in the slot. I would keep the global reset on this tile.</p></li>
+<li><b>Where the 54 event lines go</b> <span class="chip rec">recommended</span><p>Along the three row buses into the readout slot, to the 8 × 8:1 output selector there, then eight wires along the top edge to the uo[7:0] pins.</p></li>
+</ol>
+</section>
+
+<section>
+<h2>Errors of mine found so far</h2>
+<ol class="dec">
+<li><b>The Metal5 model</b> <span class="chip fix">fixed here</span><p>I had taken the stripe width and spacing from the SKY130 version of the build script and assumed two stripes. The v4 and v5 layouts on your Mac were placed with that model, so most of their photodiodes are under metal. They are superseded by this floorplan.</p></li>
+<li><b>The capacitor cells in the v5 layout</b> <span class="chip fix">to fix</span><p>In D_mom_*.mag (checked against the copy on your Mac) the bus bars run parallel to the fingers, so the fingers are not connected to anything. The corrected cell is DRC clean and extracts at 0.75 fF/µm². The cells will be regenerated when layout starts.</p></li>
+<li><b>The strip sizes in the spec</b> <span class="chip fix">to fix</span><p>90 × 24, 85 × 24 and 111 × 34 µm came from a guessed capacitor density of 0.30 fF/µm². I will correct the spec, together with the Metal5 numbers and the tile width (346.64 µm, not 338.67), once you confirm this floorplan.</p></li>
+</ol>
+</section>
+
+<section>
+<h2>After you confirm</h2>
+<div class="steps">
+<div><b>1</b>Regenerate the capacitor cells and build the three column cells</div>
+<div><b>2</b>Route pixel A, then LVS against davis_pixel_v2</div>
+<div><b>3</b>Extract parasitics, rerun the step and ramp tests post-layout</div>
+<div><b>4</b>Same for B and C, resize capacitors to the extracted values</div>
+<div><b>5</b>Place the 27 pixels and periphery, route row buses, trunk, rails</div>
+<div><b>6</b>Whole-tile DRC, LVS and the 27-pixel readout simulation</div>
+</div>
+</section>
+</main></body></html>

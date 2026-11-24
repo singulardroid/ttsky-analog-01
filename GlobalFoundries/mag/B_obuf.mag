@@ -1,0 +1,68 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1707659874
+<< psubdiffcont >>
+rect 14 14 1382 102
+rect 14 2154 1382 2242
+rect 14 102 102 2154
+rect 1294 102 1382 2154
+<< psubdiff >>
+rect 0 0 1396 116
+rect 0 2140 1396 2256
+rect 0 102 116 2154
+rect 1280 102 1396 2154
+<< metal1 >>
+rect 2 2 1394 114
+rect 2 2142 1394 2254
+rect 2 102 114 2154
+rect 1282 102 1394 2154
+rect 1784 108 4076 220
+rect 1784 2896 4076 3008
+rect 1784 208 1896 2908
+rect 3964 208 4076 2908
+<< nsubdiffcont >>
+rect 1796 120 4064 208
+rect 1796 2908 4064 2996
+rect 1796 208 1884 2908
+rect 3976 208 4064 2908
+<< nsubdiff >>
+rect 1782 106 4078 222
+rect 1782 2894 4078 3010
+rect 1782 208 1898 2908
+rect 3962 208 4078 2908
+<< nwell >>
+rect 1676 0 4184 3116
+use D_n_2_1_m1_g0  Mb1
+timestamp 1795550443
+transform 1 0 434 0 1 550
+box -212 -328 212 328
+use D_n_2_1_m1_g0  Mb2
+timestamp 1795550443
+transform 1 0 962 0 1 550
+box -212 -328 212 328
+use D_n_4_1_m1_g0  Mm1
+timestamp 1795550444
+transform 1 0 434 0 1 1506
+box -212 -528 212 528
+use D_n_4_1_m1_g0  Mm2
+timestamp 1795550444
+transform 1 0 962 0 1 1506
+box -212 -528 212 528
+use D_p_4_1_m1_g0  Mpb
+timestamp 1795550445
+transform 1 0 2278 0 1 918
+box -274 -590 274 590
+use D_p_4_1_m1_g0  Mt
+timestamp 1795550445
+transform 1 0 2278 0 1 2198
+box -274 -590 274 590
+use D_p_8_1_m1_g0  Mi1
+timestamp 1795550445
+transform 1 0 2930 0 1 1318
+box -274 -990 274 990
+use D_p_8_1_m1_g0  Mi2
+timestamp 1795550445
+transform 1 0 3582 0 1 1318
+box -274 -990 274 990
+<< end >>

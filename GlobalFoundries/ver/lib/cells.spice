@@ -1,0 +1,272 @@
+* GF180 cells for the DAVIS tile -- generated from the xschem netlists (tb_davis_px.spice) + hand-written tile cells
+
+* devices: nfet_03v3 / pfet_03v3 (sm141064), diode_nw2ps_03v3; sizes in metres
+
+* expanding   symbol:  davis_px.sym # of pins=20
+** sym_path: /foss/designs/ttsky-analog-01/GlobalFoundries/xschem/davis_px.sym
+** sch_path: /foss/designs/ttsky-analog-01/GlobalFoundries/xschem/davis_px.sch
+.subckt photo_emul VDD IIN VSS IOUT
+XM1 IIN IIN VSS VSS nfet_03v3 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=10
+XM2 net1 IIN VSS VSS nfet_03v3 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM3 net1 net1 VDD VDD pfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=10
+XM4 IOUT net1 VDD VDD pfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+.subckt logpr VDD VPR PD VSS VLOG VFB
+XMp VLOG VPR VDD VDD pfet_03v3 L=2u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMn VLOG PD VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMfb VFB VLOG PD VSS nfet_03v3 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+.subckt sf_buf VDD VIN IBIAS VSS VOUT
+XMsf VDD VIN VOUT VSS nfet_03v3 L=0.5u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMb VOUT IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMb1 IBIAS IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+.subckt diffamp VDD VIN VDB RST VSS VOUT
+XMdp VOUT VDB VDD VDD pfet_03v3 L=2u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMdn VOUT X VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMr X RST VOUT VSS nfet_03v3 L=0.5u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+C1 VIN X 200f
+C2 X VOUT 20f
+.ends
+
+.subckt cmp_onoff VDD VDIFF VON VOFF VSS ON OFF
+XMpon ON VON VDD VDD pfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMon ON VDIFF VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMpoff OFF VOFF VDD VDD pfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMoff OFF VDIFF VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+.subckt inv VDD A VSS Y
+XMp Y A VDD VDD pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMn Y A VSS VSS nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+.subckt amux4 VDD IN0 IN1 IN2 IN3 S0 S1 VSS OUT
+xs0 VDD S0 VSS S0B inv
+xs1 VDD S1 VSS S1B inv
+xa VDD IN0 S0B S0 VSS m01 tgate
+xb VDD IN1 S0 S0B VSS m01 tgate
+xc VDD IN2 S0B S0 VSS m23 tgate
+xd VDD IN3 S0 S0B VSS m23 tgate
+xe VDD m01 S1B S1 VSS OUT tgate
+xf VDD m23 S1 S1B VSS OUT tgate
+.ends
+
+.subckt obuf VDD VIN IBIAS VSS VOUT
+XMb1 IBIAS IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMb2 pb IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMpb pb pb VDD VDD pfet_03v3 L=1u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMt tail pb VDD VDD pfet_03v3 L=1u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMi1 n1 VIN tail VDD pfet_03v3 L=1u W=8u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMi2 VOUT VOUT tail VDD pfet_03v3 L=1u W=8u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMm1 n1 n1 VSS VSS nfet_03v3 L=1u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMm2 VOUT n1 VSS VSS nfet_03v3 L=1u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+.subckt tgate VDD A EN ENB VSS B
+XMn A EN B VSS nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XMp A ENB B VDD pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+
+* ---- davis_pixel (tile pixel A: shared-PD DAVIS, = davis_px without emulator / mux / buffer; own COL + Mcol)
+.subckt davis_pixel VDD PD VPR VDB VON VOFF IB_SF RST RST_B TX_B SEL VSS ON OFF VLOG VSF VDIFF COL
+D1 VSS PD diode_nw2ps_03v3 area=64p pj=32u
+x3 VDD VPR PD VSS VLOG vint logpr
+x2 VDD VLOG IB_SF VSS VSF sf_buf
+x4 VDD VSF VDB RST VSS VDIFF diffamp
+x5 VDD VDIFF VON VOFF VSS on_a off_a cmp_onoff
+xi1 VDD on_a VSS on_b inv
+xi2 VDD on_b VSS ON inv
+xi3 VDD off_a VSS OFF inv
+XMrst vint RST_B VDD VDD pfet_03v3 L=0.28u W=0.84u nf=1
+XMtx vs TX_B vint VDD pfet_03v3 L=0.28u W=0.42u nf=1
+Cs vs VSS 16f
+XMsfa VDD vs nsf VSS nfet_03v3 L=0.5u W=1u nf=1
+XMsel nsf SEL COL VSS nfet_03v3 L=0.28u W=1u nf=1
+XMcol COL IB_SF VSS VSS nfet_03v3 L=1u W=2u nf=1
+.ends
+
+* ---- dvs_pixel (tile pixel B: classic DVS = davis_pixel without the APS; VFB drain of Mfb tied to VDD)
+.subckt dvs_pixel VDD PD VPR VDB VON VOFF IB_SF RST VSS ON OFF VLOG VSF VDIFF
+D1 VSS PD diode_nw2ps_03v3 area=64p pj=32u
+x3 VDD VPR PD VSS VLOG VDD logpr
+x2 VDD VLOG IB_SF VSS VSF sf_buf
+x4 VDD VSF VDB RST VSS VDIFF diffamp
+x5 VDD VDIFF VON VOFF VSS on_a off_a cmp_onoff
+xi1 VDD on_a VSS on_b inv
+xi2 VDD on_b VSS ON inv
+xi3 VDD off_a VSS OFF inv
+.ends
+
+
+* ---- logpr_c: log photoreceptor with loop compensation (Cc 10 fF Miller VLOG-PD + Cg 20 fF at VLOG): peaking < 0.3 dB
+*      from 10 pA to 10 nA (uncompensated: up to 9.5 dB and wrong-polarity events). Verified 2026-11-14.
+.subckt logpr_c VDD VPR PD VSS VLOG VFB
+x1 VDD VPR PD VSS VLOG VFB logpr
+Cc VLOG PD 10f
+Cg VLOG VSS 20f
+.ends
+
+* ---- davis_pixel_v2 (pixel A rev 2): logpr_c + drain cascode Mac (gate on VDB) between the APS node and Mfb, so the
+*      frame reset/transfer edges do not kick the photoreceptor (false event pairs with 150 us exposures without it)
+.subckt davis_pixel_v2 VDD PD VPR VDB VON VOFF IB_SF RST RST_B TX_B SEL VSS ON OFF VLOG VSF VDIFF COL
+D1 VSS PD diode_nw2ps_03v3 area=64p pj=32u
+x3 VDD VPR PD VSS VLOG vfb logpr_c
+XMac vint VDB vfb VSS nfet_03v3 L=0.5u W=1u nf=1
+x2 VDD VLOG IB_SF VSS VSF sf_buf
+x4 VDD VSF VDB RST VSS VDIFF diffamp
+x5 VDD VDIFF VON VOFF VSS on_a off_a cmp_onoff
+xi1 VDD on_a VSS on_b inv
+xi2 VDD on_b VSS ON inv
+xi3 VDD off_a VSS OFF inv
+XMrst vint RST_B VDD VDD pfet_03v3 L=0.28u W=0.84u nf=1
+XMtx vs TX_B vint VDD pfet_03v3 L=0.28u W=0.42u nf=1
+Cs vs VSS 16f
+XMsfa VDD vs nsf VSS nfet_03v3 L=0.5u W=1u nf=1
+XMsel nsf SEL COL VSS nfet_03v3 L=0.28u W=1u nf=1
+XMcol COL IB_SF VSS VSS nfet_03v3 L=1u W=2u nf=1
+.ends
+
+* ---- dvs_pixel_v2 (pixel B rev 2): classic DVS with logpr_c
+.subckt dvs_pixel_v2 VDD PD VPR VDB VON VOFF IB_SF RST VSS ON OFF VLOG VSF VDIFF
+D1 VSS PD diode_nw2ps_03v3 area=64p pj=32u
+x3 VDD VPR PD VSS VLOG VDD logpr_c
+x2 VDD VLOG IB_SF VSS VSF sf_buf
+x4 VDD VSF VDB RST VSS VDIFF diffamp
+x5 VDD VDIFF VON VOFF VSS on_a off_a cmp_onoff
+xi1 VDD on_a VSS on_b inv
+xi2 VDD on_b VSS ON inv
+xi3 VDD off_a VSS OFF inv
+.ends
+
+
+* ---- logpr_c2: as logpr_c but Cg 100 fF (noise sigma 1.3 % contrast instead of 2.4 %, latency 6 us at 1 nA instead of 3)
+.subckt logpr_c2 VDD VPR PD VSS VLOG VFB
+x1 VDD VPR PD VSS VLOG VFB logpr
+Cc VLOG PD 10f
+Cg VLOG VSS 100f
+.ends
+
+* ---- hs_pixel (tile pixel C, high-sensitivity DAVIS): logpr_c2 + cascoded APS + high-gain differencing amp
+*      (C1 200 fF / C2 4 fF = 50, long devices for open-loop gain) + auto-zeroed comparators with capacitive thresholds:
+*      AZ (global, overlaps RST and ends ~0.5 us after it) diode-connects each comparator so Caz stores its own trip
+*      point + the reset level; after AZ the bottom plate of Cth steps by VON (ON side, up) / VOFF (OFF side, down),
+*      so the thresholds are VON*Cth/Caz and VOFF*Cth/Caz at VDIFF (Cth 5 fF, Caz 40 fF: theta = 0.095 * VON), i.e. set by
+*      a capacitor ratio and two pin voltages of ~0.2-0.6 V, independent of transistor offsets and reset charge injection.
+.subckt hs_pixel VDD PD VPR VDB VON VOFF IB_SF RST AZ EVEN RST_B TX_B SEL VSS ON OFF VLOG VSF VDIFF COL
+D1 VSS PD diode_nw2ps_03v3 area=64p pj=32u
+x3 VDD VPR PD VSS VLOG vfb logpr_c2
+XMac vint VDB vfb VSS nfet_03v3 L=0.5u W=1u nf=1
+x2 VDD VLOG IB_SF VSS VSF sf_buf
+* differencing amplifier
+XMdp VDIFF VDB VDD VDD pfet_03v3 L=4u W=2u nf=1
+XMdn VDIFF X VSS VSS nfet_03v3 L=2u W=2u nf=1
+XMr X RST VDIFF VSS nfet_03v3 L=0.28u W=0.22u nf=1
+C1 VSF X 200f
+C2 X VDIFF 4f
+* auto-zero control: AZ is re-timed inside the pixel so that the auto-zero switches (AZi) open BEFORE the threshold
+* step is applied (AZB2, one inverter later), whatever the edge speed of the global AZ line
+xazb VDD AZ VSS AZB inv
+xazi VDD AZB VSS AZi inv
+xazb2 VDD AZi VSS AZB2 inv
+* ON comparator
+Caz1 VDIFF gon 40f
+Cth1 tbon gon 5f
+XSon1 tbon AZi VSS VSS nfet_03v3 L=0.28u W=0.42u nf=1
+XSon2 tbon AZB2 VON VSS nfet_03v3 L=0.28u W=0.42u nf=1
+XMn1 onx gon VSS VSS nfet_03v3 L=1u W=2u nf=1
+XMp1 onx VDB VDD VDD pfet_03v3 L=4u W=2u nf=1
+XSaz1 onx AZi gon VSS nfet_03v3 L=0.28u W=0.22u nf=1
+* OFF comparator
+Caz2 VDIFF goff 40f
+Cth2 tboff goff 5f
+XSoff1 tboff AZi VOFF VSS nfet_03v3 L=0.28u W=0.42u nf=1
+XSoff2 tboff AZB2 VSS VSS nfet_03v3 L=0.28u W=0.42u nf=1
+XMn2 offx goff VSS VSS nfet_03v3 L=1u W=2u nf=1
+XMp2 offx VDB VDD VDD pfet_03v3 L=4u W=2u nf=1
+XSaz2 offx AZi goff VSS nfet_03v3 L=0.28u W=0.22u nf=1
+* outputs gated with EVEN (global event enable from the board: low during RST + AZ and ~1 us after, while the
+* comparator outputs leave mid-rail): ON = onx AND EVEN, OFF = !offx AND EVEN
+xevb VDD EVEN VSS EVB inv
+xi1 VDD onx VSS on_b inv
+xn1 VDD on_b EVB VSS ON nor2
+xn2 VDD offx EVB VSS OFF nor2
+* APS
+XMrst vint RST_B VDD VDD pfet_03v3 L=0.28u W=0.84u nf=1
+XMtx vs TX_B vint VDD pfet_03v3 L=0.28u W=0.42u nf=1
+Cs vs VSS 16f
+XMsfa VDD vs nsf VSS nfet_03v3 L=0.5u W=1u nf=1
+XMsel nsf SEL COL VSS nfet_03v3 L=0.28u W=1u nf=1
+XMcol COL IB_SF VSS VSS nfet_03v3 L=1u W=2u nf=1
+.ends
+
+.subckt nor2 VDD A B VSS Y
+XMp1 n1 A VDD VDD pfet_03v3 L=0.28u W=2u nf=1
+XMp2 Y B n1 VDD pfet_03v3 L=0.28u W=2u nf=1
+XMn1 Y A VSS VSS nfet_03v3 L=0.28u W=1u nf=1
+XMn2 Y B VSS VSS nfet_03v3 L=0.28u W=1u nf=1
+.ends
+
+* ---- emu_sink: per-pixel part of the emulator bank (Mk2 m=2 /5 via Men on EMU_EN; Mks m=1 /10 with source switch Msw on STEP)
+.subckt emu_sink PD EMU_SRC EMU_EN STEP VSS
+XMk2 e EMU_SRC VSS VSS nfet_03v3 L=1u W=1u nf=1 m=2
+XMen PD EMU_EN e VSS nfet_03v3 L=0.5u W=1u nf=1
+XMks PD EMU_SRC ss VSS nfet_03v3 L=1u W=1u nf=1
+XMsw ss STEP VSS VSS nfet_03v3 L=0.28u W=2u nf=1
+.ends
+
+* ---- emu_mirror: block 1 (IPH/100) + Mk1 diode m=10 -> EMU_SRC gate line
+.subckt emu_mirror VDD IPH VSS EMU_SRC
+x1 VDD IPH VSS EMU_SRC photo_emul
+XMk1 EMU_SRC EMU_SRC VSS VSS nfet_03v3 L=1u W=1u nf=1 m=10
+.ends
+
+* ---- biasgen: IBIAS 1 uA into the pin -> VDB (0.5 uA diffamp load), IB_SF (0.4 uA total), IB_BUF (10 uA)
+.subckt biasgen VDD IBIAS VSS VDB IB_SF IB_BUF
+XMb0 IBIAS IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 m=2
+XMn1 VDB IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1
+XMpdb VDB VDB VDD VDD pfet_03v3 L=2u W=2u nf=1
+XMn2 pb IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 m=2
+XMpb pb pb VDD VDD pfet_03v3 L=1u W=2u nf=1 m=10
+XMpsf IB_SF pb VDD VDD pfet_03v3 L=1u W=2u nf=1 m=4
+XMpbuf IB_BUF pb VDD VDD pfet_03v3 L=1u W=20u nf=1 m=10
+.ends
+
+* ---- tielo
+.subckt tielo VDD VSS Y
+XMn Y VDD VSS VSS nfet_03v3 L=0.28u W=0.5u nf=1
+.ends
+

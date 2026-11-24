@@ -1,0 +1,1084 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1753377935
+<< psubdiffcont >>
+rect 14 14 15686 102
+rect 14 2466 15686 2554
+rect 14 102 102 2466
+rect 15598 102 15686 2466
+<< psubdiff >>
+rect 0 0 15700 116
+rect 0 2452 15700 2568
+rect 0 102 116 2466
+rect 15584 102 15700 2466
+<< metal1 >>
+rect 2 2 15698 114
+rect 2 2454 15698 2566
+rect 2 102 114 2466
+rect 15586 102 15698 2466
+rect 108 2956 15176 3068
+rect 108 7584 15176 7696
+rect 108 3056 220 7596
+rect 15064 3056 15176 7596
+<< nsubdiffcont >>
+rect 120 2968 15164 3056
+rect 120 7596 15164 7684
+rect 120 3056 208 7596
+rect 15076 3056 15164 7596
+<< nsubdiff >>
+rect 106 2954 15178 3070
+rect 106 7582 15178 7698
+rect 106 3056 222 7596
+rect 15062 3056 15178 7596
+<< nwell >>
+rect 0 2848 15284 7804
+use D_n_1_0p28_m1_g0  xs0_Mn
+timestamp 1795550442
+transform 1 0 362 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xs1_Mn
+timestamp 1795550442
+transform 1 0 746 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xs2_Mn
+timestamp 1795550442
+transform 1 0 1130 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa0_0_Mn
+timestamp 1795550442
+transform 1 0 1514 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb0_0_Mn
+timestamp 1795550442
+transform 1 0 1898 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa0_1_Mn
+timestamp 1795550442
+transform 1 0 2282 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb0_1_Mn
+timestamp 1795550442
+transform 1 0 2666 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa0_2_Mn
+timestamp 1795550442
+transform 1 0 3050 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb0_2_Mn
+timestamp 1795550442
+transform 1 0 3434 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa0_3_Mn
+timestamp 1795550442
+transform 1 0 3818 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb0_3_Mn
+timestamp 1795550442
+transform 1 0 4202 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc0_0_Mn
+timestamp 1795550442
+transform 1 0 4586 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd0_0_Mn
+timestamp 1795550442
+transform 1 0 4970 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc0_1_Mn
+timestamp 1795550442
+transform 1 0 5354 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd0_1_Mn
+timestamp 1795550442
+transform 1 0 5738 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xe0_Mn
+timestamp 1795550442
+transform 1 0 6122 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xf0_Mn
+timestamp 1795550442
+transform 1 0 6506 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xi0_Mn
+timestamp 1795550442
+transform 1 0 6890 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xj0_Mn
+timestamp 1795550442
+transform 1 0 7274 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa1_0_Mn
+timestamp 1795550442
+transform 1 0 7658 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb1_0_Mn
+timestamp 1795550442
+transform 1 0 8042 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa1_1_Mn
+timestamp 1795550442
+transform 1 0 8426 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb1_1_Mn
+timestamp 1795550442
+transform 1 0 8810 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa1_2_Mn
+timestamp 1795550442
+transform 1 0 9194 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb1_2_Mn
+timestamp 1795550442
+transform 1 0 9578 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa1_3_Mn
+timestamp 1795550442
+transform 1 0 9962 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb1_3_Mn
+timestamp 1795550442
+transform 1 0 10346 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc1_0_Mn
+timestamp 1795550442
+transform 1 0 10730 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd1_0_Mn
+timestamp 1795550442
+transform 1 0 11114 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc1_1_Mn
+timestamp 1795550442
+transform 1 0 11498 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd1_1_Mn
+timestamp 1795550442
+transform 1 0 11882 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xe1_Mn
+timestamp 1795550442
+transform 1 0 12266 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xf1_Mn
+timestamp 1795550442
+transform 1 0 12650 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xi1_Mn
+timestamp 1795550442
+transform 1 0 13034 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xj1_Mn
+timestamp 1795550442
+transform 1 0 13418 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa2_0_Mn
+timestamp 1795550442
+transform 1 0 13802 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb2_0_Mn
+timestamp 1795550442
+transform 1 0 14186 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa2_1_Mn
+timestamp 1795550442
+transform 1 0 14570 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb2_1_Mn
+timestamp 1795550442
+transform 1 0 14954 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa2_2_Mn
+timestamp 1795550442
+transform 1 0 15338 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb2_2_Mn
+timestamp 1795550442
+transform 1 0 362 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa2_3_Mn
+timestamp 1795550442
+transform 1 0 746 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb2_3_Mn
+timestamp 1795550442
+transform 1 0 1130 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc2_0_Mn
+timestamp 1795550442
+transform 1 0 1514 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd2_0_Mn
+timestamp 1795550442
+transform 1 0 1898 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc2_1_Mn
+timestamp 1795550442
+transform 1 0 2282 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd2_1_Mn
+timestamp 1795550442
+transform 1 0 2666 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xe2_Mn
+timestamp 1795550442
+transform 1 0 3050 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xf2_Mn
+timestamp 1795550442
+transform 1 0 3434 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xi2_Mn
+timestamp 1795550442
+transform 1 0 3818 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xj2_Mn
+timestamp 1795550442
+transform 1 0 4202 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa3_0_Mn
+timestamp 1795550442
+transform 1 0 4586 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb3_0_Mn
+timestamp 1795550442
+transform 1 0 4970 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa3_1_Mn
+timestamp 1795550442
+transform 1 0 5354 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb3_1_Mn
+timestamp 1795550442
+transform 1 0 5738 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa3_2_Mn
+timestamp 1795550442
+transform 1 0 6122 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb3_2_Mn
+timestamp 1795550442
+transform 1 0 6506 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa3_3_Mn
+timestamp 1795550442
+transform 1 0 6890 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb3_3_Mn
+timestamp 1795550442
+transform 1 0 7274 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc3_0_Mn
+timestamp 1795550442
+transform 1 0 7658 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd3_0_Mn
+timestamp 1795550442
+transform 1 0 8042 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc3_1_Mn
+timestamp 1795550442
+transform 1 0 8426 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd3_1_Mn
+timestamp 1795550442
+transform 1 0 8810 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xe3_Mn
+timestamp 1795550442
+transform 1 0 9194 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xf3_Mn
+timestamp 1795550442
+transform 1 0 9578 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xi3_Mn
+timestamp 1795550442
+transform 1 0 9962 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xj3_Mn
+timestamp 1795550442
+transform 1 0 10346 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa4_0_Mn
+timestamp 1795550442
+transform 1 0 10730 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb4_0_Mn
+timestamp 1795550442
+transform 1 0 11114 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa4_1_Mn
+timestamp 1795550442
+transform 1 0 11498 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb4_1_Mn
+timestamp 1795550442
+transform 1 0 11882 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa4_2_Mn
+timestamp 1795550442
+transform 1 0 12266 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb4_2_Mn
+timestamp 1795550442
+transform 1 0 12650 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa4_3_Mn
+timestamp 1795550442
+transform 1 0 13034 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb4_3_Mn
+timestamp 1795550442
+transform 1 0 13418 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc4_0_Mn
+timestamp 1795550442
+transform 1 0 13802 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd4_0_Mn
+timestamp 1795550442
+transform 1 0 14186 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc4_1_Mn
+timestamp 1795550442
+transform 1 0 14570 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd4_1_Mn
+timestamp 1795550442
+transform 1 0 14954 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xe4_Mn
+timestamp 1795550442
+transform 1 0 15338 0 1 1006
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xf4_Mn
+timestamp 1795550442
+transform 1 0 362 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xi4_Mn
+timestamp 1795550442
+transform 1 0 746 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xj4_Mn
+timestamp 1795550442
+transform 1 0 1130 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa5_0_Mn
+timestamp 1795550442
+transform 1 0 1514 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb5_0_Mn
+timestamp 1795550442
+transform 1 0 1898 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa5_1_Mn
+timestamp 1795550442
+transform 1 0 2282 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb5_1_Mn
+timestamp 1795550442
+transform 1 0 2666 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa5_2_Mn
+timestamp 1795550442
+transform 1 0 3050 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb5_2_Mn
+timestamp 1795550442
+transform 1 0 3434 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa5_3_Mn
+timestamp 1795550442
+transform 1 0 3818 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb5_3_Mn
+timestamp 1795550442
+transform 1 0 4202 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc5_0_Mn
+timestamp 1795550442
+transform 1 0 4586 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd5_0_Mn
+timestamp 1795550442
+transform 1 0 4970 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc5_1_Mn
+timestamp 1795550442
+transform 1 0 5354 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd5_1_Mn
+timestamp 1795550442
+transform 1 0 5738 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xe5_Mn
+timestamp 1795550442
+transform 1 0 6122 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xf5_Mn
+timestamp 1795550442
+transform 1 0 6506 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xi5_Mn
+timestamp 1795550442
+transform 1 0 6890 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xj5_Mn
+timestamp 1795550442
+transform 1 0 7274 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa6_0_Mn
+timestamp 1795550442
+transform 1 0 7658 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb6_0_Mn
+timestamp 1795550442
+transform 1 0 8042 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa6_1_Mn
+timestamp 1795550442
+transform 1 0 8426 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb6_1_Mn
+timestamp 1795550442
+transform 1 0 8810 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa6_2_Mn
+timestamp 1795550442
+transform 1 0 9194 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb6_2_Mn
+timestamp 1795550442
+transform 1 0 9578 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa6_3_Mn
+timestamp 1795550442
+transform 1 0 9962 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb6_3_Mn
+timestamp 1795550442
+transform 1 0 10346 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc6_0_Mn
+timestamp 1795550442
+transform 1 0 10730 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd6_0_Mn
+timestamp 1795550442
+transform 1 0 11114 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc6_1_Mn
+timestamp 1795550442
+transform 1 0 11498 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd6_1_Mn
+timestamp 1795550442
+transform 1 0 11882 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xe6_Mn
+timestamp 1795550442
+transform 1 0 12266 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xf6_Mn
+timestamp 1795550442
+transform 1 0 12650 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xi6_Mn
+timestamp 1795550442
+transform 1 0 13034 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xj6_Mn
+timestamp 1795550442
+transform 1 0 13418 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa7_0_Mn
+timestamp 1795550442
+transform 1 0 13802 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb7_0_Mn
+timestamp 1795550442
+transform 1 0 14186 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa7_1_Mn
+timestamp 1795550442
+transform 1 0 14570 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb7_1_Mn
+timestamp 1795550442
+transform 1 0 14954 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa7_2_Mn
+timestamp 1795550442
+transform 1 0 15338 0 1 1562
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb7_2_Mn
+timestamp 1795550442
+transform 1 0 362 0 1 2118
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa7_3_Mn
+timestamp 1795550442
+transform 1 0 746 0 1 2118
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb7_3_Mn
+timestamp 1795550442
+transform 1 0 1130 0 1 2118
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc7_0_Mn
+timestamp 1795550442
+transform 1 0 1514 0 1 2118
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd7_0_Mn
+timestamp 1795550442
+transform 1 0 1898 0 1 2118
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xc7_1_Mn
+timestamp 1795550442
+transform 1 0 2282 0 1 2118
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xd7_1_Mn
+timestamp 1795550442
+transform 1 0 2666 0 1 2118
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xe7_Mn
+timestamp 1795550442
+transform 1 0 3050 0 1 2118
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xf7_Mn
+timestamp 1795550442
+transform 1 0 3434 0 1 2118
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xi7_Mn
+timestamp 1795550442
+transform 1 0 3818 0 1 2118
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xj7_Mn
+timestamp 1795550442
+transform 1 0 4202 0 1 2118
+box -140 -228 140 228
+use D_p_2_0p28_m1_g0  xs0_Mp
+timestamp 1795550444
+transform 1 0 530 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xs1_Mp
+timestamp 1795550444
+transform 1 0 1038 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xs2_Mp
+timestamp 1795550444
+transform 1 0 1546 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa0_0_Mp
+timestamp 1795550444
+transform 1 0 2054 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb0_0_Mp
+timestamp 1795550444
+transform 1 0 2562 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa0_1_Mp
+timestamp 1795550444
+transform 1 0 3070 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb0_1_Mp
+timestamp 1795550444
+transform 1 0 3578 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa0_2_Mp
+timestamp 1795550444
+transform 1 0 4086 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb0_2_Mp
+timestamp 1795550444
+transform 1 0 4594 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa0_3_Mp
+timestamp 1795550444
+transform 1 0 5102 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb0_3_Mp
+timestamp 1795550444
+transform 1 0 5610 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc0_0_Mp
+timestamp 1795550444
+transform 1 0 6118 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd0_0_Mp
+timestamp 1795550444
+transform 1 0 6626 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc0_1_Mp
+timestamp 1795550444
+transform 1 0 7134 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd0_1_Mp
+timestamp 1795550444
+transform 1 0 7642 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xe0_Mp
+timestamp 1795550444
+transform 1 0 8150 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xf0_Mp
+timestamp 1795550444
+transform 1 0 8658 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xi0_Mp
+timestamp 1795550444
+transform 1 0 9166 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xj0_Mp
+timestamp 1795550444
+transform 1 0 9674 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa1_0_Mp
+timestamp 1795550444
+transform 1 0 10182 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb1_0_Mp
+timestamp 1795550444
+transform 1 0 10690 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa1_1_Mp
+timestamp 1795550444
+transform 1 0 11198 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb1_1_Mp
+timestamp 1795550444
+transform 1 0 11706 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa1_2_Mp
+timestamp 1795550444
+transform 1 0 12214 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb1_2_Mp
+timestamp 1795550444
+transform 1 0 12722 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa1_3_Mp
+timestamp 1795550444
+transform 1 0 13230 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb1_3_Mp
+timestamp 1795550444
+transform 1 0 13738 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc1_0_Mp
+timestamp 1795550444
+transform 1 0 14246 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd1_0_Mp
+timestamp 1795550444
+transform 1 0 14754 0 1 3566
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc1_1_Mp
+timestamp 1795550444
+transform 1 0 530 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd1_1_Mp
+timestamp 1795550444
+transform 1 0 1038 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xe1_Mp
+timestamp 1795550444
+transform 1 0 1546 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xf1_Mp
+timestamp 1795550444
+transform 1 0 2054 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xi1_Mp
+timestamp 1795550444
+transform 1 0 2562 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xj1_Mp
+timestamp 1795550444
+transform 1 0 3070 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa2_0_Mp
+timestamp 1795550444
+transform 1 0 3578 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb2_0_Mp
+timestamp 1795550444
+transform 1 0 4086 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa2_1_Mp
+timestamp 1795550444
+transform 1 0 4594 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb2_1_Mp
+timestamp 1795550444
+transform 1 0 5102 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa2_2_Mp
+timestamp 1795550444
+transform 1 0 5610 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb2_2_Mp
+timestamp 1795550444
+transform 1 0 6118 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa2_3_Mp
+timestamp 1795550444
+transform 1 0 6626 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb2_3_Mp
+timestamp 1795550444
+transform 1 0 7134 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc2_0_Mp
+timestamp 1795550444
+transform 1 0 7642 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd2_0_Mp
+timestamp 1795550444
+transform 1 0 8150 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc2_1_Mp
+timestamp 1795550444
+transform 1 0 8658 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd2_1_Mp
+timestamp 1795550444
+transform 1 0 9166 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xe2_Mp
+timestamp 1795550444
+transform 1 0 9674 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xf2_Mp
+timestamp 1795550444
+transform 1 0 10182 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xi2_Mp
+timestamp 1795550444
+transform 1 0 10690 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xj2_Mp
+timestamp 1795550444
+transform 1 0 11198 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa3_0_Mp
+timestamp 1795550444
+transform 1 0 11706 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb3_0_Mp
+timestamp 1795550444
+transform 1 0 12214 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa3_1_Mp
+timestamp 1795550444
+transform 1 0 12722 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb3_1_Mp
+timestamp 1795550444
+transform 1 0 13230 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa3_2_Mp
+timestamp 1795550444
+transform 1 0 13738 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb3_2_Mp
+timestamp 1795550444
+transform 1 0 14246 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa3_3_Mp
+timestamp 1795550444
+transform 1 0 14754 0 1 4446
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb3_3_Mp
+timestamp 1795550444
+transform 1 0 530 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc3_0_Mp
+timestamp 1795550444
+transform 1 0 1038 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd3_0_Mp
+timestamp 1795550444
+transform 1 0 1546 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc3_1_Mp
+timestamp 1795550444
+transform 1 0 2054 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd3_1_Mp
+timestamp 1795550444
+transform 1 0 2562 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xe3_Mp
+timestamp 1795550444
+transform 1 0 3070 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xf3_Mp
+timestamp 1795550444
+transform 1 0 3578 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xi3_Mp
+timestamp 1795550444
+transform 1 0 4086 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xj3_Mp
+timestamp 1795550444
+transform 1 0 4594 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa4_0_Mp
+timestamp 1795550444
+transform 1 0 5102 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb4_0_Mp
+timestamp 1795550444
+transform 1 0 5610 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa4_1_Mp
+timestamp 1795550444
+transform 1 0 6118 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb4_1_Mp
+timestamp 1795550444
+transform 1 0 6626 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa4_2_Mp
+timestamp 1795550444
+transform 1 0 7134 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb4_2_Mp
+timestamp 1795550444
+transform 1 0 7642 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa4_3_Mp
+timestamp 1795550444
+transform 1 0 8150 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb4_3_Mp
+timestamp 1795550444
+transform 1 0 8658 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc4_0_Mp
+timestamp 1795550444
+transform 1 0 9166 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd4_0_Mp
+timestamp 1795550444
+transform 1 0 9674 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc4_1_Mp
+timestamp 1795550444
+transform 1 0 10182 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd4_1_Mp
+timestamp 1795550444
+transform 1 0 10690 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xe4_Mp
+timestamp 1795550444
+transform 1 0 11198 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xf4_Mp
+timestamp 1795550444
+transform 1 0 11706 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xi4_Mp
+timestamp 1795550444
+transform 1 0 12214 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xj4_Mp
+timestamp 1795550444
+transform 1 0 12722 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa5_0_Mp
+timestamp 1795550444
+transform 1 0 13230 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb5_0_Mp
+timestamp 1795550444
+transform 1 0 13738 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa5_1_Mp
+timestamp 1795550444
+transform 1 0 14246 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb5_1_Mp
+timestamp 1795550444
+transform 1 0 14754 0 1 5326
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa5_2_Mp
+timestamp 1795550444
+transform 1 0 530 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb5_2_Mp
+timestamp 1795550444
+transform 1 0 1038 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa5_3_Mp
+timestamp 1795550444
+transform 1 0 1546 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb5_3_Mp
+timestamp 1795550444
+transform 1 0 2054 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc5_0_Mp
+timestamp 1795550444
+transform 1 0 2562 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd5_0_Mp
+timestamp 1795550444
+transform 1 0 3070 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc5_1_Mp
+timestamp 1795550444
+transform 1 0 3578 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd5_1_Mp
+timestamp 1795550444
+transform 1 0 4086 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xe5_Mp
+timestamp 1795550444
+transform 1 0 4594 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xf5_Mp
+timestamp 1795550444
+transform 1 0 5102 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xi5_Mp
+timestamp 1795550444
+transform 1 0 5610 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xj5_Mp
+timestamp 1795550444
+transform 1 0 6118 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa6_0_Mp
+timestamp 1795550444
+transform 1 0 6626 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb6_0_Mp
+timestamp 1795550444
+transform 1 0 7134 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa6_1_Mp
+timestamp 1795550444
+transform 1 0 7642 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb6_1_Mp
+timestamp 1795550444
+transform 1 0 8150 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa6_2_Mp
+timestamp 1795550444
+transform 1 0 8658 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb6_2_Mp
+timestamp 1795550444
+transform 1 0 9166 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa6_3_Mp
+timestamp 1795550444
+transform 1 0 9674 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb6_3_Mp
+timestamp 1795550444
+transform 1 0 10182 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc6_0_Mp
+timestamp 1795550444
+transform 1 0 10690 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd6_0_Mp
+timestamp 1795550444
+transform 1 0 11198 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc6_1_Mp
+timestamp 1795550444
+transform 1 0 11706 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd6_1_Mp
+timestamp 1795550444
+transform 1 0 12214 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xe6_Mp
+timestamp 1795550444
+transform 1 0 12722 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xf6_Mp
+timestamp 1795550444
+transform 1 0 13230 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xi6_Mp
+timestamp 1795550444
+transform 1 0 13738 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xj6_Mp
+timestamp 1795550444
+transform 1 0 14246 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa7_0_Mp
+timestamp 1795550444
+transform 1 0 14754 0 1 6206
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb7_0_Mp
+timestamp 1795550444
+transform 1 0 530 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa7_1_Mp
+timestamp 1795550444
+transform 1 0 1038 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb7_1_Mp
+timestamp 1795550444
+transform 1 0 1546 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa7_2_Mp
+timestamp 1795550444
+transform 1 0 2054 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb7_2_Mp
+timestamp 1795550444
+transform 1 0 2562 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa7_3_Mp
+timestamp 1795550444
+transform 1 0 3070 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb7_3_Mp
+timestamp 1795550444
+transform 1 0 3578 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc7_0_Mp
+timestamp 1795550444
+transform 1 0 4086 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd7_0_Mp
+timestamp 1795550444
+transform 1 0 4594 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xc7_1_Mp
+timestamp 1795550444
+transform 1 0 5102 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xd7_1_Mp
+timestamp 1795550444
+transform 1 0 5610 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xe7_Mp
+timestamp 1795550444
+transform 1 0 6118 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xf7_Mp
+timestamp 1795550444
+transform 1 0 6626 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xi7_Mp
+timestamp 1795550444
+transform 1 0 7134 0 1 7086
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xj7_Mp
+timestamp 1795550444
+transform 1 0 7642 0 1 7086
+box -202 -390 202 390
+<< end >>

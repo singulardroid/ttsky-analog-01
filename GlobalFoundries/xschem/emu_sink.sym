@@ -1,0 +1,27 @@
+v {xschem version=3.4.4 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+V {}
+S {}
+E {}
+P 4 5 -130 -60 130 -60 130 60 -130 60 -130 -60 {}
+T {@symname} -60 -85 0 0 0.3 0.3 {}
+T {@name} 135 -80 0 0 0.2 0.2 {}
+B 5 -152.5 -42.5 -147.5 -37.5 {name=PD dir=inout}
+L 4 -150 -40 -130 -40 {}
+T {PD} -125 -44 0 0 0.2 0.2 {}
+B 5 -152.5 -22.5 -147.5 -17.5 {name=EMU_SRC dir=in}
+L 4 -150 -20 -130 -20 {}
+T {EMU_SRC} -125 -24 0 0 0.2 0.2 {}
+B 5 -152.5 -2.5 -147.5 2.5 {name=EMU_EN dir=in}
+L 4 -150 0 -130 0 {}
+T {EMU_EN} -125 -4 0 0 0.2 0.2 {}
+B 5 -152.5 17.5 -147.5 22.5 {name=STEP dir=in}
+L 4 -150 20 -130 20 {}
+T {STEP} -125 16 0 0 0.2 0.2 {}
+B 5 -152.5 37.5 -147.5 42.5 {name=VSS dir=in}
+L 4 -150 40 -130 40 {}
+T {VSS} -125 36 0 0 0.2 0.2 {}

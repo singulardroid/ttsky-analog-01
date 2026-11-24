@@ -1,0 +1,264 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1756853334
+<< psubdiffcont >>
+rect 14 3734 2498 3822
+rect 14 9166 2498 9254
+rect 14 3822 102 9166
+rect 2410 3822 2498 9166
+<< psubdiff >>
+rect 0 3720 2512 3836
+rect 0 9152 2512 9268
+rect 0 3822 116 9166
+rect 2396 3822 2512 9166
+<< metal1 >>
+rect 2 3722 2510 3834
+rect 2 9154 2510 9266
+rect 2 3822 114 9166
+rect 2398 3822 2510 9166
+rect 3872 3828 6476 3940
+rect 3872 9020 6476 9132
+rect 3872 3928 3984 9032
+rect 6364 3928 6476 9032
+<< nsubdiffcont >>
+rect 3884 3840 6464 3928
+rect 3884 9032 6464 9120
+rect 3884 3928 3972 9032
+rect 6376 3928 6464 9032
+<< nsubdiff >>
+rect 3870 3826 6478 3942
+rect 3870 9018 6478 9134
+rect 3870 3928 3986 9032
+rect 6362 3928 6478 9032
+<< nwell >>
+rect 3764 3720 6584 9240
+use D_pd_8x8  D1
+timestamp 1735046874
+transform 1 0 2492 0 1 -800
+box -314 -314 1914 1914
+use D_mom_100f_5390x1349  Cg
+timestamp 1767560779
+transform 1 0 0 0 1 1414
+box 0 0 5390 1288
+use D_mom_10f_674x1349  Cc
+timestamp 1776555177
+transform 1 0 5968 0 1 1414
+box 0 0 616 1349
+use D_n_1_1_m2_g0  xe_Mk2
+timestamp 1795550443
+transform 1 0 586 0 1 4170
+box -364 -228 364 228
+use D_n_2_2_m1_g0  Cs
+timestamp 1795550443
+transform 1 0 534 0 1 4826
+box -312 -328 312 328
+use D_n_2_2_m1_g0  Mdn
+timestamp 1795550443
+transform 1 0 534 0 1 5582
+box -312 -328 312 328
+use D_n_2_1_m1_g0  Mcol
+timestamp 1795550443
+transform 1 0 434 0 1 6338
+box -212 -328 212 328
+use D_n_2_1_m1_g0  Mn1
+timestamp 1795550443
+transform 1 0 434 0 1 7094
+box -212 -328 212 328
+use D_n_2_1_m1_g0  Mn2
+timestamp 1795550443
+transform 1 0 434 0 1 7850
+box -212 -328 212 328
+use D_n_2_1_m1_g0  x2_Mb
+timestamp 1795550443
+transform 1 0 434 0 1 8606
+box -212 -328 212 328
+use D_n_2_1_m1_g0  x2_Mb1
+timestamp 1795550443
+transform 1 0 1266 0 1 4270
+box -212 -328 212 328
+use D_n_2_1_m1_g0  x3_x1_Mn
+timestamp 1795550443
+transform 1 0 1266 0 1 5026
+box -212 -328 212 328
+use D_n_1_1_m1_g0  x3_x1_Mfb
+timestamp 1795550443
+transform 1 0 1266 0 1 5682
+box -212 -228 212 228
+use D_n_1_1_m1_g0  xe_Mks
+timestamp 1795550443
+transform 1 0 1266 0 1 6238
+box -212 -228 212 228
+use D_n_0p22_0p28_m1_g0  Mr
+timestamp 1795550442
+transform 1 0 1235 0 1 6730
+box -181 -164 181 164
+use D_n_0p22_0p28_m1_g0  Saz1
+timestamp 1795550442
+transform 1 0 1235 0 1 7158
+box -181 -164 181 164
+use D_n_0p22_0p28_m1_g0  Saz2
+timestamp 1795550442
+transform 1 0 1235 0 1 7586
+box -181 -164 181 164
+use D_n_4_0p5_m1_g0  x2_Msf
+timestamp 1795550444
+transform 1 0 1216 0 1 8378
+box -162 -528 162 528
+use D_n_1_0p5_m1_g0  Mac
+timestamp 1795550442
+transform 1 0 1744 0 1 4170
+box -162 -228 162 228
+use D_n_1_0p5_m1_g0  Msfa
+timestamp 1795550442
+transform 1 0 1744 0 1 4726
+box -162 -228 162 228
+use D_n_1_0p5_m1_g0  xe_Men
+timestamp 1795550442
+transform 1 0 1744 0 1 5282
+box -162 -228 162 228
+use D_n_2_0p28_m1_g0  xe_Msw
+timestamp 1795550443
+transform 1 0 1722 0 1 5938
+box -140 -328 140 328
+use D_n_1_0p28_m1_g0  Msel
+timestamp 1795550442
+transform 1 0 1722 0 1 6594
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xazb2_Mn
+timestamp 1795550442
+transform 1 0 1722 0 1 7150
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xazb_Mn
+timestamp 1795550442
+transform 1 0 1722 0 1 7706
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xazi_Mn
+timestamp 1795550442
+transform 1 0 1722 0 1 8262
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xevb_Mn
+timestamp 1795550442
+transform 1 0 1722 0 1 8818
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xi1_Mn
+timestamp 1795550442
+transform 1 0 2150 0 1 4170
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xn1_Mn1
+timestamp 1795550442
+transform 1 0 2150 0 1 4726
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xn1_Mn2
+timestamp 1795550442
+transform 1 0 2150 0 1 5282
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xn2_Mn1
+timestamp 1795550442
+transform 1 0 2150 0 1 5838
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xn2_Mn2
+timestamp 1795550442
+transform 1 0 2150 0 1 6394
+box -140 -228 140 228
+use D_n_0p42_0p28_m1_g0  Soff1
+timestamp 1795550442
+transform 1 0 2150 0 1 6892
+box -140 -170 140 170
+use D_n_0p42_0p28_m1_g0  Soff2
+timestamp 1795550442
+transform 1 0 2150 0 1 7332
+box -140 -170 140 170
+use D_n_0p42_0p28_m1_g0  Son1
+timestamp 1795550442
+transform 1 0 2150 0 1 7772
+box -140 -170 140 170
+use D_n_0p42_0p28_m1_g0  Son2
+timestamp 1795550442
+transform 1 0 2150 0 1 8212
+box -140 -170 140 170
+use D_p_2_2_m1_g0  x3_x1_Mp
+timestamp 1795550445
+transform 1 0 4466 0 1 4438
+box -374 -390 374 390
+use D_p_2_4_m1_g0  Mdp
+timestamp 1795550445
+transform 1 0 5518 0 1 4438
+box -574 -390 574 390
+use D_p_2_0p28_m1_g0  xazb_Mp
+timestamp 1795550444
+transform 1 0 4294 0 1 5318
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xazi_Mp
+timestamp 1795550444
+transform 1 0 4802 0 1 5318
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xazb2_Mp
+timestamp 1795550444
+transform 1 0 5310 0 1 5318
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xevb_Mp
+timestamp 1795550444
+transform 1 0 5818 0 1 5318
+box -202 -390 202 390
+use D_p_2_4_m1_g0  Mp1
+timestamp 1795550445
+transform 1 0 4666 0 1 6198
+box -574 -390 574 390
+use D_p_2_4_m1_g0  Mp2
+timestamp 1795550445
+transform 1 0 4666 0 1 7078
+box -574 -390 574 390
+use D_p_2_0p28_m1_g0  xi1_Mp
+timestamp 1795550444
+transform 1 0 5546 0 1 7078
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xn1_Mp1
+timestamp 1795550444
+transform 1 0 6054 0 1 7078
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xn1_Mp2
+timestamp 1795550444
+transform 1 0 4294 0 1 7958
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xn2_Mp1
+timestamp 1795550444
+transform 1 0 4802 0 1 7958
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xn2_Mp2
+timestamp 1795550444
+transform 1 0 5310 0 1 7958
+box -202 -390 202 390
+use D_p_0p84_0p28_m1_g0  Mrst
+timestamp 1795550444
+transform 1 0 5818 0 1 7842
+box -202 -274 202 274
+use D_p_0p42_0p28_m1_g0  Mtx
+timestamp 1795550444
+transform 1 0 4294 0 1 8680
+box -202 -232 202 232
+use D_mom_200f_6584x2209  C1
+timestamp 1769280804
+transform 1 0 0 0 1 9620
+box 0 0 6584 2184
+use D_mom_40f_2020x1440  Caz1
+timestamp 1723003980
+transform 1 0 0 0 1 11949
+box 0 0 2020 1400
+use D_mom_40f_2020x1440  Caz2
+timestamp 1723003980
+transform 1 0 2140 0 1 11949
+box 0 0 2020 1400
+use D_mom_5f_1136x400  Cth1
+timestamp 1711425578
+transform 1 0 5448 0 1 11949
+box 0 0 1136 392
+use D_mom_5f_1136x400  Cth2
+timestamp 1711425578
+transform 1 0 5448 0 1 12469
+box 0 0 1136 392
+use D_mom_4f_909x400  C2
+timestamp 1758852427
+transform 1 0 5448 0 1 12989
+box 0 0 909 392
+<< end >>

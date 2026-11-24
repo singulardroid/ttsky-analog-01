@@ -1,0 +1,32 @@
+#### xschemrc for the GlobalFoundries GF180MCU-D versions of the DAVIS lab blocks
+#### Start xschem from THIS folder:   cd GlobalFoundries/xschem && xschem
+#### Inside IIC-OSIC-TOOLS: run `sak-pdk gf180mcuD` first (sets PDK_ROOT / PDK).
+
+set XSCHEM_LIBRARY_PATH {}
+append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library/devices
+append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library
+append XSCHEM_LIBRARY_PATH :[file dirname [file normalize [info script]]]
+
+## PDK location (IIC-OSIC-TOOLS: /foss/pdks)
+if { [info exists env(PDK_ROOT)] && $env(PDK_ROOT) ne {} } {
+  set PDK_ROOT $env(PDK_ROOT)
+} elseif {[file isdir /foss/pdks]} {
+  set PDK_ROOT /foss/pdks
+} else {
+  puts stderr {PDK_ROOT not set and /foss/pdks not found: set PDK_ROOT and restart xschem}
+}
+## these schematics are GF180 only, whatever PDK the shell is set to
+set PDK gf180mcuD
+if { [info exists env(PDK)] && $env(PDK) ne {gf180mcuD} } {
+  puts stderr "Note: shell PDK is $env(PDK); this folder always uses gf180mcuD"
+}
+append XSCHEM_LIBRARY_PATH :${PDK_ROOT}/${PDK}/libs.tech/xschem
+## model path used by the MODELS code block in every testbench
+set 180MCU_MODELS ${PDK_ROOT}/${PDK}/libs.tech/ngspice
+
+## netlists + raw files go to ./simulation
+set local_netlist_dir 1
+set netlist_dir [file dirname [file normalize [info script]]]/simulation
+set XSCHEM_START_WINDOW {}
+set zoom_full_center 1
+set toolbar_visible 1

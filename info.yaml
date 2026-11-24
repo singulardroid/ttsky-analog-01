@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "DAVIS Event-Camera Pixel Tile"      # Project title
-  author:       "Pavel 'singular.droid' Polyakov"      # Your name
+  author:       "singular.droid"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Open-source experiments with DVS, DAVIS and other neuromorphic event-camera pixels, rebuilt from the published papers"      # One line description of what your project does
   language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc

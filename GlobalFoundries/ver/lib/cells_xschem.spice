@@ -1,0 +1,616 @@
+* subcircuits netlisted by xschem from the rev-2 schematics
+
+.subckt tt_um_singulardroid_davis VDPWR VGND ui_in[7] ui_in[6] ui_in[5] ui_in[4] ui_in[3] ui_in[2]
++ ui_in[1] ui_in[0] uio_in[7] uio_in[6] uio_in[5] uio_in[4] uio_in[3] uio_in[2] uio_in[1] uio_in[0] ena clk
++ rst_n uo_out[7] uo_out[6] uo_out[5] uo_out[4] uo_out[3] uo_out[2] uo_out[1] uo_out[0] uio_out[7]
++ uio_out[6] uio_out[5] uio_out[4] uio_out[3] uio_out[2] uio_out[1] uio_out[0] uio_oe[7] uio_oe[6] uio_oe[5]
++ uio_oe[4] uio_oe[3] uio_oe[2] uio_oe[1] uio_oe[0] ua[7] ua[6] ua[5] ua[4] ua[3] ua[2] ua[1] ua[0]
+xbias VDPWR ua[2] VGND VDB IB_SF IB_BUF biasgen
+xemu VDPWR ua[0] VGND emu_src emu_mirror
+xa0 VDPWR pd_a0 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] ui_in[1] ui_in[2] ui_in[3] VGND on_a0 off_a0
++ vlog_a0 vsf_a0 vdiff_a0 col_a0 davis_pixel_v2
+xea0 pd_a0 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xa1 VDPWR pd_a1 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] ui_in[1] ui_in[2] ui_in[3] VGND on_a1 off_a1
++ vlog_a1 vsf_a1 vdiff_a1 col_a1 davis_pixel_v2
+xea1 pd_a1 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xa2 VDPWR pd_a2 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] ui_in[1] ui_in[2] ui_in[3] VGND on_a2 off_a2
++ vlog_a2 vsf_a2 vdiff_a2 col_a2 davis_pixel_v2
+xea2 pd_a2 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xa3 VDPWR pd_a3 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] ui_in[1] ui_in[2] ui_in[3] VGND on_a3 off_a3
++ vlog_a3 vsf_a3 vdiff_a3 col_a3 davis_pixel_v2
+xea3 pd_a3 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xa4 VDPWR pd_a4 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] ui_in[1] ui_in[2] ui_in[3] VGND on_a4 off_a4
++ vlog_a4 vsf_a4 vdiff_a4 col_a4 davis_pixel_v2
+xea4 pd_a4 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xa5 VDPWR pd_a5 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] ui_in[1] ui_in[2] ui_in[3] VGND on_a5 off_a5
++ vlog_a5 vsf_a5 vdiff_a5 col_a5 davis_pixel_v2
+xea5 pd_a5 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xa6 VDPWR pd_a6 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] ui_in[1] ui_in[2] ui_in[3] VGND on_a6 off_a6
++ vlog_a6 vsf_a6 vdiff_a6 col_a6 davis_pixel_v2
+xea6 pd_a6 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xa7 VDPWR pd_a7 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] ui_in[1] ui_in[2] ui_in[3] VGND on_a7 off_a7
++ vlog_a7 vsf_a7 vdiff_a7 col_a7 davis_pixel_v2
+xea7 pd_a7 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xa8 VDPWR pd_a8 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] ui_in[1] ui_in[2] ui_in[3] VGND on_a8 off_a8
++ vlog_a8 vsf_a8 vdiff_a8 col_a8 davis_pixel_v2
+xea8 pd_a8 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xb0 VDPWR pd_b0 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] VGND on_b0 off_b0 vlog_b0 vsf_b0 vdiff_b0
++ dvs_pixel
+xeb0 pd_b0 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xb1 VDPWR pd_b1 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] VGND on_b1 off_b1 vlog_b1 vsf_b1 vdiff_b1
++ dvs_pixel
+xeb1 pd_b1 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xb2 VDPWR pd_b2 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] VGND on_b2 off_b2 vlog_b2 vsf_b2 vdiff_b2
++ dvs_pixel
+xeb2 pd_b2 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xb3 VDPWR pd_b3 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] VGND on_b3 off_b3 vlog_b3 vsf_b3 vdiff_b3
++ dvs_pixel
+xeb3 pd_b3 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xb4 VDPWR pd_b4 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] VGND on_b4 off_b4 vlog_b4 vsf_b4 vdiff_b4
++ dvs_pixel
+xeb4 pd_b4 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xb5 VDPWR pd_b5 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] VGND on_b5 off_b5 vlog_b5 vsf_b5 vdiff_b5
++ dvs_pixel
+xeb5 pd_b5 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xb6 VDPWR pd_b6 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] VGND on_b6 off_b6 vlog_b6 vsf_b6 vdiff_b6
++ dvs_pixel
+xeb6 pd_b6 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xb7 VDPWR pd_b7 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] VGND on_b7 off_b7 vlog_b7 vsf_b7 vdiff_b7
++ dvs_pixel
+xeb7 pd_b7 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xb8 VDPWR pd_b8 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] VGND on_b8 off_b8 vlog_b8 vsf_b8 vdiff_b8
++ dvs_pixel
+xeb8 pd_b8 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xc0 VDPWR pd_c0 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] uio_in[6] uio_in[7] ui_in[1] ui_in[2] ui_in[3]
++ VGND on_c0 off_c0 vlog_c0 vsf_c0 vdiff_c0 col_c0 hs_pixel
+xec0 pd_c0 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xc1 VDPWR pd_c1 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] uio_in[6] uio_in[7] ui_in[1] ui_in[2] ui_in[3]
++ VGND on_c1 off_c1 vlog_c1 vsf_c1 vdiff_c1 col_c1 hs_pixel
+xec1 pd_c1 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xc2 VDPWR pd_c2 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] uio_in[6] uio_in[7] ui_in[1] ui_in[2] ui_in[3]
++ VGND on_c2 off_c2 vlog_c2 vsf_c2 vdiff_c2 col_c2 hs_pixel
+xec2 pd_c2 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xc3 VDPWR pd_c3 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] uio_in[6] uio_in[7] ui_in[1] ui_in[2] ui_in[3]
++ VGND on_c3 off_c3 vlog_c3 vsf_c3 vdiff_c3 col_c3 hs_pixel
+xec3 pd_c3 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xc4 VDPWR pd_c4 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] uio_in[6] uio_in[7] ui_in[1] ui_in[2] ui_in[3]
++ VGND on_c4 off_c4 vlog_c4 vsf_c4 vdiff_c4 col_c4 hs_pixel
+xec4 pd_c4 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xc5 VDPWR pd_c5 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] uio_in[6] uio_in[7] ui_in[1] ui_in[2] ui_in[3]
++ VGND on_c5 off_c5 vlog_c5 vsf_c5 vdiff_c5 col_c5 hs_pixel
+xec5 pd_c5 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xc6 VDPWR pd_c6 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] uio_in[6] uio_in[7] ui_in[1] ui_in[2] ui_in[3]
++ VGND on_c6 off_c6 vlog_c6 vsf_c6 vdiff_c6 col_c6 hs_pixel
+xec6 pd_c6 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xc7 VDPWR pd_c7 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] uio_in[6] uio_in[7] ui_in[1] ui_in[2] ui_in[3]
++ VGND on_c7 off_c7 vlog_c7 vsf_c7 vdiff_c7 col_c7 hs_pixel
+xec7 pd_c7 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xc8 VDPWR pd_c8 ua[5] VDB ua[3] ua[4] IB_SF ui_in[0] uio_in[6] uio_in[7] ui_in[1] ui_in[2] ui_in[3]
++ VGND on_c8 off_c8 vlog_c8 vsf_c8 vdiff_c8 col_c8 hs_pixel
+xec8 pd_c8 emu_src ui_in[4] ui_in[5] VGND emu_sink
+xmux VDPWR vlog_a0 vsf_a0 vdiff_a0 col_a0 vlog_a1 vsf_a1 vdiff_a1 col_a1 vlog_b0 vsf_b0 vdiff_b0
++ VGND vlog_b1 vsf_b1 vdiff_b1 VGND vlog_c0 vsf_c0 vdiff_c0 col_c0 vlog_c1 vsf_c1 vdiff_c1 col_c1 VGND
++ VGND VGND VGND VGND VGND VGND VGND ui_in[6] ui_in[7] uio_in[0] uio_in[1] uio_in[2] VGND amon_i amux32
+xbuf VDPWR amon_i IB_BUF VGND ua[1] obuf
+xsel VDPWR on_a0 off_a0 on_a1 off_a1 on_a2 off_a2 on_a3 off_a3 on_a4 off_a4 on_a5 off_a5 on_a6
++ off_a6 on_a7 off_a7 on_a8 off_a8 on_b0 off_b0 on_b1 off_b1 on_b2 off_b2 on_b3 off_b3 on_b4 off_b4 on_b5
++ off_b5 on_b6 off_b6 on_b7 off_b7 on_b8 off_b8 on_c0 off_c0 on_c1 off_c1 on_c2 off_c2 on_c3 off_c3 on_c4
++ off_c4 on_c5 off_c5 on_c6 off_c6 on_c7 off_c7 on_c8 off_c8 VGND VGND uio_in[3] uio_in[4] uio_in[5] VGND
++ uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] uo_out[7] osel8
+xt_uio_out0 VDPWR VGND uio_out[0] tielo
+xt_uio_out1 VDPWR VGND uio_out[1] tielo
+xt_uio_out2 VDPWR VGND uio_out[2] tielo
+xt_uio_out3 VDPWR VGND uio_out[3] tielo
+xt_uio_out4 VDPWR VGND uio_out[4] tielo
+xt_uio_out5 VDPWR VGND uio_out[5] tielo
+xt_uio_out6 VDPWR VGND uio_out[6] tielo
+xt_uio_out7 VDPWR VGND uio_out[7] tielo
+xt_uio_oe0 VDPWR VGND uio_oe[0] tielo
+xt_uio_oe1 VDPWR VGND uio_oe[1] tielo
+xt_uio_oe2 VDPWR VGND uio_oe[2] tielo
+xt_uio_oe3 VDPWR VGND uio_oe[3] tielo
+xt_uio_oe4 VDPWR VGND uio_oe[4] tielo
+xt_uio_oe5 VDPWR VGND uio_oe[5] tielo
+xt_uio_oe6 VDPWR VGND uio_oe[6] tielo
+xt_uio_oe7 VDPWR VGND uio_oe[7] tielo
+* noconn ena
+* noconn clk
+* noconn rst_n
+* noconn ua[6]
+* noconn ua[7]
+.ends
+
+.subckt biasgen VDD IBIAS VSS VDB IB_SF IB_BUF
+XMb0 IBIAS IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=2
+XMn1 VDB IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMpdb VDB VDB VDD VDD pfet_03v3 L=2u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMn2 pb IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=2
+XMpb pb pb VDD VDD pfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=10
+XMpsf IB_SF pb VDD VDD pfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=28
+XMpbuf IB_BUF pb VDD VDD pfet_03v3 L=1u W=20u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=10
+.ends
+
+.subckt emu_mirror VDD IPH VSS EMU_SRC
+x1 VDD IPH VSS EMU_SRC photo_emul
+XMk1 EMU_SRC EMU_SRC VSS VSS nfet_03v3 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=10
+.ends
+
+.subckt davis_pixel_v2 VDD PD VPR VDB VON VOFF IB_SF RST RST_B TX_B SEL VSS ON OFF VLOG VSF VDIFF
++ COL
+D1 VSS PD diode_nw2ps_03v3 area='8u * 8u ' pj='2*8u + 2*8u ' m=1
+x3 VDD VPR PD VSS VLOG vfb logpr_c
+XMac vint VDB vfb VSS nfet_03v3 L=0.5u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+x2 VDD VLOG IB_SF VSS VSF sf_buf
+x4 VDD VSF VDB RST VSS VDIFF diffamp
+x5 VDD VDIFF VON VOFF VSS on_a off_a cmp_onoff
+xi1 VDD on_a VSS on_b inv
+xi2 VDD on_b VSS ON inv
+xi3 VDD off_a VSS OFF inv
+XMrst vint RST_B VDD VDD pfet_03v3 L=0.28u W=0.84u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMtx vs TX_B vint VDD pfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+Cs vs VSS 16f m=1
+XMsfa VDD vs nsf VSS nfet_03v3 L=0.5u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMsel nsf SEL COL VSS nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMcol COL IB_SF VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.subckt emu_sink PD EMU_SRC EMU_EN STEP VSS
+XMk2 e EMU_SRC VSS VSS nfet_03v3 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=2
+XMen PD EMU_EN e VSS nfet_03v3 L=0.5u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMks PD EMU_SRC ss VSS nfet_03v3 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMsw ss STEP VSS VSS nfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.subckt dvs_pixel VDD PD VPR VDB VON VOFF IB_SF RST VSS ON OFF VLOG VSF VDIFF
+D1 VSS PD diode_nw2ps_03v3 area='8u * 8u ' pj='2*8u + 2*8u ' m=1
+x3 VDD VPR PD VSS VLOG VDD logpr_c
+x2 VDD VLOG IB_SF VSS VSF sf_buf
+x4 VDD VSF VDB RST VSS VDIFF diffamp
+x5 VDD VDIFF VON VOFF VSS on_a off_a cmp_onoff
+xi1 VDD on_a VSS on_b inv
+xi2 VDD on_b VSS ON inv
+xi3 VDD off_a VSS OFF inv
+.ends
+
+.subckt hs_pixel VDD PD VPR VDB VON VOFF IB_SF RST AZ EVEN RST_B TX_B SEL VSS ON OFF VLOG VSF VDIFF
++ COL
+D1 VSS PD diode_nw2ps_03v3 area='8u * 8u ' pj='2*8u + 2*8u ' m=1
+x3 VDD VPR PD VSS VLOG vfb logpr_c2
+XMac vint VDB vfb VSS nfet_03v3 L=0.5u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+x2 VDD VLOG IB_SF VSS VSF sf_buf
+XMdp VDIFF VDB VDD VDD pfet_03v3 L=4u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMdn VDIFF X VSS VSS nfet_03v3 L=2u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMr X RST VDIFF VSS nfet_03v3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+C1 VSF X 200f m=1
+C2 X VDIFF 4f m=1
+xazb VDD AZ VSS AZB inv
+xazi VDD AZB VSS AZi inv
+xazb2 VDD AZi VSS AZB2 inv
+xevb VDD EVEN VSS EVB inv
+Caz1 VDIFF gon 40f m=1
+Cth1 tbon gon 5f m=1
+XSon1 tbon AZi VSS VSS nfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XSon2 tbon AZB2 VON VSS nfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMn1 onx gon VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMp1 onx VDB VDD VDD pfet_03v3 L=4u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XSaz1 onx AZi gon VSS nfet_03v3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+Caz2 VDIFF goff 40f m=1
+Cth2 tboff goff 5f m=1
+XSoff1 tboff AZi VOFF VSS nfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XSoff2 tboff AZB2 VSS VSS nfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMn2 offx goff VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMp2 offx VDB VDD VDD pfet_03v3 L=4u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XSaz2 offx AZi goff VSS nfet_03v3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+xi1 VDD onx VSS on_b inv
+xn1 VDD on_b EVB VSS ON nor2
+xn2 VDD offx EVB VSS OFF nor2
+XMrst vint RST_B VDD VDD pfet_03v3 L=0.28u W=0.84u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMtx vs TX_B vint VDD pfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+Cs vs VSS 16f m=1
+XMsfa VDD vs nsf VSS nfet_03v3 L=0.5u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMsel nsf SEL COL VSS nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMcol COL IB_SF VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.subckt amux32 VDD IN0 IN1 IN2 IN3 IN4 IN5 IN6 IN7 IN8 IN9 IN10 IN11 IN12 IN13 IN14 IN15 IN16 IN17
++ IN18 IN19 IN20 IN21 IN22 IN23 IN24 IN25 IN26 IN27 IN28 IN29 IN30 IN31 S0 S1 S2 S3 S4 VSS OUT
+xg0 VDD IN0 IN1 IN2 IN3 S0 S1 VSS m0 amux4
+xg1 VDD IN4 IN5 IN6 IN7 S0 S1 VSS m1 amux4
+xg2 VDD IN8 IN9 IN10 IN11 S0 S1 VSS m2 amux4
+xg3 VDD IN12 IN13 IN14 IN15 S0 S1 VSS m3 amux4
+xg4 VDD IN16 IN17 IN18 IN19 S0 S1 VSS m4 amux4
+xg5 VDD IN20 IN21 IN22 IN23 S0 S1 VSS m5 amux4
+xg6 VDD IN24 IN25 IN26 IN27 S0 S1 VSS m6 amux4
+xg7 VDD IN28 IN29 IN30 IN31 S0 S1 VSS m7 amux4
+xh0 VDD m0 m1 m2 m3 S2 S3 VSS n0 amux4
+xh1 VDD m4 m5 m6 m7 S2 S3 VSS n1 amux4
+xs4 VDD S4 VSS S4B inv
+xo0 VDD n0 S4B S4 VSS OUT tgate
+xo1 VDD n1 S4 S4B VSS OUT tgate
+.ends
+
+.subckt obuf VDD VIN IBIAS VSS VOUT
+XMb1 IBIAS IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMb2 pb IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMpb pb pb VDD VDD pfet_03v3 L=1u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMt tail pb VDD VDD pfet_03v3 L=1u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMi1 n1 VIN tail VDD pfet_03v3 L=1u W=8u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMi2 VOUT VOUT tail VDD pfet_03v3 L=1u W=8u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMm1 n1 n1 VSS VSS nfet_03v3 L=1u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMm2 VOUT n1 VSS VSS nfet_03v3 L=1u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.subckt osel8 VDD I0_0 I0_1 I0_2 I0_3 I0_4 I0_5 I0_6 I0_7 I1_0 I1_1 I1_2 I1_3 I1_4 I1_5 I1_6 I1_7
++ I2_0 I2_1 I2_2 I2_3 I2_4 I2_5 I2_6 I2_7 I3_0 I3_1 I3_2 I3_3 I3_4 I3_5 I3_6 I3_7 I4_0 I4_1 I4_2 I4_3 I4_4
++ I4_5 I4_6 I4_7 I5_0 I5_1 I5_2 I5_3 I5_4 I5_5 I5_6 I5_7 I6_0 I6_1 I6_2 I6_3 I6_4 I6_5 I6_6 I6_7 G0 G1 G2
++ VSS Y0 Y1 Y2 Y3 Y4 Y5 Y6 Y7
+xs0 VDD G0 VSS G0B inv
+xs1 VDD G1 VSS G1B inv
+xs2 VDD G2 VSS G2B inv
+xa0_0 VDD I0_0 G0B G0 VSS p0_0 tgate
+xb0_0 VDD I1_0 G0 G0B VSS p0_0 tgate
+xa0_1 VDD I2_0 G0B G0 VSS p0_1 tgate
+xb0_1 VDD I3_0 G0 G0B VSS p0_1 tgate
+xa0_2 VDD I4_0 G0B G0 VSS p0_2 tgate
+xb0_2 VDD I5_0 G0 G0B VSS p0_2 tgate
+xa0_3 VDD I6_0 G0B G0 VSS p0_3 tgate
+xb0_3 VDD VSS G0 G0B VSS p0_3 tgate
+xc0_0 VDD p0_0 G1B G1 VSS q0_0 tgate
+xd0_0 VDD p0_1 G1 G1B VSS q0_0 tgate
+xc0_1 VDD p0_2 G1B G1 VSS q0_1 tgate
+xd0_1 VDD p0_3 G1 G1B VSS q0_1 tgate
+xe0 VDD q0_0 G2B G2 VSS r0 tgate
+xf0 VDD q0_1 G2 G2B VSS r0 tgate
+xi0 VDD r0 VSS rb0 inv
+xj0 VDD rb0 VSS Y0 inv
+xa1_0 VDD I0_1 G0B G0 VSS p1_0 tgate
+xb1_0 VDD I1_1 G0 G0B VSS p1_0 tgate
+xa1_1 VDD I2_1 G0B G0 VSS p1_1 tgate
+xb1_1 VDD I3_1 G0 G0B VSS p1_1 tgate
+xa1_2 VDD I4_1 G0B G0 VSS p1_2 tgate
+xb1_2 VDD I5_1 G0 G0B VSS p1_2 tgate
+xa1_3 VDD I6_1 G0B G0 VSS p1_3 tgate
+xb1_3 VDD VSS G0 G0B VSS p1_3 tgate
+xc1_0 VDD p1_0 G1B G1 VSS q1_0 tgate
+xd1_0 VDD p1_1 G1 G1B VSS q1_0 tgate
+xc1_1 VDD p1_2 G1B G1 VSS q1_1 tgate
+xd1_1 VDD p1_3 G1 G1B VSS q1_1 tgate
+xe1 VDD q1_0 G2B G2 VSS r1 tgate
+xf1 VDD q1_1 G2 G2B VSS r1 tgate
+xi1 VDD r1 VSS rb1 inv
+xj1 VDD rb1 VSS Y1 inv
+xa2_0 VDD I0_2 G0B G0 VSS p2_0 tgate
+xb2_0 VDD I1_2 G0 G0B VSS p2_0 tgate
+xa2_1 VDD I2_2 G0B G0 VSS p2_1 tgate
+xb2_1 VDD I3_2 G0 G0B VSS p2_1 tgate
+xa2_2 VDD I4_2 G0B G0 VSS p2_2 tgate
+xb2_2 VDD I5_2 G0 G0B VSS p2_2 tgate
+xa2_3 VDD I6_2 G0B G0 VSS p2_3 tgate
+xb2_3 VDD VSS G0 G0B VSS p2_3 tgate
+xc2_0 VDD p2_0 G1B G1 VSS q2_0 tgate
+xd2_0 VDD p2_1 G1 G1B VSS q2_0 tgate
+xc2_1 VDD p2_2 G1B G1 VSS q2_1 tgate
+xd2_1 VDD p2_3 G1 G1B VSS q2_1 tgate
+xe2 VDD q2_0 G2B G2 VSS r2 tgate
+xf2 VDD q2_1 G2 G2B VSS r2 tgate
+xi2 VDD r2 VSS rb2 inv
+xj2 VDD rb2 VSS Y2 inv
+xa3_0 VDD I0_3 G0B G0 VSS p3_0 tgate
+xb3_0 VDD I1_3 G0 G0B VSS p3_0 tgate
+xa3_1 VDD I2_3 G0B G0 VSS p3_1 tgate
+xb3_1 VDD I3_3 G0 G0B VSS p3_1 tgate
+xa3_2 VDD I4_3 G0B G0 VSS p3_2 tgate
+xb3_2 VDD I5_3 G0 G0B VSS p3_2 tgate
+xa3_3 VDD I6_3 G0B G0 VSS p3_3 tgate
+xb3_3 VDD VSS G0 G0B VSS p3_3 tgate
+xc3_0 VDD p3_0 G1B G1 VSS q3_0 tgate
+xd3_0 VDD p3_1 G1 G1B VSS q3_0 tgate
+xc3_1 VDD p3_2 G1B G1 VSS q3_1 tgate
+xd3_1 VDD p3_3 G1 G1B VSS q3_1 tgate
+xe3 VDD q3_0 G2B G2 VSS r3 tgate
+xf3 VDD q3_1 G2 G2B VSS r3 tgate
+xi3 VDD r3 VSS rb3 inv
+xj3 VDD rb3 VSS Y3 inv
+xa4_0 VDD I0_4 G0B G0 VSS p4_0 tgate
+xb4_0 VDD I1_4 G0 G0B VSS p4_0 tgate
+xa4_1 VDD I2_4 G0B G0 VSS p4_1 tgate
+xb4_1 VDD I3_4 G0 G0B VSS p4_1 tgate
+xa4_2 VDD I4_4 G0B G0 VSS p4_2 tgate
+xb4_2 VDD I5_4 G0 G0B VSS p4_2 tgate
+xa4_3 VDD I6_4 G0B G0 VSS p4_3 tgate
+xb4_3 VDD VSS G0 G0B VSS p4_3 tgate
+xc4_0 VDD p4_0 G1B G1 VSS q4_0 tgate
+xd4_0 VDD p4_1 G1 G1B VSS q4_0 tgate
+xc4_1 VDD p4_2 G1B G1 VSS q4_1 tgate
+xd4_1 VDD p4_3 G1 G1B VSS q4_1 tgate
+xe4 VDD q4_0 G2B G2 VSS r4 tgate
+xf4 VDD q4_1 G2 G2B VSS r4 tgate
+xi4 VDD r4 VSS rb4 inv
+xj4 VDD rb4 VSS Y4 inv
+xa5_0 VDD I0_5 G0B G0 VSS p5_0 tgate
+xb5_0 VDD I1_5 G0 G0B VSS p5_0 tgate
+xa5_1 VDD I2_5 G0B G0 VSS p5_1 tgate
+xb5_1 VDD I3_5 G0 G0B VSS p5_1 tgate
+xa5_2 VDD I4_5 G0B G0 VSS p5_2 tgate
+xb5_2 VDD I5_5 G0 G0B VSS p5_2 tgate
+xa5_3 VDD I6_5 G0B G0 VSS p5_3 tgate
+xb5_3 VDD VSS G0 G0B VSS p5_3 tgate
+xc5_0 VDD p5_0 G1B G1 VSS q5_0 tgate
+xd5_0 VDD p5_1 G1 G1B VSS q5_0 tgate
+xc5_1 VDD p5_2 G1B G1 VSS q5_1 tgate
+xd5_1 VDD p5_3 G1 G1B VSS q5_1 tgate
+xe5 VDD q5_0 G2B G2 VSS r5 tgate
+xf5 VDD q5_1 G2 G2B VSS r5 tgate
+xi5 VDD r5 VSS rb5 inv
+xj5 VDD rb5 VSS Y5 inv
+xa6_0 VDD I0_6 G0B G0 VSS p6_0 tgate
+xb6_0 VDD I1_6 G0 G0B VSS p6_0 tgate
+xa6_1 VDD I2_6 G0B G0 VSS p6_1 tgate
+xb6_1 VDD I3_6 G0 G0B VSS p6_1 tgate
+xa6_2 VDD I4_6 G0B G0 VSS p6_2 tgate
+xb6_2 VDD I5_6 G0 G0B VSS p6_2 tgate
+xa6_3 VDD I6_6 G0B G0 VSS p6_3 tgate
+xb6_3 VDD VSS G0 G0B VSS p6_3 tgate
+xc6_0 VDD p6_0 G1B G1 VSS q6_0 tgate
+xd6_0 VDD p6_1 G1 G1B VSS q6_0 tgate
+xc6_1 VDD p6_2 G1B G1 VSS q6_1 tgate
+xd6_1 VDD p6_3 G1 G1B VSS q6_1 tgate
+xe6 VDD q6_0 G2B G2 VSS r6 tgate
+xf6 VDD q6_1 G2 G2B VSS r6 tgate
+xi6 VDD r6 VSS rb6 inv
+xj6 VDD rb6 VSS Y6 inv
+xa7_0 VDD I0_7 G0B G0 VSS p7_0 tgate
+xb7_0 VDD I1_7 G0 G0B VSS p7_0 tgate
+xa7_1 VDD I2_7 G0B G0 VSS p7_1 tgate
+xb7_1 VDD I3_7 G0 G0B VSS p7_1 tgate
+xa7_2 VDD I4_7 G0B G0 VSS p7_2 tgate
+xb7_2 VDD I5_7 G0 G0B VSS p7_2 tgate
+xa7_3 VDD I6_7 G0B G0 VSS p7_3 tgate
+xb7_3 VDD VSS G0 G0B VSS p7_3 tgate
+xc7_0 VDD p7_0 G1B G1 VSS q7_0 tgate
+xd7_0 VDD p7_1 G1 G1B VSS q7_0 tgate
+xc7_1 VDD p7_2 G1B G1 VSS q7_1 tgate
+xd7_1 VDD p7_3 G1 G1B VSS q7_1 tgate
+xe7 VDD q7_0 G2B G2 VSS r7 tgate
+xf7 VDD q7_1 G2 G2B VSS r7 tgate
+xi7 VDD r7 VSS rb7 inv
+xj7 VDD rb7 VSS Y7 inv
+.ends
+
+.subckt tielo VDD VSS Y
+XMn Y VDD VSS VSS nfet_03v3 L=0.28u W=0.5u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.subckt photo_emul VDD IIN VSS IOUT
+XM1 IIN IIN VSS VSS nfet_03v3 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=10
+XM2 net1 IIN VSS VSS nfet_03v3 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XM3 net1 net1 VDD VDD pfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=10
+XM4 IOUT net1 VDD VDD pfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.subckt logpr_c VDD VPR PD VSS VLOG VFB
+x1 VDD VPR PD VSS VLOG VFB logpr
+Cc VLOG PD 10f m=1
+Cg VLOG VSS 20f m=1
+.ends
+
+.subckt sf_buf VDD VIN IBIAS VSS VOUT
+XMsf VDD VIN VOUT VSS nfet_03v3 L=0.5u W=4u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMb VOUT IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMb1 IBIAS IBIAS VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.subckt diffamp VDD VIN VDB RST VSS VOUT
+XMdp VOUT VDB VDD VDD pfet_03v3 L=2u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMdn VOUT X VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMr X RST VOUT VSS nfet_03v3 L=0.5u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+C1 VIN X 200f m=1
+C2 X VOUT 20f m=1
+.ends
+
+.subckt cmp_onoff VDD VDIFF VON VOFF VSS ON OFF
+XMpon ON VON VDD VDD pfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMon ON VDIFF VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMpoff OFF VOFF VDD VDD pfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMoff OFF VDIFF VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.subckt inv VDD A VSS Y
+XMp Y A VDD VDD pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMn Y A VSS VSS nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.subckt logpr_c2 VDD VPR PD VSS VLOG VFB
+x1 VDD VPR PD VSS VLOG VFB logpr
+Cc VLOG PD 10f m=1
+Cg VLOG VSS 100f m=1
+.ends
+
+.subckt nor2 VDD A B VSS Y
+XMp1 n1 A VDD VDD pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMp2 Y B n1 VDD pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMn1 Y A VSS VSS nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMn2 Y B VSS VSS nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.subckt amux4 VDD IN0 IN1 IN2 IN3 S0 S1 VSS OUT
+xs0 VDD S0 VSS S0B inv
+xs1 VDD S1 VSS S1B inv
+xa VDD IN0 S0B S0 VSS m01 tgate
+xb VDD IN1 S0 S0B VSS m01 tgate
+xc VDD IN2 S0B S0 VSS m23 tgate
+xd VDD IN3 S0 S0B VSS m23 tgate
+xe VDD m01 S1B S1 VSS OUT tgate
+xf VDD m23 S1 S1B VSS OUT tgate
+.ends
+
+.subckt tgate VDD A EN ENB VSS B
+XMn A EN B VSS nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMp A ENB B VDD pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+.subckt logpr VDD VPR PD VSS VLOG VFB
+XMp VLOG VPR VDD VDD pfet_03v3 L=2u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMn VLOG PD VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+XMfb VFB VLOG PD VSS nfet_03v3 L=1u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'
++ pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'
++ sa=0 sb=0 sd=0 m=1
+.ends
+
+* rev-1 cell (from cells.spice) for reference runs
+.subckt davis_pixel VDD PD VPR VDB VON VOFF IB_SF RST RST_B TX_B SEL VSS ON OFF VLOG VSF VDIFF COL
+D1 VSS PD diode_nw2ps_03v3 area=64p pj=32u
+x3 VDD VPR PD VSS VLOG vint logpr
+x2 VDD VLOG IB_SF VSS VSF sf_buf
+x4 VDD VSF VDB RST VSS VDIFF diffamp
+x5 VDD VDIFF VON VOFF VSS on_a off_a cmp_onoff
+xi1 VDD on_a VSS on_b inv
+xi2 VDD on_b VSS ON inv
+xi3 VDD off_a VSS OFF inv
+XMrst vint RST_B VDD VDD pfet_03v3 L=0.28u W=0.84u nf=1
+XMtx vs TX_B vint VDD pfet_03v3 L=0.28u W=0.42u nf=1
+Cs vs VSS 16f
+XMsfa VDD vs nsf VSS nfet_03v3 L=0.5u W=1u nf=1
+XMsel nsf SEL COL VSS nfet_03v3 L=0.28u W=1u nf=1
+XMcol COL IB_SF VSS VSS nfet_03v3 L=1u W=2u nf=1
+.ends
