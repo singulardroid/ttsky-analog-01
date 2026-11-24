@@ -6,13 +6,19 @@ gen_tile.py -- placement-only Magic layout of the DAVIS Tiny Tapeout tile (GF180
 
     make gen        (= python3 gen_tile.py, in the mag/ folder, PDK_ROOT and PDK set: sak-pdk gf180mcuD)
 
-Floorplan revision 3: three interleaved 3x3 lattices (A standard DAVIS, B classic DVS, C high-sensitivity DAVIS),
-82.32 um pitch both ways = the pitch of the Tiny Tapeout Metal5 power grid. Every pixel is a vertical column:
+Floorplan revision 4 (compact pixels): three interleaved 3x3 lattices (A standard DAVIS, B classic DVS,
+C high-sensitivity DAVIS). Vertical pitch 82.32 um = the period of the Tiny Tapeout Metal5 power grid; sideways the
+pixels follow each other 3 um apart, which gives a 69.9 um pitch (SQUARE=1 restores 82.32 um both ways).
+Every pixel is a vertical column, only as wide as its transistors and capacitors need:
 
         amplifier capacitors          (MOM, Metal1-4)
-        transistors                   (NMOS cluster left, PMOS cluster right; under the Metal5 stripes)
+        transistors                   (NMOS group and PMOS group side by side in the middle; under the Metal5 stripes)
         photoreceptor capacitors
         photodiode                    (centred in the open window between the Metal5 stripes)
+
+Transistors of the same size that have a source or drain net in common are drawn as one multi-gate device with
+shared source/drain regions (SHARE=0 draws them separately). Environment switches, all optional:
+SHARE, ROTATE, COMPACT, SPREAD, SQUARE (see their definitions below).
 
 Nothing is connected: this stage only places every element of the schematic inside the tile.
 
@@ -27,7 +33,7 @@ What the script does
 
 Units: all .mag files written here use magscale 1 10 (1 file unit = 0.005 um = the GF180 manufacturing grid).
 """
-import json, os, re, subprocess, sys, zlib
+import json, math, os, random, re, subprocess, sys, zlib
 from collections import Counter
 
 TOP = "tt_um_singulardroid_davis"
@@ -39,6 +45,7 @@ MAGIC = os.environ.get("MAGIC", "magic")
 PDK_ROOT = os.environ.get("PDK_ROOT", "/foss/pdks")
 PDK = os.environ.get("PDK", "gf180mcuD")
 RC = f"{PDK_ROOT}/{PDK}/libs.tech/magic/{PDK}.magicrc"
+PORTS = {}
 
 # ---------------------------------------------------------------------------- floorplan (um, tile coordinates, y up)
 TILE_W, TILE_H = 346.64, 325.36                 # tt_analog_1x2.def DIEAREA
@@ -63,7 +70,6 @@ PIXEL = {"A": ("davis_pixel_v2", "PIX_A_davis", "xa"), "B": ("dvs_pixel", "PIX_B
          "C": ("hs_pixel", "PIX_C_hs", "xc")}   # schematic subcircuit, layout cell, instance prefix
 SINK = "emu_sink"                               # per-pixel emulator sink (top-level xe* in the schematic) lives in the column
 PD_W = 8.0                                      # photodiode n-well 8 x 8 um
-CAP_DENS = 0.55                                 # fF/um2 used to reserve capacitor area (Magic extracts 0.66-0.75)
 CG = 0.6                                        # capacitor to capacitor
 SMALL_H = 3.4                                   # lowest sensible height of a small finger capacitor
 MIN_CAP_H = 2.0                                 # four fingers across (1.96 um): the smallest capacitor drawn
@@ -73,6 +79,15 @@ Y_TR = HW + 0.29                                # transistors start just under t
 H_TR = 28.0                                     # height reserved for the transistors (= Metal4 row-bus band, added when routing)
 Y_AMP = Y_TR + H_TR + 1.5                       # amplifier capacitors start: +48.10
 WELL_SP = 1.4                                   # NMOS p+ ring to PMOS n-well
+COMPACT = os.environ.get("COMPACT", "1") == "1" # 1: each column only as wide as its transistors and capacitors need
+GROUP_SP = WELL_SP                              # compact columns: space between the NMOS and the PMOS group
+SPREAD = os.environ.get("SPREAD", "0") == "1"   # compact columns: 1 shares the free width of the cell equally between the pixels
+PIX_GAP = 3.0                                   # compact columns: space between neighbouring pixels (rules need 1.4)
+SQUARE = os.environ.get("SQUARE", "0") == "1"   # 1: sideways pitch = the 82.32 um vertical pitch (square lattices; the rest of the
+                                                # cell width stays free after pixel C). 0: cells follow each other PIX_GAP apart,
+                                                # so the sideways pitch is shorter than the vertical one
+PITCH_X = PITCH                                 # sideways pitch; recomputed in main() when SQUARE is off
+CAP_PD_GAP = 3.0                                # compact columns: amplifier capacitors stay this far below the next row's diode
 
 # periphery: (schematic subcircuit, layout cell, top instance, x, y, arrangement, limit in um)
 #   stack = NMOS cluster below the PMOS cluster, at most `limit` wide;  side = NMOS left of PMOS, at most `limit` tall
@@ -113,7 +128,10 @@ def grid(x):
 
 
 def devname(kind, w, l, nf):
-    return f"D_{kind}_{f(w)}_{f(l)}_m{nf}_g0"
+    """cell name of a transistor of nf gates; the cell is drawn on first use"""
+    name = f"D_{kind}_{f(w)}_{f(l)}_m{nf}_g0"
+    mkdev(name, kind, w, l, nf)
+    return name
 
 
 # ---------------------------------------------------------------------------- schematic netlist
@@ -172,6 +190,121 @@ def flatten(subs, name, pre=""):
         else:
             sys.exit(f"unhandled element in {name}: {s}")
     return devs, caps, dio
+
+
+def read_ports(path):
+    """{subckt: [port names]} (continuation lines joined)"""
+    ports, last = {}, None
+    for raw in open(path):
+        t = raw.split()
+        if t and t[0].lower() == ".subckt":
+            last = t[1]; ports[last] = t[2:]
+        elif t and t[0] == "+" and last:
+            ports[last] += t[1:]
+        elif raw.startswith("+") and last:
+            ports[last] += raw[1:].split()
+        else:
+            last = None
+    return ports
+
+
+def flatten_nets(subs, ports, name, pre="", path="", netmap=None, leaf=None):
+    """{instance name as in flatten(): (drain net, source net, parent path, subcircuit the device is drawn in)}"""
+    netmap = netmap or {}
+    out = {}
+    for s in subs[name]:
+        t = s.split()
+        if t[0][0].upper() != "X":
+            continue
+        i = next((j for j, x in enumerate(t) if "=" in x), len(t))
+        model, nets = t[i - 1], [netmap.get(n, path + n) for n in t[1:i - 1]]
+        if model in ("nfet_03v3", "pfet_03v3"):
+            out[pre + t[0][1:]] = (nets[0], nets[2], path, name)
+        else:
+            out.update(flatten_nets(subs, ports, model, pre + t[0] + "_", path + t[0] + ".", dict(zip(ports[model], nets)), model))
+    return out
+
+
+# ---------------------------------------------------------------------------- shared source / drain
+SHARE = os.environ.get("SHARE", "1") == "1"     # SHARE=0 draws every transistor on its own, as in the first placement
+LOGIC_CELLS = ("inv", "nor2", "tgate")          # their transistors may be chained across instances
+NO_SHARE = ("Mdp", "Mdn", "Mr", "Mac", "Mrst", "Mtx", "Msfa", "Msel", "Mcol")   # amplifier and frame-readout transistors of the pixels
+
+
+def euler_trails(edges):
+    """edges: [(net a, net b, label)] -> fewest trails [(label, from, to), ...] that use every edge once"""
+    deg = Counter()
+    for a, b, _ in edges:
+        deg[a] += 1; deg[b] += 1
+    odd = sorted(v for v, d in deg.items() if d % 2)
+    alle = list(edges) + [(odd[i], odd[i + 1], None) for i in range(0, len(odd), 2)]
+    adj = {}
+    for i, (a, b, _) in enumerate(alle):
+        adj.setdefault(a, []).append((i, b)); adj.setdefault(b, []).append((i, a))
+    used, trails = [False] * len(alle), []
+    for start in sorted(adj):
+        if all(used[i] for i, _ in adj[start]):
+            continue
+        stack, path = [(start, None)], []
+        while stack:
+            v, e = stack[-1]
+            while adj[v] and used[adj[v][-1][0]]:
+                adj[v].pop()
+            if adj[v]:
+                i, w = adj[v].pop(); used[i] = True
+                stack.append((w, (i, v, w)))
+            else:
+                stack.pop()
+                if e is not None:
+                    path.append(e)
+        path.reverse()
+        k = next((j for j, (i, a, b) in enumerate(path) if alle[i][2] is None), None)
+        if k is not None:
+            path = path[k + 1:] + path[:k + 1]
+        cur = []
+        for i, a, b in path:
+            if alle[i][2] is None:
+                if cur:
+                    trails.append(cur)
+                cur = []
+            else:
+                cur.append((alle[i][2], a, b))
+        if cur:
+            trails.append(cur)
+    for tr in trails:
+        assert all(tr[j][2] == tr[j + 1][1] for j in range(len(tr) - 1)), "broken chain"
+    return trails
+
+
+def share_diffusion(devs, nets, whole_block=False):
+    """Chains transistors of the same type, width and length that have a source/drain net in common, so that they
+    are drawn as one multi-gate device with shared source/drain regions. Inside a pixel only transistors of the same
+    function are chained (same parent block, or logic cells); a periphery block is chained as a whole.
+    devs: (inst, kind, w, l, fingers). Returns the same list with chains replacing their members, and
+    {chain inst: [(transistor, left net, right net), ...]}."""
+    if not SHARE:
+        return devs, {}
+    pools, keep = {}, []
+    for d in devs:
+        inst, kind, w, l, nf = d
+        if nf != 1 or inst not in nets or (not whole_block and inst.split("_")[-1] in NO_SHARE):
+            keep.append(d); continue
+        dn, sn, parent, leaf = nets[inst]
+        pool = "*" if whole_block or leaf in LOGIC_CELLS else parent
+        pools.setdefault((pool, kind, w, l), []).append((dn, sn, inst))
+    out, chains = list(keep), {}
+    for (pool, kind, w, l), edges in pools.items():
+        for tr in euler_trails(edges):
+            for c in range(0, len(tr), MAX_NF):
+                part = tr[c:c + MAX_NF]
+                if len(part) == 1:
+                    out.append((part[0][0], kind, w, l, 1)); continue
+                name = "__".join(p[0] for p in part) if len(part) <= 3 else f"{part[0][0]}__to__{part[-1][0]}"
+                out.append((name, kind, w, l, len(part)))
+                chains[name] = [list(p) for p in part]
+    order = {d[0]: i for i, d in enumerate(devs)}
+    out.sort(key=lambda d: order.get(d[0], order.get(chains[d[0]][0][0], 0) if d[0] in chains else 0))
+    return out, chains
 
 
 def split_fingers(devs):
@@ -255,6 +388,26 @@ def size_of(cell):
     return (b[2] - b[0]) / U, (b[3] - b[1]) / U
 
 
+_PB = {}
+PBOX_PAD = 0.12    # um round a transistor's own shapes; its private well is ignored because the group shares one well
+
+
+def pbox(cell):
+    """placement box of a transistor cell in file units: everything except the well layers, plus PBOX_PAD"""
+    if cell not in _PB:
+        sn, sd, layers, uses, labels, props = read_mag(cell + ".mag")
+        assert (sn, sd) == (1, 10)
+        xs, ys = [], []
+        for lay, rects in layers.items():
+            if lay in ("checkpaint", "nwell", "pwell", "error_p", "error_s", "error_ps"):
+                continue
+            for r in rects:
+                xs += [r[0], r[2]]; ys += [r[1], r[3]]
+        p = um(PBOX_PAD)
+        _PB[cell] = (min(xs) - p, min(ys) - p, max(xs) + p, max(ys) + p)
+    return _PB[cell]
+
+
 def stamp_of(cell):
     for s in open(cell + ".mag"):
         if s.startswith("timestamp"):
@@ -263,7 +416,7 @@ def stamp_of(cell):
 
 
 def write_mag(name, layers=None, uses=None, labels=None, props=None):
-    """uses: (cell, inst, x, y) in file units = position of the child's origin. The timestamp is derived from the
+    """uses: (cell, inst, x, y[, turned]) in file units = position of the child's origin. The timestamp is derived from the
     content, so regenerating an unchanged cell rewrites an identical file."""
     body = []
     for lay, rects in (layers or {}).items():
@@ -272,10 +425,11 @@ def write_mag(name, layers=None, uses=None, labels=None, props=None):
         body.append(f"<< {lay} >>")
         for r in rects:
             body.append("rect %d %d %d %d" % tuple(r))
-    for (cell, inst, x, y) in (uses or []):
+    for u in (uses or []):
+        cell, inst, x, y = u[:4]
         body.append(f"use {cell}  {inst}")
         body.append(f"timestamp {stamp_of(cell)}")
-        body.append(f"transform 1 0 {x} 0 1 {y}")
+        body.append(f"transform 0 -1 {x} 1 0 {y}" if len(u) > 4 and u[4] else f"transform 1 0 {x} 0 1 {y}")   # u[4]: turned 90 degrees
         body.append("box %d %d %d %d" % bbox_of(cell))
     if labels:
         body.append("<< labels >>")
@@ -336,8 +490,10 @@ M1_MIN_AREA = 0.15      # um2; rule M1.3 asks for 0.1444
 
 def landing_pads(name):
     """The contact pads of short or narrow transistors are smaller than the Metal1 minimum area (M1.3) until a wire
-    lands on them. Widen every such pad to M1_MIN_AREA: gate pads symmetrically, source/drain pads away from the gate.
-    Returns the number of pads widened."""
+    lands on them. Enlarge every such pad to M1_MIN_AREA. Single transistors: gate pads are widened symmetrically,
+    source/drain pads away from the gate. Multi-gate devices: gate pads are widened as far as the neighbouring gate
+    allows and then lengthened away from the device; source/drain pads are widened symmetrically.
+    Returns the number of pads enlarged."""
     sn, sd, layers, uses, labels, props = read_mag(name + ".mag")
     assert (sn, sd) == (1, 10), "device cell not at magscale 1 10"
     rects = [(r, lay) for lay in ("metal1", "polycontact", "ndiffc", "pdiffc") for r in layers.get(lay, [])]
@@ -355,29 +511,48 @@ def landing_pads(name):
     groups = {}
     for i in range(len(rects)):
         groups.setdefault(find(i), []).append(rects[i])
-    add = []
+    pads = []
     for g in groups.values():
-        x1, y1 = min(r[0] for r, _ in g), min(r[1] for r, _ in g)
-        x2, y2 = max(r[2] for r, _ in g), max(r[3] for r, _ in g)
-        if (x2 - x1) * (y2 - y1) >= M1_MIN_AREA * U * U:
+        pads.append((min(r[0] for r, _ in g), min(r[1] for r, _ in g), max(r[2] for r, _ in g), max(r[3] for r, _ in g),
+                     any(lay == "polycontact" for _, lay in g)))
+    need_area = int(M1_MIN_AREA * U * U)
+    sp = int(round(0.24 * U))                           # Metal1 spacing kept between pads (rule: 0.23)
+    multi = sum(1 for p in pads if p[4] and p[1] > 0) > 1
+    add, n = [], 0
+    for (x1, y1, x2, y2, gate) in pads:
+        if (x2 - x1) * (y2 - y1) >= need_area:
             continue
-        need = -(-int(M1_MIN_AREA * U * U) // (y2 - y1))            # width in file units
-        if any(lay == "polycontact" for _, lay in g):
-            half = -(-need // 2)
-            cx = (x1 + x2) // 2
-            add += [(cx - half, y1, x1, y2), (x2, y1, cx + half, y2)]
-        elif x1 + x2 < 0:
-            add.append((x2 - need, y1, x1, y2))
-        else:
-            add.append((x2, y1, x1 + need, y2))
+        n += 1
+        cx = (x1 + x2) // 2
+        need = -(-need_area // (y2 - y1))               # width that reaches the area at the present height
+        if not multi:
+            if gate:
+                half = -(-need // 2)
+                add += [(cx - half, y1, x1, y2), (x2, y1, cx + half, y2)]
+            elif x1 + x2 < 0:
+                add.append((x2 - need, y1, x1, y2))
+            else:
+                add.append((x2, y1, x1 + need, y2))
+            continue
+        same = [abs((p[0] + p[2]) // 2 - cx) for p in pads if p[4] == gate and p[1] < y2 and y1 < p[3] and (p[0], p[1]) != (x1, y1)]
+        room = (min(same) - sp) if same else need       # widest pad the neighbour allows
+        half = min(-(-need // 2), room // 2)
+        nx1, nx2 = min(cx - half, x1), max(cx + half, x2)
+        add += [(nx1, y1, x1, y2), (x2, y1, nx2, y2)]
+        h = -(-need_area // (nx2 - nx1))
+        if h > y2 - y1:                                 # still too small: lengthen away from the device
+            if not gate:
+                sys.exit(f"{name}: source/drain pad cannot reach the Metal1 minimum area")
+            add.append((nx1, y2, nx2, y1 + h) if y1 > 0 else (nx1, y2 - h, nx2, y1))
+    add = [r for r in add if r[2] > r[0] and r[3] > r[1]]
     if add:
         lines = open(name + ".mag").read().split("\n")
         i = lines.index("<< metal1 >>") + 1
         lines[i:i] = ["rect %d %d %d %d" % r for r in add]
         open(name + ".mag", "w").write("\n".join(lines))
         _BB.pop(name, None)
-    return len(groups) - sum(1 for g in groups.values()
-                             if (max(r[2] for r, _ in g) - min(r[0] for r, _ in g)) * (max(r[3] for r, _ in g) - min(r[1] for r, _ in g)) >= M1_MIN_AREA * U * U)
+        _PB.pop(name, None)
+    return n
 
 
 def mktemplate():
@@ -418,18 +593,21 @@ def mkpd(name, w, h):
 
 
 def mkmom(cap_f, w, h):
-    """MOM finger capacitor on metal1..4 filling at most w x h um. Fingers run along the longer side; plate A's
-    bus bar closes one end of the fingers, plate B's the other (bars ACROSS the finger ends), via stacks on the
-    bars. Returns (cell name, actual w, actual h, fingers). The cell origin is its lower-left corner."""
-    fw = fs = 0.28      # finger width / spacing (metal2..4 minimum)
-    bb = 0.40           # bus bar
-    horiz = w > h       # fingers along x
+    """MOM finger capacitor on metal1..4 filling at most w x h um. The fingers run in the direction that gives the
+    most facing length; plate A's bus bar closes one end of the fingers, plate B's the other (bars ACROSS the finger
+    ends), via stacks on the bars. Returns (cell name, actual w, actual h, fingers). Origin = lower-left corner."""
+    fw, fs, bb = CAP_FW, CAP_FS, CAP_BB
+    w = int(w / 0.005 + 1e-6) * 0.005; h = int(h / 0.005 + 1e-6) * 0.005
+
+    def facing(across, along):
+        n = cap_fingers(across)
+        return (n - 1) * (along - CAP_END) if n >= CAP_MIN_NF and along - CAP_END >= 0.5 else -1.0
+    horiz = facing(h, w) > facing(w, h)                 # fingers along x
     a, b = (h, w) if horiz else (w, h)                  # a = across the fingers, b = along them
-    a = int(a / 0.005 + 1e-6) * 0.005; b = int(b / 0.005 + 1e-6) * 0.005
-    nf = int(round((a + fs) / (fw + fs), 6))
-    A = nf * (fw + fs) - fs
-    if nf < 4 or b < 2 * bb + 2 * fs + 0.5:
+    if facing(a, b) < 0:
         sys.exit(f"capacitor {cap_f} fF: footprint {w:.2f} x {h:.2f} um too small")
+    nf = cap_fingers(a)
+    A = nf * (fw + fs) - fs
     name = f"D_mom_{f(cap_f)}f_{um(w)}x{um(h)}"
     rects = {m: [] for m in ("metal1", "metal2", "metal3", "metal4")}
     for m in rects:
@@ -492,42 +670,111 @@ def fill_cols(devs, h):
     return out, x - DGAP, hmax
 
 
-def pack_to_height(devs, hmax):
-    """narrowest arrangement not taller than hmax: rows or columns, in schematic order or sorted by size.
-    Schematic order in rows is kept whenever it costs no width."""
-    def rows(lst):
-        w = max(d[2] for d in lst)
-        while True:
-            r = fill_rows(lst, w)
-            if r[2] <= hmax + 1e-9:
-                return r
-            w += 0.05
-    if max(d[3] for d in devs) > hmax + 1e-9:
-        sys.exit(f"a device is taller than the {hmax:.2f} um available")
-    by_h = sorted(devs, key=lambda d: (-d[3], -d[2], d[0]))
-    by_w = sorted(devs, key=lambda d: (-d[2], -d[3], d[0]))
-    cands = [rows(devs), rows(by_h), fill_cols(devs, hmax), fill_cols(by_w, hmax)]
-    best = min(c[1] for c in cands)
-    return next(c for c in cands if c[1] <= best + 1e-9)
+_PACK = {}
+PACK_TRIES = 600       # random orders tried per group, on top of the sorted ones (fixed seed: same result every run)
+ROTATE_GAIN = 0.5      # um a group must get narrower before any of its transistors is turned 90 degrees
+ROTATE = os.environ.get("ROTATE", "1") == "1"   # 0: no transistor is turned by 90 degrees
 
 
-def cluster(kind, devs, x0, y0, layers, uses, wmax=None, hmax=None, rep=None):
+def skyline(items, H, turn, order):
+    """Packs rectangles into a strip H tall from the left, each as far left as it goes, GAP apart.
+    items: (inst, cell, w, h). Returns (width, [(inst, cell, x, y, turned)]) or None."""
+    G = DGAP
+    sky = [(0.0, H, 0.0)]                               # (y from, y to, x reached)
+    out, W = [], 0.0
+    for idx in order:
+        inst, cell, w, h = items[idx]
+        best = None
+        for iw, ih, t in ([(w, h, 0), (h, w, 1)] if turn and abs(w - h) > 1e-6 else [(w, h, 0)]):
+            if ih > H + 1e-9:
+                continue
+            cands = set()
+            for a, b, x in sky:
+                cands.update((a, a + G, max(0.0, b - ih), max(0.0, b - ih - G)))
+            for y in cands:
+                if y + ih > H + 1e-9:
+                    continue
+                x = max((sx for a, b, sx in sky if a < y + ih + G - 1e-9 and b > y - G + 1e-9), default=0.0)
+                x += G if x > 0 else 0.0
+                key = (round(x + iw, 4), t, round(x, 4), round(y, 4))
+                if best is None or key < best[0]:
+                    best = (key, x, y, iw, ih, t)
+        if best is None:
+            return None
+        _, x, y, iw, ih, t = best
+        out.append((inst, cell, x, y, t))
+        W = max(W, x + iw)
+        new = []
+        for a, b, sx in sky:
+            if b <= y or a >= y + ih:
+                new.append((a, b, sx)); continue
+            if a < y:
+                new.append((a, y, sx))
+            new.append((max(a, y), min(b, y + ih), x + iw))
+            if b > y + ih:
+                new.append((y + ih, b, sx))
+        sky = new
+    return W, out
+
+
+def pack_to_height(devs, hmax, turn=True):
+    """narrowest arrangement not taller than hmax. Transistors are turned 90 degrees only when that makes the group
+    at least ROTATE_GAIN narrower. Returns ([(inst, cell, x, y, turned)], width, height)."""
+    memo = (tuple(devs), round(hmax, 4), turn)
+    if memo in _PACK:
+        return _PACK[memo]
+    n = len(devs)
+    rnd = random.Random(len(devs) * 7919 + int(sum(d[2] * d[3] for d in devs) * 100))
+    orders = [sorted(range(n), key=lambda i: (-devs[i][3], -devs[i][2])), sorted(range(n), key=lambda i: (-devs[i][2], -devs[i][3])),
+              sorted(range(n), key=lambda i: -devs[i][2] * devs[i][3]), sorted(range(n), key=lambda i: -max(devs[i][2], devs[i][3])),
+              list(range(n))]
+    for _ in range(PACK_TRIES):
+        o = list(range(n)); rnd.shuffle(o); orders.append(o)
+
+    def best(turn):
+        b = None
+        for o in orders:
+            r = skyline(devs, hmax, turn, o)
+            if r and (b is None or (round(r[0], 4), sum(p[4] for p in r[1])) < (round(b[0], 4), sum(p[4] for p in b[1]))):
+                b = r
+        return b
+    plain = best(False)
+    res = plain
+    if ROTATE and turn:
+        turned = best(True)
+        if turned and (plain is None or turned[0] < plain[0] - ROTATE_GAIN):
+            res = turned
+    if res is None:
+        sys.exit("transistor group does not fit the height")
+    w, place = res
+    size = {d[0]: (d[2], d[3]) for d in devs}
+    h = max(p[3] + (size[p[0]][0] if p[4] else size[p[0]][1]) for p in place)
+    _PACK[memo] = (place, w, h)
+    return place, w, h
+
+
+def cluster(kind, devs, x0, y0, layers, uses, wmax=None, hmax=None, rep=None, turn=True):
     """Places the transistors of one kind and draws one tap ring round them (p+ for NMOS; n+ inside a shared n-well
     for PMOS). (x0, y0) = lower-left corner of everything drawn (n-well for PMOS, ring diffusion for NMOS).
     Returns (w, h) of that outline."""
     e, em = 0.07, 0.06                                  # diffusion / metal1 surround of the ring contacts
     wm = WELL_MARGIN if kind == "p" else e              # outline to the ring contact
     extra = 2 * (RING_T + RING_GAP + wm)
-    lst = [(inst, cell) + size_of(cell) for inst, cell in devs]
+    pb = {cell: pbox(cell) for inst, cell in devs}
+    lst = [(inst, cell, (pb[cell][2] - pb[cell][0]) / U, (pb[cell][3] - pb[cell][1]) / U) for inst, cell in devs]
     if hmax is not None:
-        place, gw, gh = pack_to_height(lst, hmax - extra)
+        place, gw, gh = pack_to_height(lst, hmax - extra, turn)
     else:
         place, gw, gh = fill_rows(lst, wmax - extra)
+        place = [p + (0,) for p in place]
     ox1, oy1 = x0 + wm, y0 + wm                         # ring contact outline
     xs, ys = ox1 + RING_T + RING_GAP, oy1 + RING_T + RING_GAP
-    for inst, cell, dx, dy in place:
-        bb = bbox_of(cell)
-        uses.append((cell, inst, um(xs + dx) - bb[0], um(ys + dy) - bb[1]))
+    for inst, cell, dx, dy, turned in place:
+        b = pb[cell]
+        if turned:                                      # 90 degrees: (x, y) -> (-y, x); the box lands on (-y2, x1, -y1, x2)
+            uses.append((cell, inst, um(xs + dx) + b[3], um(ys + dy) - b[0], 1))
+        else:
+            uses.append((cell, inst, um(xs + dx) - b[0], um(ys + dy) - b[1]))
     ix1, iy1, ix2, iy2 = ox1 + RING_T, oy1 + RING_T, xs + gw + RING_GAP, ys + gh + RING_GAP
     ox2, oy2 = ix2 + RING_T, iy2 + RING_T
     cont, diff = ("psubdiffcont", "psubdiff") if kind == "n" else ("nsubdiffcont", "nsubdiff")
@@ -543,7 +790,7 @@ def cluster(kind, devs, x0, y0, layers, uses, wmax=None, hmax=None, rep=None):
         layers.setdefault("nwell", []).append((um(x0), um(y0), um(ox2 + wm), um(oy2 + wm)))
     w, h = ox2 + wm - x0, oy2 + wm - y0
     if rep is not None:
-        rep.append((f"{'NMOS' if kind == 'n' else 'PMOS'} x{len(lst)}", kind, x0, y0, w, h))
+        rep.append((f"{'NMOS' if kind == 'n' else 'PMOS'} x{len(lst)}", kind, x0, y0, w, h, [p[0] for p in place if p[4]]))
     return w, h
 
 
@@ -553,14 +800,33 @@ def cluster_size(kind, devs, hmax):
 
 
 # ---------------------------------------------------------------------------- pixel columns
-def cap_area(c):
-    return c / CAP_DENS * (1.25 if c <= 20 else 1.0)    # small capacitors lose more of their area to the bus bars
+C_GAP = 0.34       # fF per um of facing finger length on metal1..4, used to size the capacitors (Magic extracts ~0.45)
+CAP_FW, CAP_FS, CAP_BB = 0.28, 0.28, 0.40          # finger width, finger spacing, bus bar
+CAP_END = 2 * CAP_BB + 2 * CAP_FS                  # length lost at the two ends of a finger
+CAP_MIN_NF = 4
+
+
+def cap_fingers(across):
+    return int(round((across + CAP_FS) / (CAP_FW + CAP_FS), 6))
+
+
+def cap_dim(c, d):
+    """smallest second dimension (um) of a finger capacitor of c fF whose first dimension is d, or None"""
+    need = c / C_GAP                                    # facing length needed in total
+    best = None
+    n = cap_fingers(d)                                  # fingers side by side across d
+    if n >= CAP_MIN_NF:
+        best = need / (n - 1) + CAP_END
+    if d - CAP_END >= 0.5:                              # fingers running along d
+        gaps = max(CAP_MIN_NF - 1, math.ceil(need / (d - CAP_END) - 1e-9))
+        w = (gaps + 1) * (CAP_FW + CAP_FS) - CAP_FS
+        best = w if best is None else min(best, w)
+    return None if best is None else math.ceil(best / 0.005 - 1e-6) * 0.005
 
 
 def mkcolumn(k, subs, report):
     """one pixel as a vertical column; cell origin = (left edge of the column, centre of the Metal5 window)"""
     sub, cell, pre = PIXEL[k]
-    W = COLW[k]
     devs, caps, dio = flatten(subs, sub)
     sink = flatten(subs, SINK, "xe_")[0]
     assert len(dio) == 1, (k, dio)
@@ -571,17 +837,92 @@ def mkcolumn(k, subs, report):
     mom = {n: c for n, c in cd.items() if n not in MOS_CAPS}
     # emulator sink first (it hangs on the photodiode node), then the pixel in schematic order, storage capacitor last
     alld = split_fingers(sink + devs + moscaps)
+    alld, chains = share_diffusion(alld, flatten_nets(subs, PORTS, sub))
     nl = [(i, devname(kd, w, l, nf)) for i, kd, w, l, nf in alld if kd == "n"]
     pl = [(i, devname(kd, w, l, nf)) for i, kd, w, l, nf in alld if kd == "p"]
     layers, uses, rep, capinfo = {}, [], [], []
-    # photodiode, centred
     pdb = bbox_of("D_pd_8x8")
     pw_, ph_ = size_of("D_pd_8x8")
+    y_prc = ph_ / 2 + 1.5
+    # highest point the amplifier capacitors may reach: below the next row's diode, and in the top row below the pin area
+    cap_top = min(PITCH - ph_ / 2 - CAP_PD_GAP, TILE_H - 8.5 - WC[-1])
+    nw, nh = cluster_size("n", nl, H_TR)
+    pw, ph = cluster_size("p", pl, H_TR)
+    rest = sorted([(n, c) for n, c in mom.items() if n not in PRC and n != "C1"], key=lambda t: (-t[1], t[0]))
+
+    def lowest(widths, limit, start):
+        """smallest row height from `start` up (0.05 steps) for which widths(h) fits `limit`; None above 60 um"""
+        h = start
+        while h < 60.0:
+            ws = widths(h)
+            if ws is not None and ws <= limit + 1e-9:
+                return h
+            h = round(h + 0.05, 2)
+        return None
+
+    def plan(W):
+        """capacitor rectangles (name, x, y, w, h, align) for a column W wide, or None when they do not fit"""
+        out = []
+        # photoreceptor capacitors in one row above the diode; a 2 um slot between them is left for the diode wire
+        prw = lambda h: None if None in [cap_dim(mom[n], h) for n in PRC] else sum(cap_dim(mom[n], h) for n in PRC)
+        h = lowest(prw, W - 2.0 - CG * (len(PRC) - 1), MIN_CAP_H)
+        if h is None or y_prc + h > Y_TR - 1.0 + 1e-9:
+            return None
+        out.append((PRC[0], 0.0, y_prc, cap_dim(mom[PRC[0]], h), h, "l"))
+        w1 = cap_dim(mom[PRC[1]], h)
+        out.append((PRC[1], W - w1, y_prc, w1, h, "r"))
+        # amplifier capacitors
+        if len(rest) == 1:                              # C1 and C2 side by side in one row
+            two = lambda hh: None if None in (cap_dim(mom["C1"], hh), cap_dim(rest[0][1], hh)) else cap_dim(mom["C1"], hh) + cap_dim(rest[0][1], hh)
+            h1 = lowest(two, W - CG, SMALL_H)
+            if h1 is not None and (not COMPACT or Y_AMP + h1 <= cap_top + 1e-9):
+                w2 = cap_dim(rest[0][1], h1)
+                out.append(("C1", 0.0, Y_AMP, cap_dim(mom["C1"], h1), h1, "l"))
+                out.append((rest[0][0], W - w2, Y_AMP, w2, h1, "r"))
+                return out
+        h1 = cap_dim(mom["C1"], W)                      # C1 full width; above it the large ones side by side and the
+        if h1 is None:                                  # small ones (10 fF and less) stacked in one column at the right
+            return None
+        out.append(("C1", 0.0, Y_AMP, W, h1, "l"))
+        y = Y_AMP + h1 + CG
+        big = [(n, c) for n, c in rest if c > 10]
+        small = [(n, c) for n, c in rest if c <= 10]
+        ns = len(small)
+
+        def row(hr):
+            hs = (hr - (ns - 1) * CG) / ns if ns else 0.0
+            dims = [cap_dim(c, hr) for n, c in big] + [cap_dim(c, hs) for n, c in small]
+            if None in dims:
+                return None
+            return sum(dims[:len(big)]) + CG * len(big) + (max(dims[len(big):]) if ns else -CG)
+        hr = lowest(row, W, max(SMALL_H, ns * MIN_CAP_H + (ns - 1) * CG))
+        if hr is None or (COMPACT and y + hr > cap_top + 1e-9):
+            return None
+        hs = (hr - (ns - 1) * CG) / ns if ns else 0.0
+        x = 0.0
+        for n, c in big:
+            out.append((n, x, y, cap_dim(c, hr), hr, "l"))
+            x += cap_dim(c, hr) + CG
+        ws = max(cap_dim(c, hs) for n, c in small) if ns else 0.0
+        for i, (n, c) in enumerate(small):
+            out.append((n, W - ws, y + i * (hs + CG), cap_dim(c, hs), hs, "r"))
+        return out
+
+    if COMPACT:                                         # the transistors set the width; widen only if the capacitors need it
+        W = max(-(-(nw + GROUP_SP + pw) // 0.05) * 0.05, pw_)
+        while plan(W) is None:
+            W = round(W + 0.05, 2)
+        W = round(W, 2)
+    else:
+        W = COLW[k]
+        if nw + pw + WELL_SP > W + 1e-6:
+            sys.exit(f"pixel {k}: transistor clusters {nw:.2f} + {pw:.2f} + {WELL_SP} um do not fit the {W} um column")
+        if plan(W) is None:
+            sys.exit(f"pixel {k}: the capacitors do not fit the {W} um column")
+    # photodiode, centred
     uses.append(("D_pd_8x8", dio[0], um((W - pw_) / 2) - pdb[0], um(-ph_ / 2) - pdb[1]))
     rep.append(("PD", "pd", (W - pw_) / 2, -ph_ / 2, pw_, ph_))
-    y_prc = ph_ / 2 + 1.5
-
-    def cap(name, x, y, w, h, align="l"):
+    for name, x, y, w, h, align in plan(W):
         c = mom[name]
         cname, aw, ah, nf = mkmom(c, w, h)
         xx = grid(x if align == "l" else x + w - aw)
@@ -589,50 +930,18 @@ def mkcolumn(k, subs, report):
         uses.append((cname, name, um(xx), um(y)))
         rep.append((name, "cap", xx, y, aw, ah))
         capinfo.append((name, c, cname, aw, ah, nf))
-    # photoreceptor capacitors in one row above the diode; a 2 um slot between them is left for the diode wire
-    pr = [(n, cap_area(mom[n])) for n in PRC]
-    h = max(SMALL_H if k != "C" else 2.4, sum(a for _, a in pr) / (W - 2.0 - CG * (len(pr) - 1)))
-    cap(pr[0][0], 0.0, y_prc, pr[0][1] / h, h)
-    cap(pr[1][0], W - pr[1][1] / h, y_prc, pr[1][1] / h, h, "r")
-    assert y_prc + h <= Y_TR - 1.0, (k, y_prc + h)
-    # transistors: NMOS cluster at the left edge, PMOS cluster at the right edge
-    nw, nh = cluster("n", nl, 0.0, Y_TR, layers, uses, hmax=H_TR, rep=rep)
-    pw, ph = cluster_size("p", pl, H_TR)
-    if nw + pw + WELL_SP > W + 1e-6:
-        sys.exit(f"pixel {k}: transistor clusters {nw:.2f} + {pw:.2f} + {WELL_SP} um do not fit the {W} um column")
-    cluster("p", pl, W - pw, Y_TR, layers, uses, hmax=H_TR, rep=rep)
-    # amplifier capacitors
-    rest = sorted([(n, cap_area(c)) for n, c in mom.items() if n not in PRC and n != "C1"], key=lambda t: (-t[1], t[0]))
-    a1 = cap_area(mom["C1"])
-    if len(rest) == 1:                                  # C1 and C2 side by side in one row
-        h1 = (a1 + rest[0][1]) / (W - CG)
-        cap("C1", 0.0, Y_AMP, a1 / h1, h1)
-        cap(rest[0][0], W - rest[0][1] / h1, Y_AMP, rest[0][1] / h1, h1, "r")
-    else:                                               # C1 full width; above it the large ones side by side and the
-        h1 = a1 / W                                     # small ones (10 fF and less) stacked in one column at the right
-        cap("C1", 0.0, Y_AMP, W, h1)
-        y = Y_AMP + h1 + CG
-        big = [(n, a) for n, a in rest if mom[n] > 10]
-        small = [(n, a) for n, a in rest if mom[n] <= 10]
-        ns = len(small)
-        hr = max(SMALL_H, ns * MIN_CAP_H + (ns - 1) * CG)
-        while True:
-            hs = (hr - (ns - 1) * CG) / ns if ns else 0.0
-            ws = max(a for _, a in small) / hs if ns else 0.0
-            if sum(a / hr for _, a in big) + CG * len(big) + ws <= W + 1e-9:
-                break
-            hr += 0.05
-        x = 0.0
-        for n, a in big:
-            cap(n, x, y, a / hr, hr)
-            x += a / hr + CG
-        for i, (n, a) in enumerate(small):
-            cap(n, W - ws, y + i * (hs + CG), a / hs, hs, "r")
+    if COMPACT:                                         # the two groups side by side in the middle of the column
+        xn = grid((W - (nw + GROUP_SP + pw)) / 2)
+        cluster("n", nl, xn, Y_TR, layers, uses, hmax=H_TR, rep=rep)
+        cluster("p", pl, xn + nw + GROUP_SP, Y_TR, layers, uses, hmax=H_TR, rep=rep)
+    else:                                               # NMOS group at the left edge, PMOS group at the right edge
+        cluster("n", nl, 0.0, Y_TR, layers, uses, hmax=H_TR, rep=rep)
+        cluster("p", pl, W - pw, Y_TR, layers, uses, hmax=H_TR, rep=rep)
     write_mag(cell, layers, uses)
     top = max(b[3] + b[5] for b in rep)
     print(f"  column {cell:14s} {W:5.2f} um wide, -{ph_ / 2:.2f} .. +{top:.2f} um about the window centre; "
           f"NMOS {len(nl)} in {nw:.2f} x {nh:.2f}, PMOS {len(pl)} in {pw:.2f} x {ph:.2f}, {len(mom)} MOM caps")
-    report["cells"][cell] = dict(kind=k, subckt=sub, width=W, blocks=rep, caps=capinfo, devices=[list(d) for d in alld],
+    report["cells"][cell] = dict(kind=k, subckt=sub, width=W, blocks=rep, caps=capinfo, devices=[list(d) for d in alld], chains=chains,
                                  nmos=[i for i, _ in nl], pmos=[i for i, _ in pl])
     return alld
 
@@ -640,10 +949,12 @@ def mkcolumn(k, subs, report):
 # ---------------------------------------------------------------------------- periphery blocks
 def mkblock(sub, cell, arrangement, limit, subs, report):
     devs = split_fingers(flatten(subs, sub)[0])
+    devs, chains = share_diffusion(devs, flatten_nets(subs, PORTS, sub), whole_block=True)
     nl = [(i, devname(kd, w, l, nf)) for i, kd, w, l, nf in devs if kd == "n"]
     pl = [(i, devname(kd, w, l, nf)) for i, kd, w, l, nf in devs if kd == "p"]
     layers, uses, rep = {}, [], []
     kw = dict(wmax=limit) if arrangement == "stack" else dict(hmax=limit)
+    kw["turn"] = False                                  # periphery holds the current mirrors: every gate keeps one direction
     nw, nh = cluster("n", nl, 0.0, 0.0, layers, uses, rep=rep, **kw)
     if pl:
         if arrangement == "stack":
@@ -653,7 +964,7 @@ def mkblock(sub, cell, arrangement, limit, subs, report):
     write_mag(cell, layers, uses)
     w, h = size_of(cell)
     print(f"  block  {cell:14s} {w:6.2f} x {h:6.2f} um  (NMOS {len(nl)}, PMOS {len(pl)})")
-    report["cells"][cell] = dict(subckt=sub, blocks=rep, devices=[list(d) for d in devs])
+    report["cells"][cell] = dict(subckt=sub, blocks=rep, devices=[list(d) for d in devs], chains=chains)
     return devs
 
 
@@ -700,6 +1011,8 @@ def main():
         if not os.path.exists(need):
             sys.exit(f"{need} not found")
     subs = read_netlist(NETLIST)
+    global PORTS
+    PORTS = read_ports(NETLIST)
     report = dict(tile=[TILE_W, TILE_H], pitch=PITCH, m5_stripes=STRIPES, m5_bands=BANDS, window_centres=WC,
                   cells={}, pixels=[], periphery=[], reserved=RESERVED, netlist=NETLIST)
 
@@ -714,10 +1027,6 @@ def main():
         if n in MOS_CAPS:
             expected[MOS_CAPS[n]] += 1
     print("devices")
-    needed = {devname(kd, w, l, nf): (kd, w, l, nf) for inst, kd, w, l, nf in top_devs}
-    needed.update({devname(*v, 1): (*v, 1) for v in MOS_CAPS.values()})
-    for name, (kd, w, l, nf) in sorted(needed.items()):
-        mkdev(name, kd, w, l, nf)
     mkpd("D_pd_8x8", PD_W, PD_W)
 
     print("pixel columns")
@@ -725,6 +1034,22 @@ def main():
     per_cell = {}
     for k in "ABC":
         per_cell[PIXEL[k][1]] = mkcolumn(k, subs, report)
+    global PITCH_X
+    if COMPACT:
+        widths = [report["cells"][PIXEL[k][1]]["width"] for k in "ABC"]
+        if not SQUARE and not SPREAD:                   # cells follow each other at the pixel spacing
+            PITCH_X = round(sum(widths) + 3 * PIX_GAP, 3)
+        free = PITCH_X - sum(widths)
+        if free < 3 * PIX_GAP - 1e-6:
+            sys.exit("the three columns are wider than the lattice pitch")
+        gap = grid(free / 3) if SPREAD else PIX_GAP
+        x = grid(gap / 2) if SPREAD else 0.0
+        for k, w in zip("ABC", widths):
+            COLX[k] = round(x, 3)
+            x += w + gap
+        print(f"  cell: columns at x {COLX['A']:g}, {COLX['B']:g}, {COLX['C']:g}; {gap:.2f} um between neighbouring pixels; "
+              f"pitch {PITCH_X:g} um sideways, {PITCH:g} um vertically")
+    report["pitch_x"] = PITCH_X
     print("periphery blocks")
     for sub, cell, inst, x, y, arr, limit in PERIPH:
         per_cell[cell] = mkblock(sub, cell, arr, limit, subs, report)
@@ -749,7 +1074,7 @@ def main():
         for c in range(3):
             for k in "ABC":
                 sub, cell, pre = PIXEL[k]
-                put(cell, f"{pre}{3 * r + c}", X0 + c * PITCH + COLX[k], WC[r], "pixels", kind=k, row=r, col=c)
+                put(cell, f"{pre}{3 * r + c}", X0 + c * PITCH_X + COLX[k], WC[r], "pixels", kind=k, row=r, col=c)
     for sub, cell, inst, x, y, arr, limit in PERIPH:
         b = bbox_of(cell)
         put(cell, inst, x - b[0] / U, y - b[1] / U, "periphery")

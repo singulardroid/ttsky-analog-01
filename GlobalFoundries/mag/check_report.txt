@@ -3,12 +3,12 @@ check of tt_um_singulardroid_davis.mag (placement only, nothing connected)
 PASS  tile boundary 346.64 x 325.36 um = tt_analog_1x2.def
 PASS  53 pins and power stripes kept from the template (43 digital, 8 analog, VDPWR, VGND)
 PASS  27 pixel columns: 9 of each architecture; 21 periphery instances
-PASS  all blocks inside the tile: x 8.00..344.50 of 346.64, y 4.00..322.30 of 325.36; 2.00 um right of the Metal4 power stripes
-PASS  no two blocks overlap (1128 pairs); closest pair xa2 / xc1: 1.40 um
-PASS  inside the cells no two elements overlap; closest: Mt / Mpb in B_obuf, 0.50 um
+PASS  all blocks inside the tile: x 8.00..344.02 of 346.64, y 4.00..322.30 of 325.36; 2.00 um right of the Metal4 power stripes
+PASS  no two blocks overlap (1128 pairs); closest pair xt_uio_oe1 / xc6: 1.54 um
+PASS  inside the cells no two elements overlap; closest: xg5_xb_Mn / xg0_xs0_Mn__xs4_Mn in B_amux32, 0.50 um
 PASS  27 photodiodes, none under a Metal5 stripe; nearest stripe edge 14.31 um from a diode well
-PASS  each architecture is a square 3x3 lattice, 82.32 um both ways (first diode centres: A x 19.30 y 80.36; B x 43.30 y 80.36; C x 72.46 y 80.36)
-PASS  all 909 transistor cells of the pixels lie under the Metal5 stripes
+PASS  each architecture is a regular 3x3 lattice, 69.9 um sideways and 82.32 um vertically (NOT square); first diode centres: A x 17.00 y 80.36; B x 38.00 y 80.36; C x 62.45 y 80.36
+PASS  all 666 transistor cells of the pixels lie under the Metal5 stripes
 PASS  MOM capacitors: A 36, B 36, C 72 = 144
 2. Magic DRC, style drc(full)
 PASS  hierarchical: 0 errors
@@ -40,16 +40,16 @@ PASS  1474 transistors extracted = 1474 in the schematic (parallel devices count
 PASS  schematic: 144 MOM capacitors and 27 photodiodes = counted in the layout above
 4. MOM capacitors: value extracted by Magic (plate to plate) against the schematic value
         cell                      used as              size um        schematic  Magic     ratio   to substrate
-        D_mom_20f_2667x682        A.Cg, B.Cg           13.33 x  3.08      20 fF    27.2 fF   1.36   3.2 / 3.2 fF
-        D_mom_10f_1333x682        A.Cc, B.Cc            6.67 x  3.08      10 fF    12.5 fF   1.25   1.8 / 1.8 fF
-        D_mom_200f_3911x3719      A.C1, B.C1           19.55 x 18.20     200 fF   261.9 fF   1.31   11.1 / 16.0 fF
-        D_mom_20f_489x3719        A.C2, B.C2            1.96 x 18.59      20 fF    23.4 fF   1.17   3.5 / 3.5 fF
-        D_mom_100f_5390x1349      C.Cg                 26.95 x  6.44     100 fF   126.2 fF   1.26   8.4 / 8.4 fF
-        D_mom_10f_674x1349        C.Cc                  3.08 x  6.75      10 fF    12.7 fF   1.27   1.8 / 1.8 fF
-        D_mom_200f_6584x2209      C.C1                 32.92 x 10.92     200 fF   268.0 fF   1.34   13.9 / 13.9 fF
-        D_mom_40f_2020x1440       C.Caz1, C.Caz2       10.10 x  7.00      40 fF    48.1 fF   1.20   3.0 / 5.3 fF
-        D_mom_5f_1136x400         C.Cth1, C.Cth2        5.68 x  1.96       5 fF     6.3 fF   1.25   1.3 / 1.3 fF
-        D_mom_4f_909x400          C.C2                  4.54 x  1.96       4 fF     4.8 fF   1.19   1.1 / 1.1 fF
-PASS  every capacitor reaches its schematic value in Magic's extraction (ratio 1.17 .. 1.36); the area was reserved at 0.55 fF/um2, final finger trimming follows after routing
+        D_mom_20f_1953x840        A.Cg, B.Cg            9.77 x  4.20      20 fF    27.0 fF   1.35   2.9 / 2.9 fF
+        D_mom_10f_1113x840        A.Cc, B.Cc            5.57 x  4.20      10 fF    14.1 fF   1.41   1.9 / 1.9 fF
+        D_mom_200f_3080x4630      A.C1, B.C1           15.40 x 23.15     200 fF   264.0 fF   1.32   13.5 / 13.5 fF
+        D_mom_20f_392x4630        A.C2, B.C2            1.96 x 23.15      20 fF    29.4 fF   1.47   4.3 / 4.3 fF
+        D_mom_100f_3949x1850      C.Cg                 19.75 x  9.24     100 fF   132.4 fF   1.32   5.7 / 10.7 fF
+        D_mom_10f_504x1850        C.Cc                  2.52 x  9.25      10 fF    14.6 fF   1.46   3.2 / 1.1 fF
+        D_mom_200f_4980x2856      C.C1                 24.90 x 14.28     200 fF   263.9 fF   1.32   13.5 / 13.5 fF
+        D_mom_40f_1841x1760       C.Caz1, C.Caz2        9.21 x  8.68      40 fF    54.1 fF   1.35   4.6 / 4.6 fF
+        D_mom_5f_1008x506         C.Cth1, C.Cth2        5.04 x  2.52       5 fF     7.2 fF   1.44   0.8 / 1.8 fF
+        D_mom_4f_861x506          C.C2                  4.30 x  2.52       4 fF     5.9 fF   1.48   0.8 / 1.6 fF
+PASS  every capacitor is at least 15 % above its schematic value in Magic's extraction (ratio 1.32 .. 1.48); Magic is taken to be optimistic, so the capacitors are sized with a margin and trimmed after routing
 
 15 of 15 checks passed

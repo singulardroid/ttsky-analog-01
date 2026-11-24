@@ -16,6 +16,8 @@ $(TEMPLATE_FILE):
 	wget $(DEF_URL)/$(TEMPLATE_FILE)
 
 # The whole layout is generated: devices by the PDK generators, everything else as text (gen_tile.py).
+# Options (environment): SHARE=0 no shared source/drain, ROTATE=0 no turned transistors, COMPACT=0 fixed 24/24/34 um columns,
+# SPREAD=1 free width shared between the pixels, SQUARE=1 82.32 um pitch sideways as well (see gen_tile.py).
 # The Tiny Tapeout template (pins, boundary, power stripes) is read from $(TEMPLATE_FILE) on every run.
 gen: $(TEMPLATE_FILE)
 	PDK_ROOT=$(PDK_ROOT) PDK=$(PDK) python3 gen_tile.py

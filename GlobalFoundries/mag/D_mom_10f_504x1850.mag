@@ -1,0 +1,51 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1738494911
+<< metal1 >>
+rect 0 0 504 80
+rect 0 1770 504 1850
+rect 0 0 56 1714
+rect 112 136 168 1850
+rect 224 0 280 1714
+rect 336 136 392 1850
+rect 448 0 504 1714
+<< metal2 >>
+rect 0 0 504 80
+rect 0 1770 504 1850
+rect 0 0 56 1714
+rect 112 136 168 1850
+rect 224 0 280 1714
+rect 336 136 392 1850
+rect 448 0 504 1714
+<< metal3 >>
+rect 0 0 504 80
+rect 0 1770 504 1850
+rect 0 0 56 1714
+rect 112 136 168 1850
+rect 224 0 280 1714
+rect 336 136 392 1850
+rect 448 0 504 1714
+<< metal4 >>
+rect 0 0 504 80
+rect 0 1770 504 1850
+rect 0 0 56 1714
+rect 112 136 168 1850
+rect 224 0 280 1714
+rect 336 136 392 1850
+rect 448 0 504 1714
+<< via1 >>
+rect 100 10 404 70
+rect 100 1780 404 1840
+<< via2 >>
+rect 100 10 404 70
+rect 100 1780 404 1840
+<< via3 >>
+rect 100 10 404 70
+rect 100 1780 404 1840
+<< labels >>
+flabel metal1 s 0 0 504 80 0 FreeSans 60 0 0 0 A
+flabel metal1 s 0 1770 504 1850 0 FreeSans 60 0 0 0 B
+<< properties >>
+string MOM_CAP_FF 10
+<< end >>

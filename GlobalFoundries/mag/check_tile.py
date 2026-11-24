@@ -8,7 +8,7 @@ generator's bookkeeping) and asks Magic for DRC and extraction.
     make check      (= python3 check_tile.py, in the mag/ folder, PDK_ROOT and PDK set)
 
   1. geometry   everything inside the tile and clear of the Tiny Tapeout Metal4 stripes, nothing overlaps,
-                27 photodiodes in the open windows of the Metal5 grid on three square 82.32 um lattices,
+                27 photodiodes in the open windows of the Metal5 grid on three regular lattices (pitches reported),
                 all transistors under the Metal5 stripes
   2. DRC        Magic drc(full) on the tile, hierarchical and on a flattened copy
   3. census     transistors extracted by Magic from the layout = transistors of the schematic netlist
@@ -46,14 +46,18 @@ def gap(a, b):
 
 
 def uses_of(cell):
-    """[(child cell, instance, bbox of the instance in the parent's um coordinates)]"""
+    """[(child cell, instance, box of the instance in the parent's um coordinates, origin)]. For transistors the box
+    is the placement box (without the private well: wells of one group overlap on purpose)."""
     sn, sd, layers, uses, labels, props = g.read_mag(cell + ".mag")
     assert (sn, sd) == (1, 10)
     out = []
     for child, inst, tr, box in uses:
-        assert tr[0] == 1 and tr[1] == 0 and tr[3] == 0 and tr[4] == 1, "rotated instance"
-        b = g.bbox_of(child)
-        out.append((child, inst, ((tr[2] + b[0]) / U, (tr[5] + b[1]) / U, (tr[2] + b[2]) / U, (tr[5] + b[3]) / U), (tr[2] / U, tr[5] / U)))
+        a, b, c0, d, e, f0 = tr
+        assert (a, b, d, e) in ((1, 0, 0, 1), (0, -1, 1, 0)), "unexpected orientation"
+        bb = g.pbox(child) if child.startswith(("D_n_", "D_p_")) else g.bbox_of(child)
+        xs = [a * x + b * y + c0 for x in (bb[0], bb[2]) for y in (bb[1], bb[3])]
+        ys = [d * x + e * y + f0 for x in (bb[0], bb[2]) for y in (bb[1], bb[3])]
+        out.append((child, inst, (min(xs) / U, min(ys) / U, max(xs) / U, max(ys) / U), (c0 / U, f0 / U)))
     return out
 
 
@@ -123,12 +127,17 @@ def geometry():
     under = sum(1 for r in allpd for s in stripes if r[1] < s[1] and s[0] < r[3])
     check(len(allpd) == 27 and under == 0 and margin >= 14.0,
           f"{len(allpd)} photodiodes, none under a Metal5 stripe; nearest stripe edge {margin:.2f} um from a diode well")
-    ok, txt = True, []
+    ok, txt, px = True, [], set()
     for k in "ABC":
         xs = sorted({round(r[0] + g.PD_W / 2, 3) for r in pd[k]}); ys = sorted({round(r[1] + g.PD_W / 2, 3) for r in pd[k]})
-        ok &= len(xs) == 3 and len(ys) == 3 and all(abs(v[i + 1] - v[i] - g.PITCH) < 1e-6 for v in (xs, ys) for i in range(2))
+        ok &= len(xs) == 3 and len(ys) == 3 and abs((xs[2] - xs[1]) - (xs[1] - xs[0])) < 1e-6 and all(abs(ys[i + 1] - ys[i] - g.PITCH) < 1e-6 for i in range(2))
+        px.add(round(xs[1] - xs[0], 3))
         txt.append(f"{k} x {xs[0]:.2f} y {ys[0]:.2f}")
-    check(ok, f"each architecture is a square 3x3 lattice, {g.PITCH} um both ways (first diode centres: {'; '.join(txt)})")
+    ok &= len(px) == 1
+    pitch_x = px.pop() if len(px) == 1 else float("nan")
+    shape = "square" if abs(pitch_x - g.PITCH) < 1e-6 else "NOT square"
+    check(ok, f"each architecture is a regular 3x3 lattice, {pitch_x:g} um sideways and {g.PITCH:g} um vertically ({shape}); "
+              f"first diode centres: {'; '.join(txt)}")
     check(tr_out == 0, f"all {ntr} transistor cells of the pixels lie under the Metal5 stripes")
     check(sum(caps.values()) == 144, f"MOM capacitors: A {caps['A']}, B {caps['B']}, C {caps['C']} = {sum(caps.values())}")
     return pix, per
@@ -248,8 +257,8 @@ quit -noprompt
         ratios.append(cab / target)
         say("        %-25s %-20s %5.2f x %5.2f  %6g fF  %6.1f fF  %5.2f   %s fF" % (c, ", ".join(where), w, h, target, cab, cab / target,
                                                                                  " / ".join("%.1f" % v for v in sub)))
-    check(min(ratios) >= 1.0, f"every capacitor reaches its schematic value in Magic's extraction (ratio {min(ratios):.2f} .. {max(ratios):.2f}); "
-                              "the area was reserved at 0.55 fF/um2, final finger trimming follows after routing")
+    check(min(ratios) >= 1.15, f"every capacitor is at least 15 % above its schematic value in Magic's extraction (ratio {min(ratios):.2f} .. {max(ratios):.2f}); "
+                               "Magic is taken to be optimistic, so the capacitors are sized with a margin and trimmed after routing")
 
 
 def main():
