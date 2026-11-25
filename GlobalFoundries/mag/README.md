@@ -37,8 +37,9 @@ of the Tiny Tapeout Metal5 power grid (three 14.5 um stripes per period); sidewa
 photodiode (centred in the open window between the stripes), photoreceptor capacitors, transistors (NMOS group
 and PMOS group side by side in the middle of the column, under the stripes), amplifier capacitors.
 
-The Metal5 stripes and the areas kept free for later blocks (readout slot, bias trunk, threshold dividers)
-are drawn on the comment layer of the tile; that layer is not written to GDS.
+The Metal5 stripes and the areas planned for the wiring (trunk beside the pixels, event lines up to the
+output selector, free area on the right, threshold dividers) are drawn on the comment layer of the tile; that
+layer is not written to GDS. The wiring plan is in ../docs/wiring_plan.html.
 
 Notes
 - Transistors of the same type, width and length that have a source or drain net in common are drawn as one

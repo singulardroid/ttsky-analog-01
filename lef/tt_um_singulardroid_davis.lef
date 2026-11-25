@@ -433,7 +433,7 @@ MACRO tt_um_singulardroid_davis
   END VGND
   OBS
       LAYER Metal1 ;
-        RECT 8.000 4.010 344.010 322.290 ;
+        RECT 8.000 4.010 340.960 322.290 ;
       LAYER Metal2 ;
         RECT 8.000 87.430 214.700 316.765 ;
       LAYER Metal3 ;

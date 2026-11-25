@@ -3,7 +3,7 @@ check of tt_um_singulardroid_davis.mag (placement only, nothing connected)
 PASS  tile boundary 346.64 x 325.36 um = tt_analog_1x2.def
 PASS  53 pins and power stripes kept from the template (43 digital, 8 analog, VDPWR, VGND)
 PASS  27 pixel columns: 9 of each architecture; 21 periphery instances
-PASS  all blocks inside the tile: x 8.00..344.02 of 346.64, y 4.00..322.30 of 325.36; 2.00 um right of the Metal4 power stripes
+PASS  all blocks inside the tile: x 8.00..341.50 of 346.64, y 4.00..322.30 of 325.36; 2.00 um right of the Metal4 power stripes
 PASS  no two blocks overlap (1128 pairs); closest pair xt_uio_oe1 / xc6: 1.54 um
 PASS  inside the cells no two elements overlap; closest: xg5_xb_Mn / xg0_xs0_Mn__xs4_Mn in B_amux32, 0.50 um
 PASS  27 photodiodes, none under a Metal5 stripe; nearest stripe edge 14.31 um from a diode well

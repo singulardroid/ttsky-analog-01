@@ -1,7 +1,7 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1739840519
+timestamp 1710087595
 << metal4 >>
 rect 6522 64872 6582 65072
 rect 7978 64872 8038 65072
@@ -69,9 +69,10 @@ rect 0 42438 69328 45338
 rect 0 52662 69328 55562
 rect 0 55782 69328 58682
 rect 0 58902 69328 61802
-rect 53200 14800 68920 53600
+rect 53200 12400 68920 53600
 rect 36000 800 40000 3200
-rect 51100 12400 53000 62400
+rect 43400 6000 47000 62400
+rect 47400 22000 52680 54200
 use PIX_A_davis  xa0
 timestamp 1774348216
 transform 1 0 1600 0 1 16072
@@ -198,7 +199,7 @@ transform 1 0 60600 0 1 800
 box 0 0 7700 2072
 use B_osel8  xsel
 timestamp 1742248832
-transform 1 0 53200 0 1 54200
+transform 1 0 47400 0 1 54200
 box 0 0 15604 5116
 use B_tielo  xt_uio_out0
 timestamp 1763685153
@@ -383,9 +384,10 @@ flabel comment s 400 42438 8000 45338 0 FreeSans 400 0 0 0 TT_METAL5_vapwr
 flabel comment s 400 52662 8000 55562 0 FreeSans 400 0 0 0 TT_METAL5_vdpwr
 flabel comment s 400 55782 8000 58682 0 FreeSans 400 0 0 0 TT_METAL5_vgnd
 flabel comment s 400 58902 8000 61802 0 FreeSans 400 0 0 0 TT_METAL5_vapwr
-flabel comment s 53200 14800 68920 53600 0 FreeSans 400 0 0 0 AER_READOUT_SLOT
+flabel comment s 53200 12400 68920 53600 0 FreeSans 400 0 0 0 FREE_AREA
 flabel comment s 36000 800 40000 3200 0 FreeSans 400 0 0 0 C_DIVIDERS_RESERVED
-flabel comment s 51100 12400 53000 62400 0 FreeSans 400 0 0 0 BIAS_CONTROL_TRUNK_M3
+flabel comment s 43400 6000 47000 62400 0 FreeSans 400 0 0 0 TRUNK_M3
+flabel comment s 47400 22000 52680 54200 0 FreeSans 400 0 0 0 EVENT_LANES_M3
 << properties >>
 string FIXED_BBOX 0 0 69328 65072
 << end >>

@@ -96,13 +96,14 @@ PERIPH = [
     ("biasgen",    "B_biasgen",    "xbias", 205.0,   4.0, "side",  27.4),
     ("obuf",       "B_obuf",       "xbuf",  262.0,   4.0, "side",  17.4),
     ("emu_mirror", "B_emu_mirror", "xemu",  303.0,   4.0, "side",  12.0),
-    ("osel8",      "B_osel8",      "xsel",  266.0, 271.0, "stack", 78.6),
+    ("osel8",      "B_osel8",      "xsel",  237.0, 271.0, "stack", 78.6),
 ]
 TIELO = ("tielo", "B_tielo", 322.3)             # 16 tie-low cells under the uio_out / uio_oe pins; top edge at y = 322.3
 RESERVED = [                                    # empty areas kept for later blocks (comment layer only)
-    ("AER_READOUT_SLOT", 266.0, 74.0, 344.6, 268.0),
+    ("FREE_AREA", 266.0, 62.0, 344.6, 268.0),
     ("C_DIVIDERS_RESERVED", 180.0, 4.0, 200.0, 16.0),
-    ("BIAS_CONTROL_TRUNK_M3", 255.5, 62.0, 265.0, 312.0),
+    ("TRUNK_M3", 217.0, 30.0, 235.0, 312.0),
+    ("EVENT_LANES_M3", 237.0, 110.0, 263.4, 271.0),
 ]
 
 # ---------------------------------------------------------------------------- cluster geometry (um)
