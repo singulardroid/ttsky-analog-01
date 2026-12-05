@@ -13,6 +13,8 @@ generator's bookkeeping) and asks Magic for DRC and extraction.
   2. DRC        Magic drc(full) on the tile, hierarchical and on a flattened copy
   3. census     transistors extracted by Magic from the layout = transistors of the schematic netlist
   4. capacitors Magic-extracted value of every MOM capacitor cell against its schematic value
+  5. antenna    Magic antennacheck on a flattened copy (gate-only nets against the Metal1..Metal4 side-area limits);
+                the long control lines of the trunk carry antenna diodes (gen_tile.py, D_ant_diodes)
 
 Writes check_report.txt; exit code 1 when a check fails.
 """
@@ -267,12 +269,38 @@ quit -noprompt
                                "Magic is taken to be optimistic, so the capacitors are sized with a margin and trimmed after routing")
 
 
+def antenna():
+    say("5. antenna: Magic antennacheck on the flattened tile")
+    log = magic("""set project [lindex $argv $argc-1]
+load $project.mag
+select top cell
+expand
+flatten _flat_ant
+load _flat_ant
+select top cell
+extract do local
+extract no all
+extract all
+antennacheck debug
+antennacheck
+puts "ANTENNA_DONE"
+quit -noprompt
+""", "antenna", g.TOP)
+    viol = re.findall(r"Antenna violation detected at plane (\S+)\s*\n\s*Effective antenna ratio ([\d.]+) > limit ([\d.]+)", log)
+    for plane, ratio, limit in viol[:12]:
+        say(f"        {plane}: ratio {float(ratio):.1f} > {float(limit):g}")
+    dio = [u for u in uses_of(g.TOP) if u[0] == g.ANT_CELL]
+    check("ANTENNA_DONE" in log and not viol,
+          f"{len(viol)} antenna violations; antenna diodes on {', '.join(g.ANT_NETS)}: {'placed' if dio else 'NOT placed'}")
+
+
 def main():
     say(f"check of {g.TOP}.mag (placement only, nothing connected)")
     pix, per = geometry()
     drc()
     census()
     capacitors(pix)
+    antenna()
     say()
     say(f"{sum(results)} of {len(results)} checks passed")
     open("check_report.txt", "w").write("\n".join(lines) + "\n")

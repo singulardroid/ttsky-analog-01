@@ -1,3 +1,7 @@
+VERSION 5.7 ;
+  NOWIREEXTENSIONATPIN ON ;
+  DIVIDERCHAR "/" ;
+  BUSBITCHARS "[]" ;
 MACRO tt_um_singulardroid_davis
   CLASS BLOCK ;
   FOREIGN tt_um_singulardroid_davis ;
@@ -106,6 +110,7 @@ MACRO tt_um_singulardroid_davis
     DIRECTION INPUT ;
     USE SIGNAL ;
     ANTENNAGATEAREA 4.334400 ;
+    ANTENNADIFFAREA 1.300000 ;
     PORT
       LAYER Metal4 ;
         RECT 316.530 324.360 316.830 325.360 ;
@@ -115,6 +120,7 @@ MACRO tt_um_singulardroid_davis
     DIRECTION INPUT ;
     USE SIGNAL ;
     ANTENNAGATEAREA 4.233600 ;
+    ANTENNADIFFAREA 1.300000 ;
     PORT
       LAYER Metal4 ;
         RECT 309.250 324.360 309.550 325.360 ;
@@ -124,6 +130,7 @@ MACRO tt_um_singulardroid_davis
     DIRECTION INPUT ;
     USE SIGNAL ;
     ANTENNAGATEAREA 2.116800 ;
+    ANTENNADIFFAREA 1.300000 ;
     PORT
       LAYER Metal4 ;
         RECT 301.970 324.360 302.270 325.360 ;
@@ -133,6 +140,7 @@ MACRO tt_um_singulardroid_davis
     DIRECTION INPUT ;
     USE SIGNAL ;
     ANTENNAGATEAREA 5.040000 ;
+    ANTENNADIFFAREA 1.300000 ;
     PORT
       LAYER Metal4 ;
         RECT 294.690 324.360 294.990 325.360 ;

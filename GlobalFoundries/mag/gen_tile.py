@@ -594,6 +594,52 @@ def mkpd(name, w, h):
     print("  diode  %-24s %6.2f x %6.2f um" % ((name,) + size_of(name)))
 
 
+ANT_NETS = ("RST", "RST_B", "TX_B", "SEL")       # trunk lines that reach only gates: Metal4 row buses on 18 to 36 small gates
+ANT_CELL = "D_ant_diodes"
+ANT_Y = 38.0                                      # centre of the first diode: just above the lower end of the trunk (y = 34)
+ANT_PITCH = 1.3                                   # diode to diode: keeps the N+ implants 0.48 um apart
+ANT_W, ANT_H = 2.6, 0.5                           # one diode: 1.3 um2 of n+ diffusion (antenna rules count twice the diode area)
+ANTENNA = os.environ.get("ANTENNA", "1") == "1"   # 0: no antenna diodes
+
+
+def mkant(name, xs, rail):
+    """Antenna diodes for the trunk lines listed in ANT_NETS. One n+ diffusion in the substrate per net (a reverse-biased
+    junction to VSS, no gate: it is not a device of the netlist), stacked in y under the trunk; each one carries a
+    via1 / via2 stack exactly under its own Metal3 trunk line. A p+ substrate tap beside them lies under the VSS rail of
+    the trunk and is tied to it the same way. xs: trunk line centres relative to the cell origin, rail: centre of the
+    VSS rail relative to the origin. Origin = middle of the lines, centre of the first diode."""
+    e, em, vp = 0.07, 0.06, 0.19
+    v1, v2 = 0.13, 0.14                          # half size of via1 and via2 as Magic draws them
+    hw, hh = ANT_W / 2, ANT_H / 2
+    layers = {k: [] for k in ("pwell", "ndiff", "ndiffc", "psubdiff", "psubdiffcont", "metal1", "via1", "metal2", "via2", "metal3")}
+
+    def r(lay, x1, y1, x2, y2):
+        layers[lay].append((um(x1), um(y1), um(x2), um(y2)))
+
+    def stack(x, y):
+        r("via1", x - v1, y - v1, x + v1, y + v1)
+        r("metal2", x - vp, y - vp, x + vp, y + vp)
+        r("via2", x - v2, y - v2, x + v2, y + v2)
+        r("metal3", x - vp, y - vp, x + vp, y + vp)
+
+    ytop = (len(xs) - 1) * ANT_PITCH
+    r("pwell", -hw - 0.12, -hh - 0.12, hw + 0.12, ytop + hh + 0.12)
+    for i, x in enumerate(xs):
+        y = i * ANT_PITCH
+        r("ndiff", -hw, y - hh, hw, y + hh)
+        r("ndiffc", -hw + e, y - hh + e, hw - e, y + hh - e)
+        r("metal1", -hw + e - em, y - hh + e - em, hw - e + em, y + hh - e + em)
+        stack(x, y)
+    t1, t2 = rail - 0.22, rail + 0.22            # tap: contact strip 0.44 um wide over the whole height
+    r("psubdiff", t1 - e, -hh - e, t2 + e, ytop + hh + e)
+    r("psubdiffcont", t1, -hh, t2, ytop + hh)
+    r("metal1", t1 - em, -hh - em, t2 + em, ytop + hh + em)
+    for y in (0.0, ytop):
+        stack(rail, y)
+    write_mag(name, layers)
+    print("  diodes %-24s %6.2f x %6.2f um  (%d antenna diodes of %.2f um2, substrate tap)" % ((name,) + size_of(name) + (len(xs), ANT_W * ANT_H)))
+
+
 RISER = os.environ.get("RISER", "1") == "1"    # 0: amplifier capacitors without the riser finger
 WIRING = os.environ.get("WIRING", "1") == "1"  # 0: placement only, even when wiring cells (W_*.mag) exist
 
@@ -1248,6 +1294,18 @@ def main():
         if os.path.exists("W_top.mag"):              # tile-level wiring (route_top.py)
             tuses.append(("W_top", "wtop", 0, 0))
             wired.append("top")
+    # ---- antenna diodes under the trunk (the trunk positions come from route_tile.py)
+    if ANTENNA and "bus" in wired and os.path.exists("bus.json"):
+        bus = json.load(open("bus.json"))
+        if all(n in bus["trunk"] for n in ANT_NETS) and "VSS" in bus["trunk_rails"]:
+            txs = [bus["trunk"][n] for n in ANT_NETS]
+            xo = grid((min(txs) + max(txs)) / 2)
+            mkant(ANT_CELL, [round(x - xo, 3) for x in txs], round(sum(bus["trunk_rails"]["VSS"]) / 2 - xo, 3))
+            b = bbox_of(ANT_CELL)
+            tuses.append((ANT_CELL, "xant", um(xo), um(ANT_Y)))
+            report["antenna_diodes"] = dict(cell=ANT_CELL, inst="xant", x=xo, y=ANT_Y, nets=list(ANT_NETS), pitch=ANT_PITCH,
+                                            diode_um2=round(ANT_W * ANT_H, 3),
+                                            bbox=[xo + b[0] / U, ANT_Y + b[1] / U, xo + b[2] / U, ANT_Y + b[3] / U])
     report["wired"] = wired
     for sub, cell, inst, x, y, arr, limit in PERIPH:
         if SPLIT_ON and sub in SPLIT:                   # parts in rows inside the block's region

@@ -1,7 +1,7 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1747051569
+timestamp 1781217588
 << metal4 >>
 rect 6522 64872 6582 65072
 rect 7978 64872 8038 65072
@@ -297,6 +297,10 @@ use W_top  wtop
 timestamp 1755388894
 transform 1 0 0 0 1 0
 box 422 62 69138 65010
+use D_ant_diodes  xant
+timestamp 1703146373
+transform 1 0 51570 0 1 7600
+box -598 -74 284 854
 use B_amux32_g0  xmux_g0
 timestamp 1734783921
 transform 1 0 1600 0 1 1600

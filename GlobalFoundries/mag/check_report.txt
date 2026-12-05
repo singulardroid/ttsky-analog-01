@@ -2,9 +2,9 @@ check of tt_um_singulardroid_davis.mag (placement only, nothing connected)
 1. geometry
 PASS  tile boundary 346.64 x 325.36 um = tt_analog_1x2.def
 PASS  53 pins and power stripes kept from the template (43 digital, 8 analog, VDPWR, VGND)
-PASS  27 pixel columns: 9 of each architecture; 47 periphery instances
+PASS  27 pixel columns: 9 of each architecture; 48 periphery instances
 PASS  all blocks inside the tile: x 8.00..342.81 of 346.64, y 4.00..322.30 of 325.36; 2.00 um right of the Metal4 power stripes
-PASS  no two blocks overlap (2701 pairs); closest pair xmux_g1 / xmux_g0: 2.00 um
+PASS  no two blocks overlap (2775 pairs); closest pair xmux_g1 / xmux_g0: 2.00 um
 PASS  inside the cells no two elements overlap; closest: x3_x1_Mn / xe_Mks in PIX_A_davis, 0.52 um
 PASS  27 photodiodes, none under a Metal5 stripe; nearest stripe edge 14.31 um from a diode well
 PASS  each architecture is a regular 3x3 lattice, 80.6 um sideways and 82.32 um vertically (NOT square); first diode centres: A x 17.00 y 80.36; B x 38.00 y 80.36; C x 67.80 y 80.36
@@ -52,5 +52,7 @@ PASS  schematic: 144 MOM capacitors and 27 photodiodes = counted in the layout a
         D_mom_4f_392x970_r        C.C2                  1.96 x  4.85       4 fF     5.8 fF   1.46   1.0 / 1.3 fF
         D_mom_200f_7120x2140_r    C.C1                 35.56 x 10.70     200 fF   294.1 fF   1.47   16.4 / 16.7 fF
 PASS  every capacitor is at least 15 % above its schematic value in Magic's extraction (ratio 1.44 .. 1.62); Magic is taken to be optimistic, so the capacitors are sized with a margin and trimmed after routing
+5. antenna: Magic antennacheck on the flattened tile
+PASS  0 antenna violations; antenna diodes on RST, RST_B, TX_B, SEL: placed
 
-15 of 15 checks passed
+16 of 16 checks passed

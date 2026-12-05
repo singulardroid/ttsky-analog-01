@@ -6374,6 +6374,26 @@
  "netlist": "../ver/lib/cells_xschem.spice",
  "pitch_x": 80.6,
  "trunk_x0": 250.0,
+ "antenna_diodes": {
+  "cell": "D_ant_diodes",
+  "inst": "xant",
+  "x": 257.85,
+  "y": 38.0,
+  "nets": [
+   "RST",
+   "RST_B",
+   "TX_B",
+   "SEL"
+  ],
+  "pitch": 1.3,
+  "diode_um2": 1.3,
+  "bbox": [
+   254.86,
+   37.63,
+   259.27000000000004,
+   42.269999999999996
+  ]
+ },
  "wired": [
   "xa0",
   "xb0",
