@@ -1,0 +1,244 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1733256409
+<< psubdiffcont >>
+rect 18 3734 3590 3822
+rect 18 9198 3590 9286
+rect 18 3822 106 9198
+rect 3502 3822 3590 9198
+<< psubdiff >>
+rect 4 3720 3604 3836
+rect 4 9184 3604 9300
+rect 4 3822 120 9198
+rect 3488 3822 3604 9198
+<< metal1 >>
+rect 6 3722 3602 3834
+rect 6 9186 3602 9298
+rect 6 3822 118 9198
+rect 3490 3822 3602 9198
+rect 4912 3828 7008 3940
+rect 4912 9088 7008 9200
+rect 4912 3928 5024 9100
+rect 6896 3928 7008 9100
+<< nsubdiffcont >>
+rect 4924 3840 6996 3928
+rect 4924 9100 6996 9188
+rect 4924 3928 5012 9100
+rect 6908 3928 6996 9100
+<< nsubdiff >>
+rect 4910 3826 7010 3942
+rect 4910 9086 7010 9202
+rect 4910 3928 5026 9100
+rect 6894 3928 7010 9100
+<< nwell >>
+rect 4804 3720 7116 9308
+use D_pd_8x8  D1
+timestamp 1735046874
+transform 1 0 2760 0 1 -800
+box -314 -314 1914 1914
+use D_mom_100f_5620x1290  Cg
+timestamp 1712020296
+transform 1 0 0 0 1 1414
+box 0 0 5620 1288
+use D_mom_10f_728x1290  Cc
+timestamp 1733941490
+transform 1 0 6392 0 1 1414
+box 0 0 728 1290
+use D_mom_40f_2408x1400_r  Caz1
+timestamp 1726864172
+transform 1 0 0 0 1 9620
+box 0 0 2408 1400
+use D_mom_5f_392x1172_r  Cth1
+timestamp 1753448290
+transform 1 0 2528 0 1 9620
+box 0 0 392 1172
+use D_mom_5f_392x1172_r  Cth2
+timestamp 1753448290
+transform 1 0 3040 0 1 9620
+box 0 0 392 1172
+use D_mom_40f_2408x1400_r  Caz2
+timestamp 1726864172
+transform 1 0 3552 0 1 9620
+box 0 0 2408 1400
+use D_mom_4f_392x970_r  C2
+timestamp 1760055368
+transform 1 0 6080 0 1 9620
+box 0 0 392 970
+use D_mom_200f_7120x2140_r  C1
+timestamp 1721527938
+transform 1 0 0 0 1 11140
+box 0 0 7112 2140
+use D_n_2_0p28_m1_g0  xe_Msw
+timestamp 1795560550
+transform 1 0 366 0 1 4270
+box -140 -328 140 328
+use D_n_0p22_0p28_m1_g0  Saz2
+timestamp 1795560557
+transform 1 0 431 0 1 5162
+box -181 -164 181 164
+use D_n_1_0p28_m1_g0  xazb2_Mn
+timestamp 1795560551
+transform 1 0 366 0 1 5954
+box -140 -228 140 228
+use D_n_2_2_m1_g0  Mdn
+timestamp 1795560551
+transform 1 0 538 0 1 6910
+box -312 -328 312 328
+use D_n_1_0p28_m2_g0  xazi_Mn__xazb_Mn
+timestamp 1795560551
+transform 1 0 446 0 1 7866
+box -220 -228 220 228
+use D_n_2_2_m1_g0  Cs
+timestamp 1795560551
+transform 1 0 1218 0 1 4270
+box -312 -328 312 328
+use D_n_2_1_m1_g0  Mcol
+timestamp 1795560550
+transform 1 0 1248 0 1 5326
+box -212 -328 212 328
+use D_n_2_1_m2_g0  x2_Mb__x2_Mb1
+timestamp 1795560550
+transform 1 0 1430 0 1 7966
+box -364 -328 364 328
+use D_n_0p42_0p28_m4_g0  Son2__to__Soff1
+timestamp 1795560557
+transform 1 0 608 0 1 8864
+box -380 -170 380 170
+use D_n_1_1_m1_g0  x3_x1_Mfb
+timestamp 1795560550
+transform 1 0 1462 0 1 6282
+box -212 -228 212 228
+use D_n_1_0p5_m1_g0  Mac
+timestamp 1795560550
+transform 1 0 2022 0 1 5226
+box -162 -228 162 228
+use D_n_1_0p5_m1_g0  xe_Men
+timestamp 1795560550
+transform 1 0 2092 0 1 4170
+box -162 -228 162 228
+use D_n_0p22_0p28_m1_g0  Mr
+timestamp 1795560557
+transform 1 0 1455 0 1 7074
+box -181 -164 181 164
+use D_n_0p22_0p28_m1_g0  Saz1
+timestamp 1795560557
+transform 1 0 1595 0 1 8858
+box -181 -164 181 164
+use D_n_1_0p28_m6_g0  xi1_Mn__to__xevb_Mn
+timestamp 1795560557
+transform 1 0 2614 0 1 6082
+box -540 -228 540 228
+use D_n_1_0p5_m1_g0  Msfa
+timestamp 1795560550
+transform 1 0 2236 0 1 6938
+box -162 -228 162 228
+use D_n_4_0p5_m1_g0  x2_Msf
+timestamp 1795560550
+transform 1 0 2362 0 1 8094
+box -162 -528 162 528
+use D_n_2_1_m2_g0  Mn1__Mn2
+timestamp 1795560550
+transform 1 0 2948 0 1 5126
+box -364 -328 364 328
+use D_n_1_1_m2_g0  xe_Mk2
+timestamp 1795560550
+transform 1 0 3018 0 1 4170
+box -364 -228 364 228
+use D_n_1_1_m1_g0  xe_Mks
+timestamp 1795560550
+transform 1 0 3010 0 1 6938
+box -212 -228 212 228
+use D_n_1_0p28_m1_g0  Msel
+timestamp 1795560551
+transform 1 0 3064 0 1 7794
+box -140 -228 140 228
+use D_n_2_1_m1_g0  x3_x1_Mn
+timestamp 1795560550
+transform 1 0 3136 0 1 8750
+box -212 -328 212 328
+use D_p_0p42_0p28_m1_g0  Mtx
+timestamp 1795560552
+transform 1 0 5288 0 1 4218
+box -202 -232 202 232
+use D_p_2_0p28_m3_g0  xn1_Mp2__xn1_Mp1__xevb_Mp
+timestamp 1795560558
+transform 1 0 5432 0 1 5116
+box -362 -390 362 390
+use D_p_2_0p28_m1_g0  xazb2_Mp
+timestamp 1795560551
+transform 1 0 5272 0 1 6172
+box -202 -390 202 390
+use D_p_2_4_m1_g0  Mdp
+timestamp 1795560557
+transform 0 -1 5460 1 0 7412
+box -574 -390 574 390
+use D_p_2_2_m1_g0  x3_x1_Mp
+timestamp 1795560551
+transform 1 0 5444 0 1 8652
+box -374 -390 374 390
+use D_p_2_4_m2_g0  Mp1__Mp2
+timestamp 1795560557
+transform 0 -1 6460 1 0 5012
+box -1026 -390 1026 390
+use D_p_2_0p28_m2_g0  xazi_Mp__xazb_Mp
+timestamp 1795560551
+transform 1 0 6376 0 1 8652
+box -282 -390 282 390
+use D_p_0p84_0p28_m1_g0  Mrst
+timestamp 1795560552
+transform 1 0 6328 0 1 6588
+box -202 -274 202 274
+use D_p_2_0p28_m3_g0  xi1_Mp__xn2_Mp1__xn2_Mp2
+timestamp 1795560558
+transform 1 0 6488 0 1 7528
+box -362 -390 362 390
+use W_PIX_C_hs  wiring
+timestamp 1763918262
+transform 1 0 0 0 1 0
+box 0 612 7120 11168
+<< labels >>
+flabel metal1 s 1218 4002 1219 4003 0 FreeSans 20 0 0 0 vs
+flabel metal1 s 966 4270 967 4271 0 FreeSans 20 0 0 0 VSS
+flabel metal1 s 3560 650 3561 651 0 FreeSans 20 0 0 0 PD
+flabel metal1 s 2022 5058 2023 5059 0 FreeSans 20 0 0 0 VDB
+flabel metal1 s 1920 5226 1921 5227 0 FreeSans 20 0 0 0 vfb
+flabel metal1 s 2124 5226 2125 5227 0 FreeSans 20 0 0 0 vint
+flabel metal1 s 1248 5058 1249 5059 0 FreeSans 20 0 0 0 IB_SF
+flabel metal1 s 1096 5326 1097 5327 0 FreeSans 20 0 0 0 COL
+flabel metal1 s 538 6642 539 6643 0 FreeSans 20 0 0 0 X
+flabel metal1 s 790 6910 791 6911 0 FreeSans 20 0 0 0 VDIFF
+flabel metal1 s 5460 6960 5461 6961 0 FreeSans 20 0 0 0 VDD
+flabel metal1 s 2796 4858 2797 4859 0 FreeSans 20 0 0 0 gon
+flabel metal1 s 3100 4858 3101 4859 0 FreeSans 20 0 0 0 goff
+flabel metal1 s 2644 5126 2645 5127 0 FreeSans 20 0 0 0 onx
+flabel metal1 s 3252 5126 3253 5127 0 FreeSans 20 0 0 0 offx
+flabel metal1 s 1455 6970 1456 6971 0 FreeSans 20 0 0 0 RST
+flabel metal1 s 6328 6436 6329 6437 0 FreeSans 20 0 0 0 RST_B
+flabel metal1 s 3064 7626 3065 7627 0 FreeSans 20 0 0 0 SEL
+flabel metal1 s 3144 7794 3145 7795 0 FreeSans 20 0 0 0 nsf
+flabel metal1 s 5288 4108 5289 4109 0 FreeSans 20 0 0 0 TX_B
+flabel metal1 s 1595 8754 1596 8755 0 FreeSans 20 0 0 0 AZi
+flabel metal1 s 368 8750 369 8751 0 FreeSans 20 0 0 0 AZB2
+flabel metal1 s 288 8864 289 8865 0 FreeSans 20 0 0 0 VON
+flabel metal1 s 448 8864 449 8865 0 FreeSans 20 0 0 0 tbon
+flabel metal1 s 768 8864 769 8865 0 FreeSans 20 0 0 0 tboff
+flabel metal1 s 928 8864 929 8865 0 FreeSans 20 0 0 0 VOFF
+flabel metal1 s 1126 7966 1127 7967 0 FreeSans 20 0 0 0 VSF
+flabel metal1 s 2362 7626 2363 7627 0 FreeSans 20 0 0 0 VLOG
+flabel metal1 s 5444 8384 5445 8385 0 FreeSans 20 0 0 0 VPR
+flabel metal1 s 366 7694 367 7695 0 FreeSans 20 0 0 0 AZB
+flabel metal1 s 526 7694 527 7695 0 FreeSans 20 0 0 0 AZ
+flabel metal1 s 2092 4002 2093 4003 0 FreeSans 20 0 0 0 EMU_EN
+flabel metal1 s 2194 4170 2195 4171 0 FreeSans 20 0 0 0 xe_e
+flabel metal1 s 2866 4002 2867 4003 0 FreeSans 20 0 0 0 EMU_SRC
+flabel metal1 s 2858 6938 2859 6939 0 FreeSans 20 0 0 0 xe_ss
+flabel metal1 s 366 4002 367 4003 0 FreeSans 20 0 0 0 STEP
+flabel metal1 s 2374 5910 2375 5911 0 FreeSans 20 0 0 0 EVB
+flabel metal1 s 2854 5910 2855 5911 0 FreeSans 20 0 0 0 on_b
+flabel metal1 s 3014 5910 3015 5911 0 FreeSans 20 0 0 0 EVEN
+flabel metal1 s 2454 6082 2455 6083 0 FreeSans 20 0 0 0 OFF
+flabel metal1 s 2774 6082 2775 6083 0 FreeSans 20 0 0 0 ON
+flabel metal1 s 6568 7528 6569 7529 0 FreeSans 20 0 0 0 xn2_n1
+flabel metal1 s 5352 5116 5353 5117 0 FreeSans 20 0 0 0 xn1_n1
+<< end >>

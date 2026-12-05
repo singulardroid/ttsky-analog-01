@@ -1,0 +1,52 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1728110011
+<< metal1 >>
+rect 240 362 316 438
+rect 322 518 398 594
+rect 416 362 492 438
+rect 636 142 712 218
+rect 636 362 712 438
+<< metal2 >>
+rect 182 362 258 438
+rect 192 372 306 428
+rect 240 362 316 438
+rect 322 518 398 594
+rect 416 362 492 438
+rect 426 372 702 428
+rect 636 142 712 218
+rect 636 362 712 438
+<< metal3 >>
+rect 182 362 258 438
+rect 182 922 258 998
+rect 192 372 248 988
+rect 322 518 398 594
+rect 322 582 398 658
+rect 332 528 388 648
+rect 636 142 712 218
+<< metal4 >>
+rect 0 80 732 240
+rect 0 560 732 720
+rect 182 922 258 998
+rect 322 582 398 658
+rect 636 142 712 218
+<< via1 >>
+rect 252 374 304 426
+rect 334 530 386 582
+rect 428 374 480 426
+rect 648 154 700 206
+rect 648 374 700 426
+<< via2 >>
+rect 192 372 248 428
+rect 332 528 388 584
+rect 646 152 702 208
+<< via3 >>
+rect 192 932 248 988
+rect 332 592 388 648
+rect 646 152 702 208
+<< labels >>
+flabel metal4 s 322 582 398 658 0 FreeSans 40 0 0 0 VDD
+flabel metal4 s 636 142 712 218 0 FreeSans 40 0 0 0 VSS
+flabel metal4 s 182 922 258 998 0 FreeSans 40 0 0 0 Y
+<< end >>

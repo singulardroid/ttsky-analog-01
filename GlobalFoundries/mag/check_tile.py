@@ -19,6 +19,7 @@ Writes check_report.txt; exit code 1 when a check fails.
 import os, re, sys
 from collections import Counter
 import gen_tile as g
+import capfix
 
 U = g.U
 CHK = "_chk"
@@ -52,6 +53,8 @@ def uses_of(cell):
     assert (sn, sd) == (1, 10)
     out = []
     for child, inst, tr, box in uses:
+        if child.startswith("W_"):          # wiring cells lie on top of the blocks on purpose
+            continue
         a, b, c0, d, e, f0 = tr
         assert (a, b, d, e) in ((1, 0, 0, 1), (0, -1, 1, 0)), "unexpected orientation"
         bb = g.pbox(child) if child.startswith(("D_n_", "D_p_")) else g.bbox_of(child)
@@ -226,7 +229,10 @@ def capacitors(pix):
         for child, inst, cb, o in uses_of(cell):
             if child.startswith("D_mom_"):
                 cells.setdefault(child, []).append(f"{cell.split('_')[1]}.{inst}")
-    magic("""set cells [lrange $argv [expr {[lsearch $argv --] + 1}] end]
+    tech, capinfo = capfix.tech_file(g.PDK_ROOT, g.PDK, CHK, g.MAGIC)   # Magic 8.3.679-8.3.692 sidewall bug
+    if capinfo["capfix"]:
+        say(f"        corrected capacitance rules: {capinfo['rules']}, sidewall x{capinfo['sidewall_factor']:g} (Magic {capinfo['magic']})")
+    magic(("tech load %s -noprompt\n" % os.path.abspath(tech) if tech else "") + """set cells [lrange $argv [expr {[lsearch $argv --] + 1}] end]
 foreach c $cells {
     load $c.mag
     select top cell

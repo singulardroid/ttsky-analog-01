@@ -92,18 +92,19 @@ CAP_PD_GAP = 3.0                                # compact columns: amplifier cap
 # periphery: (schematic subcircuit, layout cell, top instance, x, y, arrangement, limit in um)
 #   stack = NMOS cluster below the PMOS cluster, at most `limit` wide;  side = NMOS left of PMOS, at most `limit` tall
 PERIPH = [
-    ("amux32",     "B_amux32",     "xmux",  104.0,   4.0, "stack", 72.0),
+    ("amux32",     "B_amux32",     "xmux",    8.0,   8.0, "stack", 190.0),   # split into parts: 2 rows
     ("biasgen",    "B_biasgen",    "xbias", 205.0,   4.0, "side",  27.4),
     ("obuf",       "B_obuf",       "xbuf",  262.0,   4.0, "side",  17.4),
     ("emu_mirror", "B_emu_mirror", "xemu",  303.0,   4.0, "side",  12.0),
-    ("osel8",      "B_osel8",      "xsel",  237.0, 271.0, "stack", 78.6),
+    ("osel8",      "B_osel8",      "xsel",  244.0, 271.0, "stack", 52.0),   # x follows the trunk (main)
 ]
+SEL_LANE = 24.0    # free lane between the trunk and the output selector: the 54 event lines run down / up in it
 TIELO = ("tielo", "B_tielo", 322.3)             # 16 tie-low cells under the uio_out / uio_oe pins; top edge at y = 322.3
 RESERVED = [                                    # empty areas kept for later blocks (comment layer only)
-    ("FREE_AREA", 266.0, 62.0, 344.6, 268.0),
+    ("FREE_AREA", 273.0, 62.0, 344.6, 268.0),
     ("C_DIVIDERS_RESERVED", 180.0, 4.0, 200.0, 16.0),
-    ("TRUNK_M3", 217.0, 30.0, 235.0, 312.0),
-    ("EVENT_LANES_M3", 237.0, 110.0, 263.4, 271.0),
+    ("TRUNK_M3", 224.0, 30.0, 242.0, 312.0),
+    ("EVENT_LANES_M3", 244.0, 110.0, 270.4, 271.0),
 ]
 
 # ---------------------------------------------------------------------------- cluster geometry (um)
@@ -593,10 +594,16 @@ def mkpd(name, w, h):
     print("  diode  %-24s %6.2f x %6.2f um" % ((name,) + size_of(name)))
 
 
-def mkmom(cap_f, w, h):
+RISER = os.environ.get("RISER", "1") == "1"    # 0: amplifier capacitors without the riser finger
+WIRING = os.environ.get("WIRING", "1") == "1"  # 0: placement only, even when wiring cells (W_*.mag) exist
+
+
+def mkmom(cap_f, w, h, riser=False):
     """MOM finger capacitor on metal1..4 filling at most w x h um. The fingers run in the direction that gives the
     most facing length; plate A's bus bar closes one end of the fingers, plate B's the other (bars ACROSS the finger
-    ends), via stacks on the bars. Returns (cell name, actual w, actual h, fingers). Origin = lower-left corner."""
+    ends), via stacks on the bars. Returns (cell name, actual w, actual h, fingers). Origin = lower-left corner.
+    riser (vertical fingers only): the last finger of plate B runs down to the bottom edge and bar A stops one finger
+    pitch short of it, so both plates can be reached from below (the transistor side)."""
     fw, fs, bb = CAP_FW, CAP_FS, CAP_BB
     w = int(w / 0.005 + 1e-6) * 0.005; h = int(h / 0.005 + 1e-6) * 0.005
 
@@ -604,22 +611,33 @@ def mkmom(cap_f, w, h):
         n = cap_fingers(across)
         return (n - 1) * (along - CAP_END) if n >= CAP_MIN_NF and along - CAP_END >= 0.5 else -1.0
     horiz = facing(h, w) > facing(w, h)                 # fingers along x
+    if riser == "force" and facing(w, h) > 0:           # pixel C: vertical fingers so that the riser exists
+        horiz = False
     a, b = (h, w) if horiz else (w, h)                  # a = across the fingers, b = along them
     if facing(a, b) < 0:
         sys.exit(f"capacitor {cap_f} fF: footprint {w:.2f} x {h:.2f} um too small")
     nf = cap_fingers(a)
+    riser = riser and not horiz
+    if riser and nf % 2:                                # the riser must be a plate-B finger: even finger count
+        nf -= 1
     A = nf * (fw + fs) - fs
-    name = f"D_mom_{f(cap_f)}f_{um(w)}x{um(h)}"
+    name = f"D_mom_{f(cap_f)}f_{um(w)}x{um(h)}" + ("_r" if riser else "")
     rects = {m: [] for m in ("metal1", "metal2", "metal3", "metal4")}
     for m in rects:
         L = rects[m]
-        L.append((0, 0, A, bb))                         # bar A
+        aend = A - fw - fs - 0.06 if riser else A       # bar A stops before the riser finger (0.34 gap)
+        L.append((0, 0, aend, bb))                      # bar A
         L.append((0, b - bb, A, b))                     # bar B
         for i in range(nf):
             x = i * (fw + fs)
-            L.append((x, 0, x + fw, b - bb - fs) if i % 2 == 0 else (x, bb + fs, x + fw, b))
+            if riser and i == nf - 1:
+                L.append((x, 0, x + fw, b))             # riser: plate B reaches the bottom edge
+            else:
+                L.append((x, 0, x + fw, b - bb - fs) if i % 2 == 0 else (x, bb + fs, x + fw, b))
+    aend = A - fw - fs - 0.06 if riser else A
     for v in ("via1", "via2", "via3"):
-        rects[v] = [(0.5, 0.05, A - 0.5, bb - 0.05), (0.5, b - bb + 0.05, A - 0.5, b - 0.05)]
+        rects[v] = [(min(0.5, aend / 2 - 0.13), 0.05, max(aend - 0.5, aend / 2 + 0.13), bb - 0.05),
+                    (0.5, b - bb + 0.05, A - 0.5, b - 0.05)]
     tr = (lambda r: (um(r[1]), um(r[0]), um(r[3]), um(r[2]))) if horiz else (lambda r: tuple(um(v) for v in r))
     layers = {m: [tr(r) for r in L] for m, L in rects.items()}
     labels = label("metal1", *tr((0, 0, A, bb)), "A") + label("metal1", *tr((0, b - bb, A, b)), "B")
@@ -825,8 +843,69 @@ def cap_dim(c, d):
     return None if best is None else math.ceil(best / 0.005 - 1e-6) * 0.005
 
 
+C_ROW_ORDER = ("Caz1", "Cth1", "Cth2", "Caz2", "C2")     # pixel C: small capacitors in one row above the transistors
+C_CHAN = 1.4       # pixel C: free channel at the riser end of C1 for its two plates (VSF and X), between the row and C1
+CAPS_C = os.environ.get("CAPS_C", "1")   # 1: pixel C capacitor option 1 (row above the transistors, C1 behind); 0: old order
+
+
+def cap_dim_v(c, w, riser=True):
+    """height (um) of a finger capacitor of c fF, w wide, with vertical fingers (even count for a riser), or None"""
+    n = cap_fingers(w)
+    if riser and n % 2:
+        n -= 1
+    if n < CAP_MIN_NF:
+        return None
+    return math.ceil((c / C_GAP / (n - 1) + CAP_END) / 0.005 - 1e-6) * 0.005
+
+
+C_RATIO = 1.46      # extracted / schematic value of the large pixel capacitors (Magic + corrected rules, 5 Dec)
+SMALL4 = (1.443, 0.80)   # 4-finger vertical capacitor with riser: Magic (corrected rules) gives 1.443 fF per um above 0.80 um
+
+
+def small4_h(c):
+    """height of a 4-finger capacitor whose extracted value is C_RATIO x c (same ratio as the large ones, so that
+    ratios such as C1/C2 of pixel C keep their schematic value)"""
+    return math.ceil((C_RATIO * c / SMALL4[0] + SMALL4[1]) / 0.005 - 1e-6) * 0.005
+
+
+def cap_w_v(c, h, riser=True):
+    """narrowest width (um) of a vertical-finger capacitor of c fF that is h tall, or None"""
+    if h - CAP_END < 0.5:
+        return None
+    gaps = max(CAP_MIN_NF - 1, math.ceil(c / C_GAP / (h - CAP_END) - 1e-9))
+    n = gaps + 1
+    if riser and n % 2:
+        n += 1
+    return round(n * (CAP_FW + CAP_FS) - CAP_FS, 3)
+
+
+def periph_wired(kind, cell):
+    """True when route_block.py wired this block for the present placement of the block cell"""
+    jf = f"wiring_{kind}.json"
+    if not (os.path.exists("W_" + cell + ".mag") and os.path.exists(jf)):
+        return False
+    info = json.load(open(jf))
+    return info.get("placement_stamp") == stamp_of(cell) and not info.get("failed")
+
+
+C_SPREAD = dict(DGAP=float(os.environ.get("C_DGAP", 2.0)), RGAP=float(os.environ.get("C_RGAP", 1.6)),
+                GROUP_SP=float(os.environ.get("C_GROUP_SP", 6.0)))   # pixel C only: room for its 68 nets (the compact
+                                                                      # 27 um column did not route; 35.6 um routes, 5 Dec)
+
+
 def mkcolumn(k, subs, report):
     """one pixel as a vertical column; cell origin = (left edge of the column, centre of the Metal5 window)"""
+    global DGAP, RGAP, GROUP_SP
+    saved = (DGAP, RGAP, GROUP_SP)
+    if k == "C":
+        DGAP, RGAP, GROUP_SP = C_SPREAD["DGAP"], C_SPREAD["RGAP"], C_SPREAD["GROUP_SP"]
+    try:
+        return _mkcolumn(k, subs, report)
+    finally:
+        DGAP, RGAP, GROUP_SP = saved
+
+
+def _mkcolumn(k, subs, report):
     sub, cell, pre = PIXEL[k]
     devs, caps, dio = flatten(subs, sub)
     sink = flatten(subs, SINK, "xe_")[0]
@@ -838,7 +917,10 @@ def mkcolumn(k, subs, report):
     mom = {n: c for n, c in cd.items() if n not in MOS_CAPS}
     # emulator sink first (it hangs on the photodiode node), then the pixel in schematic order, storage capacitor last
     alld = split_fingers(sink + devs + moscaps)
-    alld, chains = share_diffusion(alld, flatten_nets(subs, PORTS, sub))
+    if k == "C" and os.environ.get("C_SHARE", "1") == "0":   # pixel C: separate devices, more contact positions
+        chains = {}
+    else:
+        alld, chains = share_diffusion(alld, flatten_nets(subs, PORTS, sub))
     nl = [(i, devname(kd, w, l, nf)) for i, kd, w, l, nf in alld if kd == "n"]
     pl = [(i, devname(kd, w, l, nf)) for i, kd, w, l, nf in alld if kd == "p"]
     layers, uses, rep, capinfo = {}, [], [], []
@@ -881,6 +963,25 @@ def mkcolumn(k, subs, report):
                 out.append(("C1", 0.0, Y_AMP, cap_dim(mom["C1"], h1), h1, "l"))
                 out.append((rest[0][0], W - w2, Y_AMP, w2, h1, "r"))
                 return out
+        if k == "C" and CAPS_C == "1":                  # option 1: small capacitors in one row on top of the transistors,
+            order = [n for n in C_ROW_ORDER if n in mom]   # each with a riser (both plates reachable from below); C1 behind
+            assert sorted(order) == sorted(n for n, c in rest), (order, rest)   # them, reached through a channel at its
+            roww = lambda hh: None if None in [cap_w_v(mom[n], hh) for n in order] else \
+                sum(cap_w_v(mom[n], hh) for n in order) + CG * (len(order) - 1)       # riser end (right edge)
+            hr = lowest(roww, W - C_CHAN, SMALL_H)
+            h1 = cap_dim_v(mom["C1"], W)
+            if hr is None or h1 is None or Y_AMP + hr + CG + h1 > cap_top + 1e-9:
+                return None
+            x = 0.0
+            for n in order:
+                w = cap_w_v(mom[n], hr)
+                hh = hr
+                if w <= CAP_MIN_NF * (CAP_FW + CAP_FS) - CAP_FS + 1e-6:     # smallest (4-finger) capacitor: its own height
+                    hh = min(hr, small4_h(mom[n]))
+                out.append((n, x, Y_AMP, w, hh, "l"))
+                x += w + CG
+            out.append(("C1", 0.0, Y_AMP + hr + CG, W, h1, "l"))
+            return out
         h1 = cap_dim(mom["C1"], W)                      # C1 full width; above it the large ones side by side and the
         if h1 is None:                                  # small ones (10 fF and less) stacked in one column at the right
             return None
@@ -925,7 +1026,10 @@ def mkcolumn(k, subs, report):
     rep.append(("PD", "pd", (W - pw_) / 2, -ph_ / 2, pw_, ph_))
     for name, x, y, w, h, align in plan(W):
         c = mom[name]
-        cname, aw, ah, nf = mkmom(c, w, h)
+        rz = RISER and y >= Y_AMP - 1e-9
+        if rz and k == "C" and CAPS_C == "1":
+            rz = "force"
+        cname, aw, ah, nf = mkmom(c, w, h, riser=rz)
         xx = grid(x if align == "l" else x + w - aw)
         y = grid(y)
         uses.append((cname, name, um(xx), um(y)))
@@ -948,9 +1052,43 @@ def mkcolumn(k, subs, report):
 
 
 # ---------------------------------------------------------------------------- periphery blocks
-def mkblock(sub, cell, arrangement, limit, subs, report):
-    devs = split_fingers(flatten(subs, sub)[0])
-    devs, chains = share_diffusion(devs, flatten_nets(subs, PORTS, sub), whole_block=True)
+BLOCK_SPREAD = json.loads(os.environ.get("BLOCK_SPREAD", '{"osel8": [3.0, 3.0, 0], "amux32": [3.0, 3.0, 0]}'))
+# block -> [device gap in a row, row gap, diffusion sharing 1/0]: more room for the router in the dense logic blocks
+OSEL_TOP = 316.0   # top edge of the output selector; it grows downwards into the free area when spread
+
+
+# Large logic blocks are cut into small cells (layout only; the schematic is unchanged): each part is wired by itself
+# (route_block.py) and the parts are joined by the tile router (route_top.py). part name, device-name pattern, width limit
+SPLIT_ON = os.environ.get("SPLIT", "1") == "1"
+SPLIT = {"osel8": [(f"{h}{k}", rf"^x[{r}]{k}_", lim) for k in range(8) for h, r, lim in (("a", "ab", 24.0), ("b", "c-j", 30.0))]
+                  + [("dec", r"^xs\d_", 24.0)],
+         "amux32": [(f"g{i}", rf"^xg{i}_", 22.0) for i in range(8)] + [("h0", r"^xh0_", 22.0), ("h1", r"^xh1_", 22.0),
+                                                                     ("top", r"^(xs4|xo\d)_", 22.0)]}
+SPLIT_SPREAD = json.loads(os.environ.get("SPLIT_SPREAD", '{"osel8": [1.0, 1.0, 0], "amux32": [1.0, 1.0, 0]}'))
+for _k in range(8):                   # selector b halves (tree + output inverters): more room, so r<k> reaches its inverter
+    SPLIT_SPREAD.setdefault(f"osel8:^x[c-j]{_k}_", [1.6, 1.6, 0])
+# per split block, for its parts: device gap, row gap, diffusion sharing
+SPLIT_GX, SPLIT_GY = 2.0, 14.0     # between parts: sideways; between rows (tap rows + rails strip above each part)
+
+
+def mkblock(sub, cell, arrangement, limit, subs, report, select=None):
+    global DGAP, RGAP
+    saved = (DGAP, RGAP)
+    sp = SPLIT_SPREAD.get(f"{sub}:{select}", SPLIT_SPREAD.get(sub)) if select else BLOCK_SPREAD.get(sub)
+    if sp:
+        DGAP, RGAP = sp[0], sp[1]
+    try:
+        return _mkblock(sub, cell, arrangement, limit, subs, report, share=not sp or bool(sp[2]), select=select)
+    finally:
+        DGAP, RGAP = saved
+
+
+def _mkblock(sub, cell, arrangement, limit, subs, report, share=True, select=None):
+    devs = split_fingers([d for d in flatten(subs, sub)[0] if select is None or re.match(select, d[0])])
+    if share:
+        devs, chains = share_diffusion(devs, flatten_nets(subs, PORTS, sub), whole_block=True)
+    else:
+        chains = {}
     nl = [(i, devname(kd, w, l, nf)) for i, kd, w, l, nf in devs if kd == "n"]
     pl = [(i, devname(kd, w, l, nf)) for i, kd, w, l, nf in devs if kd == "p"]
     layers, uses, rep = {}, [], []
@@ -965,7 +1103,8 @@ def mkblock(sub, cell, arrangement, limit, subs, report):
     write_mag(cell, layers, uses)
     w, h = size_of(cell)
     print(f"  block  {cell:14s} {w:6.2f} x {h:6.2f} um  (NMOS {len(nl)}, PMOS {len(pl)})")
-    report["cells"][cell] = dict(subckt=sub, blocks=rep, devices=[list(d) for d in devs], chains=chains)
+    report["cells"][cell] = dict(subckt=sub, blocks=rep, devices=[list(d) for d in devs], chains=chains,
+                                 **({"select": select} if select else {}))
     return devs
 
 
@@ -1008,6 +1147,7 @@ def pin_x(tlabels, name):
 
 
 def main():
+    global PERIPH, RESERVED
     for need in (NETLIST, TEMPLATE_DEF, "tcl/tt-analog-draw.tcl", RC):
         if not os.path.exists(need):
             sys.exit(f"{need} not found")
@@ -1051,9 +1191,24 @@ def main():
         print(f"  cell: columns at x {COLX['A']:g}, {COLX['B']:g}, {COLX['C']:g}; {gap:.2f} um between neighbouring pixels; "
               f"pitch {PITCH_X:g} um sideways, {PITCH:g} um vertically")
     report["pitch_x"] = PITCH_X
+    # trunk, event lanes and output selector follow the right edge of the pixel lattice (pixel C's width can change)
+    lat_r = X0 + 2 * PITCH_X + COLX["C"] + report["cells"][PIXEL["C"][1]]["width"]
+    an0 = round(lat_r + 3.2, 3)                         # centre of the first trunk line (route_tile.py reads it)
+    report["trunk_x0"] = an0
+    PERIPH = [(a_, b_, c_, round(an0 + 19.65 + SEL_LANE, 3) if c_ == "xsel" else x_, y_, r_, l_) for a_, b_, c_, x_, y_, r_, l_ in PERIPH]
+    RESERVED = [(n_, round(an0 + 48.65, 3), y1_, x2_, y2_) if n_ == "FREE_AREA" else
+                (n_, round(an0 - 0.35, 3), y1_, round(an0 + 17.65, 3), y2_) if n_ == "TRUNK_M3" else
+                (n_, round(an0 + 19.65, 3), y1_, round(an0 + 46.05, 3), y2_) if n_ == "EVENT_LANES_M3" else
+                (n_, x1_, y1_, x2_, y2_) for n_, x1_, y1_, x2_, y2_ in RESERVED]
+    report["reserved"] = RESERVED
+    print(f"  pixel lattice right edge x {lat_r:.2f}; trunk from x {an0 - 0.19:.2f}; output selector at x {an0 + 19.65:.2f}")
     print("periphery blocks")
     for sub, cell, inst, x, y, arr, limit in PERIPH:
-        per_cell[cell] = mkblock(sub, cell, arr, limit, subs, report)
+        if SPLIT_ON and sub in SPLIT:
+            for part, pat, lim in SPLIT[sub]:
+                per_cell[f"{cell}_{part}"] = mkblock(sub, f"{cell}_{part}", "stack", lim, subs, report, select=pat)
+        else:
+            per_cell[cell] = mkblock(sub, cell, arr, limit, subs, report)
     per_cell[TIELO[1]] = mkblock(TIELO[0], TIELO[1], "side", 10.0, subs, report)
 
     # ---- tile
@@ -1076,9 +1231,58 @@ def main():
             for k in "ABC":
                 sub, cell, pre = PIXEL[k]
                 put(cell, f"{pre}{3 * r + c}", X0 + c * PITCH_X + COLX[k], WC[r], "pixels", kind=k, row=r, col=c)
+    # ---- wiring cells (route_pixel.py, route_tile.py): placed on top of the pixels when they belong to this placement
+    wired = []
+    if WIRING:
+        for rec in report["pixels"]:
+            w = "W_" + rec["cell"]
+            jf = f"wiring_{rec['kind']}.json"
+            if os.path.exists(w + ".mag") and os.path.exists(jf):
+                info = json.load(open(jf))
+                if info.get("placement_stamp") == stamp_of(rec["cell"]) and not info.get("failed"):
+                    tuses.append((w, "w" + rec["inst"], um(rec["x"]), um(rec["y"])))
+                    wired.append(rec["inst"])
+        if os.path.exists("W_bus.mag"):              # row buses + trunk (route_tile.py)
+            tuses.append(("W_bus", "wbus", 0, 0))
+            wired.append("bus")
+        if os.path.exists("W_top.mag"):              # tile-level wiring (route_top.py)
+            tuses.append(("W_top", "wtop", 0, 0))
+            wired.append("top")
+    report["wired"] = wired
     for sub, cell, inst, x, y, arr, limit in PERIPH:
+        if SPLIT_ON and sub in SPLIT:                   # parts in rows inside the block's region
+            rows, cur, cw = [], [], 0.0
+            for part, pat, lim in SPLIT[sub]:
+                w_, h_ = size_of(f"{cell}_{part}")
+                if cur and cw + SPLIT_GX + w_ > limit + 1e-9:
+                    rows.append(cur); cur, cw = [], 0.0
+                cw += (SPLIT_GX if cur else 0.0) + w_
+                cur.append((part, w_, h_))
+            rows.append(cur)
+            heights = [max(h_ for _, _, h_ in r) for r in rows]
+            total = sum(heights) + SPLIT_GY * (len(rows) - 1)
+            y0 = round(OSEL_TOP - total, 3) if inst == "xsel" else y
+            yy = y0
+            for r, hr in zip(rows, heights):
+                xx = x
+                for part, w_, h_ in r:
+                    pc = f"{cell}_{part}"
+                    b = bbox_of(pc)
+                    put(pc, f"{inst}_{part}", grid(xx) - b[0] / U, grid(yy) - b[1] / U, "periphery")
+                    if WIRING and periph_wired(f"{sub}_{part}", pc):
+                        tuses.append(("W_" + pc, f"w{inst}_{part}", um(grid(xx) - b[0] / U), um(grid(yy) - b[1] / U)))
+                        wired.append(f"{inst}_{part}")
+                    xx += w_ + SPLIT_GX
+                yy += hr + SPLIT_GY
+            print(f"  {sub}: {len(SPLIT[sub])} parts in {len(rows)} rows, x {x:.2f}.., y {y0:.2f}..{y0 + total:.2f}")
+            continue
         b = bbox_of(cell)
+        if inst == "xsel" and sub in BLOCK_SPREAD:     # spread selector: top edge fixed, grows downwards
+            y = round(OSEL_TOP - size_of(cell)[1], 3)
         put(cell, inst, x - b[0] / U, y - b[1] / U, "periphery")
+        if WIRING and periph_wired(sub, cell):       # internal wiring of the block (route_block.py)
+            tuses.append(("W_" + cell, "w" + inst, um(x - b[0] / U), um(y - b[1] / U)))
+            wired.append(inst)
     tw, th = size_of(TIELO[1])
     tb = bbox_of(TIELO[1])
     for bus in ("uio_out", "uio_oe"):
@@ -1086,6 +1290,8 @@ def main():
             px = pin_x(tlabels, f"{bus}[{i}]")
             x = round((px - tw / 2) / 0.005) * 0.005
             put(TIELO[1], f"xt_{bus}{i}", x - tb[0] / U, TIELO[2] - th - tb[1] / U, "periphery")
+            if WIRING and periph_wired("tielo", TIELO[1]):
+                tuses.append(("W_" + TIELO[1], f"wxt_{bus}{i}", um(x - tb[0] / U), um(TIELO[2] - th - tb[1] / U)))
 
     # ---- markers on the comment layer (not written to GDS): Metal5 stripes of the Tiny Tapeout power grid, reserved areas
     cm = tl.setdefault("comment", [])
@@ -1110,7 +1316,9 @@ def main():
     nfing = sum(expected.values())
     ncap = sum(9 * v for v in report["mom_caps_per_pixel"].values())
     print(f"wrote {TOP}.mag: {len(tuses)} instances; {nfing} transistor fingers = the schematic's, "
-          f"{ncap} MOM capacitors, 27 photodiodes; nothing connected")
+          f"{ncap} MOM capacitors, 27 photodiodes; "
+          + ("nothing connected" if not wired else f"wiring of {len([w for w in wired if w != 'bus'])} pixel columns"
+             + (" + row buses and trunk" if "bus" in wired else "") + " included (periphery blocks not wired)"))
 
 
 if __name__ == "__main__":

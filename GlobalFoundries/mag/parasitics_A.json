@@ -1,0 +1,753 @@
+{
+ "kind": "A",
+ "cell": "PIX_A_davis",
+ "subckt": "davis_pixel_v2",
+ "magic": "8.3.685",
+ "capfix": {
+  "magic": "8.3.685",
+  "capfix": true,
+  "tech": "_chk/gf180mcuD_capfix.tech",
+  "rules": "gf180mcuD_caprules_1.0.622.txt",
+  "sidewall_factor": 2.0,
+  "rules_changed": 289,
+  "sidewall_rules": 18
+ },
+ "transistors": 31,
+ "capacitances": 373,
+ "unnamed_nodes": [],
+ "designed_capacitors": [
+  {
+   "name": "C1",
+   "nets": [
+    "VSF",
+    "x4_X"
+   ],
+   "schematic_fF": 200.0,
+   "layout_fF": 295.81,
+   "note": ""
+  },
+  {
+   "name": "C2",
+   "nets": [
+    "x4_X",
+    "VDIFF"
+   ],
+   "schematic_fF": 20.0,
+   "layout_fF": 35.35,
+   "note": ""
+  },
+  {
+   "name": "Cc",
+   "nets": [
+    "VLOG",
+    "PD"
+   ],
+   "schematic_fF": 10.0,
+   "layout_fF": 19.68,
+   "note": ""
+  },
+  {
+   "name": "Cg",
+   "nets": [
+    "VLOG",
+    "VSS"
+   ],
+   "schematic_fF": 20.0,
+   "layout_fF": 36.55,
+   "note": "to ground: includes the wiring of the net"
+  }
+ ],
+ "nets": {
+  "COL": {
+   "to_ground_fF": 0.41,
+   "to_other_nets_fF": 1.01,
+   "strongest": [
+    [
+     "off_a",
+     0.27
+    ],
+    [
+     "nsf",
+     0.17
+    ],
+    [
+     "SEL",
+     0.13
+    ],
+    [
+     "IB_SF",
+     0.1
+    ]
+   ],
+   "wiring_only_other_fF": 1.01
+  },
+  "EMU_EN": {
+   "to_ground_fF": 0.34,
+   "to_other_nets_fF": 0.58,
+   "strongest": [
+    [
+     "xe_e",
+     0.18
+    ],
+    [
+     "STEP",
+     0.13
+    ],
+    [
+     "EMU_SRC",
+     0.13
+    ],
+    [
+     "PD",
+     0.07
+    ]
+   ],
+   "wiring_only_other_fF": 0.58
+  },
+  "EMU_SRC": {
+   "to_ground_fF": 1.58,
+   "to_other_nets_fF": 3.79,
+   "strongest": [
+    [
+     "xe_ss",
+     1.82
+    ],
+    [
+     "xe_e",
+     0.39
+    ],
+    [
+     "off_a",
+     0.28
+    ],
+    [
+     "STEP",
+     0.22
+    ]
+   ],
+   "wiring_only_other_fF": 3.79
+  },
+  "IB_SF": {
+   "to_ground_fF": 1.83,
+   "to_other_nets_fF": 1.66,
+   "strongest": [
+    [
+     "VLOG",
+     0.48
+    ],
+    [
+     "VDD",
+     0.35
+    ],
+    [
+     "VSF",
+     0.28
+    ],
+    [
+     "off_a",
+     0.13
+    ]
+   ],
+   "wiring_only_other_fF": 1.66
+  },
+  "OFF": {
+   "to_ground_fF": 0.49,
+   "to_other_nets_fF": 4.74,
+   "strongest": [
+    [
+     "ON",
+     1.51
+    ],
+    [
+     "x4_X",
+     1.06
+    ],
+    [
+     "VDD",
+     0.86
+    ],
+    [
+     "on_b",
+     0.41
+    ]
+   ],
+   "wiring_only_other_fF": 4.74
+  },
+  "ON": {
+   "to_ground_fF": 0.8,
+   "to_other_nets_fF": 4.3,
+   "strongest": [
+    [
+     "OFF",
+     1.51
+    ],
+    [
+     "VDD",
+     0.94
+    ],
+    [
+     "on_b",
+     0.47
+    ],
+    [
+     "TX_B",
+     0.28
+    ]
+   ],
+   "wiring_only_other_fF": 4.3
+  },
+  "PD": {
+   "to_ground_fF": 13.52,
+   "to_other_nets_fF": 24.39,
+   "strongest": [
+    [
+     "VLOG",
+     19.68
+    ],
+    [
+     "on_a",
+     1.15
+    ],
+    [
+     "VDD",
+     0.56
+    ],
+    [
+     "STEP",
+     0.51
+    ]
+   ],
+   "wiring_only_other_fF": 4.71
+  },
+  "RST": {
+   "to_ground_fF": 0.34,
+   "to_other_nets_fF": 0.76,
+   "strongest": [
+    [
+     "off_a",
+     0.22
+    ],
+    [
+     "vfb",
+     0.18
+    ],
+    [
+     "x4_X",
+     0.07
+    ],
+    [
+     "VDD",
+     0.05
+    ]
+   ],
+   "wiring_only_other_fF": 0.76
+  },
+  "RST_B": {
+   "to_ground_fF": 0.06,
+   "to_other_nets_fF": 3.29,
+   "strongest": [
+    [
+     "TX_B",
+     1.24
+    ],
+    [
+     "VDB",
+     0.91
+    ],
+    [
+     "VDD",
+     0.52
+    ],
+    [
+     "ON",
+     0.27
+    ]
+   ],
+   "wiring_only_other_fF": 3.29
+  },
+  "SEL": {
+   "to_ground_fF": 0.26,
+   "to_other_nets_fF": 0.64,
+   "strongest": [
+    [
+     "xe_ss",
+     0.15
+    ],
+    [
+     "COL",
+     0.13
+    ],
+    [
+     "VDD",
+     0.13
+    ],
+    [
+     "nsf",
+     0.07
+    ]
+   ],
+   "wiring_only_other_fF": 0.64
+  },
+  "STEP": {
+   "to_ground_fF": 0.42,
+   "to_other_nets_fF": 1.26,
+   "strongest": [
+    [
+     "PD",
+     0.51
+    ],
+    [
+     "EMU_SRC",
+     0.22
+    ],
+    [
+     "EMU_EN",
+     0.13
+    ],
+    [
+     "VDD",
+     0.12
+    ]
+   ],
+   "wiring_only_other_fF": 1.26
+  },
+  "TX_B": {
+   "to_ground_fF": 0.05,
+   "to_other_nets_fF": 2.91,
+   "strongest": [
+    [
+     "RST_B",
+     1.24
+    ],
+    [
+     "VDD",
+     0.51
+    ],
+    [
+     "ON",
+     0.28
+    ],
+    [
+     "VDB",
+     0.25
+    ]
+   ],
+   "wiring_only_other_fF": 2.91
+  },
+  "VDB": {
+   "to_ground_fF": 0.98,
+   "to_other_nets_fF": 9.34,
+   "strongest": [
+    [
+     "VDIFF",
+     1.63
+    ],
+    [
+     "VDD",
+     1.63
+    ],
+    [
+     "VLOG",
+     1.3
+    ],
+    [
+     "RST_B",
+     0.91
+    ]
+   ],
+   "wiring_only_other_fF": 9.34
+  },
+  "VDD": {
+   "to_ground_fF": 24.71,
+   "to_other_nets_fF": 18.37,
+   "strongest": [
+    [
+     "off_a",
+     1.98
+    ],
+    [
+     "VDB",
+     1.63
+    ],
+    [
+     "on_a",
+     1.6
+    ],
+    [
+     "VSF",
+     1.26
+    ]
+   ],
+   "wiring_only_other_fF": 18.37
+  },
+  "VDIFF": {
+   "to_ground_fF": 6.74,
+   "to_other_nets_fF": 44.53,
+   "strongest": [
+    [
+     "x4_X",
+     35.35
+    ],
+    [
+     "VSF",
+     2.06
+    ],
+    [
+     "VDB",
+     1.63
+    ],
+    [
+     "vs",
+     1.04
+    ]
+   ],
+   "wiring_only_other_fF": 9.18
+  },
+  "VLOG": {
+   "to_ground_fF": 36.55,
+   "to_other_nets_fF": 25.66,
+   "strongest": [
+    [
+     "PD",
+     19.68
+    ],
+    [
+     "VDB",
+     1.3
+    ],
+    [
+     "VDD",
+     1.18
+    ],
+    [
+     "VSF",
+     0.7
+    ]
+   ],
+   "wiring_only_other_fF": 5.99
+  },
+  "VOFF": {
+   "to_ground_fF": 0.07,
+   "to_other_nets_fF": 1.0,
+   "strongest": [
+    [
+     "VDD",
+     0.58
+    ],
+    [
+     "off_a",
+     0.13
+    ],
+    [
+     "VPR",
+     0.13
+    ],
+    [
+     "VON",
+     0.08
+    ]
+   ],
+   "wiring_only_other_fF": 1.0
+  },
+  "VON": {
+   "to_ground_fF": 0.07,
+   "to_other_nets_fF": 1.24,
+   "strongest": [
+    [
+     "VDD",
+     0.5
+    ],
+    [
+     "VPR",
+     0.3
+    ],
+    [
+     "VDIFF",
+     0.19
+    ],
+    [
+     "on_a",
+     0.14
+    ]
+   ],
+   "wiring_only_other_fF": 1.24
+  },
+  "VPR": {
+   "to_ground_fF": 0.08,
+   "to_other_nets_fF": 1.86,
+   "strongest": [
+    [
+     "VDD",
+     0.88
+    ],
+    [
+     "VON",
+     0.3
+    ],
+    [
+     "VDIFF",
+     0.2
+    ],
+    [
+     "VOFF",
+     0.13
+    ]
+   ],
+   "wiring_only_other_fF": 1.86
+  },
+  "VSF": {
+   "to_ground_fF": 11.92,
+   "to_other_nets_fF": 301.94,
+   "strongest": [
+    [
+     "x4_X",
+     295.81
+    ],
+    [
+     "VDIFF",
+     2.06
+    ],
+    [
+     "VDD",
+     1.26
+    ],
+    [
+     "off_a",
+     0.82
+    ]
+   ],
+   "wiring_only_other_fF": 6.13
+  },
+  "nsf": {
+   "to_ground_fF": 0.24,
+   "to_other_nets_fF": 0.98,
+   "strongest": [
+    [
+     "VDD",
+     0.2
+    ],
+    [
+     "COL",
+     0.17
+    ],
+    [
+     "x4_X",
+     0.14
+    ],
+    [
+     "xe_e",
+     0.13
+    ]
+   ],
+   "wiring_only_other_fF": 0.98
+  },
+  "off_a": {
+   "to_ground_fF": 3.14,
+   "to_other_nets_fF": 10.01,
+   "strongest": [
+    [
+     "VDD",
+     1.98
+    ],
+    [
+     "on_a",
+     1.85
+    ],
+    [
+     "x4_X",
+     1.74
+    ],
+    [
+     "VSF",
+     0.82
+    ]
+   ],
+   "wiring_only_other_fF": 10.01
+  },
+  "on_a": {
+   "to_ground_fF": 1.83,
+   "to_other_nets_fF": 8.37,
+   "strongest": [
+    [
+     "off_a",
+     1.85
+    ],
+    [
+     "VDD",
+     1.6
+    ],
+    [
+     "PD",
+     1.15
+    ],
+    [
+     "on_b",
+     0.84
+    ]
+   ],
+   "wiring_only_other_fF": 8.37
+  },
+  "on_b": {
+   "to_ground_fF": 1.34,
+   "to_other_nets_fF": 3.71,
+   "strongest": [
+    [
+     "VDD",
+     0.95
+    ],
+    [
+     "on_a",
+     0.84
+    ],
+    [
+     "ON",
+     0.47
+    ],
+    [
+     "OFF",
+     0.41
+    ]
+   ],
+   "wiring_only_other_fF": 3.71
+  },
+  "vfb": {
+   "to_ground_fF": 0.79,
+   "to_other_nets_fF": 2.62,
+   "strongest": [
+    [
+     "VDIFF",
+     0.83
+    ],
+    [
+     "x4_X",
+     0.62
+    ],
+    [
+     "off_a",
+     0.3
+    ],
+    [
+     "VSF",
+     0.22
+    ]
+   ],
+   "wiring_only_other_fF": 2.62
+  },
+  "vint": {
+   "to_ground_fF": 0.55,
+   "to_other_nets_fF": 3.17,
+   "strongest": [
+    [
+     "VDD",
+     0.55
+    ],
+    [
+     "VDB",
+     0.46
+    ],
+    [
+     "VLOG",
+     0.43
+    ],
+    [
+     "PD",
+     0.33
+    ]
+   ],
+   "wiring_only_other_fF": 3.17
+  },
+  "vs": {
+   "to_ground_fF": 2.24,
+   "to_other_nets_fF": 4.11,
+   "strongest": [
+    [
+     "VDIFF",
+     1.04
+    ],
+    [
+     "x4_X",
+     0.82
+    ],
+    [
+     "VDB",
+     0.69
+    ],
+    [
+     "vint",
+     0.33
+    ]
+   ],
+   "wiring_only_other_fF": 4.11
+  },
+  "x4_X": {
+   "to_ground_fF": 17.09,
+   "to_other_nets_fF": 339.24,
+   "strongest": [
+    [
+     "VSF",
+     295.81
+    ],
+    [
+     "VDIFF",
+     35.35
+    ],
+    [
+     "off_a",
+     1.74
+    ],
+    [
+     "OFF",
+     1.06
+    ]
+   ],
+   "wiring_only_other_fF": 8.09
+  },
+  "xe_e": {
+   "to_ground_fF": 0.56,
+   "to_other_nets_fF": 1.39,
+   "strongest": [
+    [
+     "EMU_SRC",
+     0.39
+    ],
+    [
+     "PD",
+     0.21
+    ],
+    [
+     "EMU_EN",
+     0.18
+    ],
+    [
+     "nsf",
+     0.13
+    ]
+   ],
+   "wiring_only_other_fF": 1.39
+  },
+  "xe_ss": {
+   "to_ground_fF": 0.41,
+   "to_other_nets_fF": 3.59,
+   "strongest": [
+    [
+     "EMU_SRC",
+     1.82
+    ],
+    [
+     "VLOG",
+     0.39
+    ],
+    [
+     "VDD",
+     0.33
+    ],
+    [
+     "vs",
+     0.19
+    ]
+   ],
+   "wiring_only_other_fF": 3.59
+  }
+ },
+ "xnode": "x4_X"
+}

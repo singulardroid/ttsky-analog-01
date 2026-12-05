@@ -1,0 +1,769 @@
+* Pixel C as drawn: Magic extraction of PIX_C_hs + W_PIX_C_hs (transistors, all capacitances; no wire resistance)
+* 49 transistor fingers, 667 capacitances. Photodiode from the schematic. Emulator sink tied off.
+.subckt hs_pixel_lay VDD PD VPR VDB VON VOFF IB_SF RST AZ EVEN RST_B TX_B SEL VSS ON OFF VLOG VSF VDIFF COL
+X0 tbon AZB2 VON VSS nfet_03v3 ad=0.1092p pd=0.94u as=0.1848p ps=1.72u w=0.42u l=0.28u
+X1 VDD VLOG VSF VSS nfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=0.5u
+X2 VDD vs nsf VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.5u
+X3 nsf SEL COL VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X4 VDD AZB AZi VDD pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.28u
+X5 IB_SF IB_SF VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=1u
+X6 xe_e EMU_EN PD VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.5u
+X7 VSS AZi AZB2 VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X8 VSS onx on_b VSS nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X9 goff AZi offx VSS nfet_03v3 ad=0.1516p pd=1.64u as=0.1516p ps=1.64u w=0.22u l=0.28u
+X10 VDD VDB onx VDD pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=4u
+X11 VSS PD VLOG VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X12 EVB EVEN VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X13 VDIFF X VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=2u
+X14 VSS on_b ON VSS nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X15 vint VDB vfb VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.5u
+X16 VOFF AZi tboff VSS nfet_03v3 ad=0.1848p pd=1.72u as=0.1092p ps=0.94u w=0.42u l=0.28u
+X17 offx goff VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=1u
+X18 VSS vs VSS VSS nfet_03v3 ad=0.88p pd=4.88u as=10.9784p ps=62.03999u w=2u l=2u
+X19 ON EVB VSS VSS nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X20 VSS IB_SF VSF VSS nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=1u
+X21 VSS offx OFF VSS nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X22 VSS IB_SF COL VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=1u
+X23 VSS EMU_SRC xe_e VSS nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=1u
+X24 OFF EVB xn2_n1 VDD pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.28u
+X25 VDD RST_B vint VDD pfet_03v3 ad=0.3696p pd=2.56u as=0.3696p ps=2.56u w=0.84u l=0.28u
+X26 EVB EVEN VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.28u
+X27 VDD on_b xn1_n1 VDD pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.28u
+X28 tboff AZB2 VSS VSS nfet_03v3 ad=0.1092p pd=0.94u as=0.1092p ps=0.94u w=0.42u l=0.28u
+X29 VSS STEP xe_ss VSS nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X30 VDIFF VDB VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=4u
+X31 AZB AZ VSS VSS nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X32 VDIFF RST X VSS nfet_03v3 ad=0.1516p pd=1.64u as=0.1516p ps=1.64u w=0.22u l=0.28u
+X33 PD EMU_SRC xe_ss VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
+X34 VDD AZi AZB2 VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X35 VSS AZi tbon VSS nfet_03v3 ad=0.1092p pd=0.94u as=0.1092p ps=0.94u w=0.42u l=0.28u
+X36 onx AZi gon VSS nfet_03v3 ad=0.1516p pd=1.64u as=0.1516p ps=1.64u w=0.22u l=0.28u
+X37 VSS AZB AZi VSS nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X38 VDD VPR VLOG VDD pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=2u
+X39 AZB AZ VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.28u
+X40 xe_e EMU_SRC VSS VSS nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=1u
+X41 offx VDB VDD VDD pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=4u
+X42 PD VLOG vfb VSS nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=1u
+X43 OFF EVB VSS VSS nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=0.28u
+X44 VSS gon onx VSS nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=1u
+X45 xn2_n1 offx VDD VDD pfet_03v3 ad=0.52p pd=2.52u as=0.52p ps=2.52u w=2u l=0.28u
+X46 VDD onx on_b VDD pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.28u
+X47 xn1_n1 EVB ON VDD pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.28u
+X48 vint TX_B vs VDD pfet_03v3 ad=0.1848p pd=1.72u as=0.1848p ps=1.72u w=0.42u l=0.28u
+C0 vfb EVEN 0.00127f
+C1 goff vint 0.59057f
+C2 RST EMU_SRC 0
+C3 onx EVEN 0.0065f
+C4 nsf SEL 0.31828f
+C5 EMU_EN OFF 0.00212f
+C6 PD VDIFF 0.03893f
+C7 xe_ss on_b 0.04874f
+C8 OFF SEL 0
+C9 xn2_n1 OFF 0.13595f
+C10 VDD vfb 0.04026f
+C11 RST EMU_EN 0.00227f
+C12 VLOG vint 0.08688f
+C13 vfb IB_SF 0.06708f
+C14 AZi tboff 0.22524f
+C15 onx VDD 1.08017f
+C16 RST SEL 0
+C17 nsf AZB 0.00196f
+C18 TX_B vint 0.09721f
+C19 offx STEP 0.09302f
+C20 onx IB_SF 0.00893f
+C21 OFF AZB 0.01418f
+C22 VDIFF goff 62.8046f
+C23 nsf gon 0.04445f
+C24 OFF gon 0.00201f
+C25 RST AZB 0
+C26 onx RST_B 0.42403f
+C27 VDIFF VLOG 0.23075f
+C28 xe_ss PD 2.44866f
+C29 VSF vs 0.00456f
+C30 X AZB2 0.04826f
+C31 VSF VPR 0
+C32 ON vint 0.11023f
+C33 RST VOFF 0
+C34 offx AZ 0.01843f
+C35 on_b EVEN 0.48749f
+C36 vs VPR 0
+C37 xe_ss goff 1.65201f
+C38 VSF EMU_SRC 0
+C39 COL VDIFF 0.80279f
+C40 VDD on_b 1.04839f
+C41 vs EMU_SRC 0.2166f
+C42 xe_ss VLOG 0.18909f
+C43 IB_SF on_b 0
+C44 ON VDIFF 0
+C45 TX_B xe_ss 0
+C46 AZi AZB2 0.71077f
+C47 xn1_n1 EVEN 0.00402f
+C48 VSF SEL 0.00131f
+C49 VDIFF VON 0.01255f
+C50 xn2_n1 VSF 0
+C51 EMU_EN vs 0.12283f
+C52 RST_B on_b 0.00358f
+C53 PD EVEN 0.01944f
+C54 xe_e AZB2 0.06469f
+C55 VDD xn1_n1 0.18608f
+C56 VSF AZB 0.45483f
+C57 xn2_n1 VPR 0.00178f
+C58 AZB2 VDB 0.7416f
+C59 tboff AZ 0
+C60 gon VSF 3.78325f
+C61 VDD PD 0.23127f
+C62 vs AZB 0
+C63 COL xe_ss 0
+C64 EMU_EN EMU_SRC 0.01234f
+C65 PD IB_SF 0.00279f
+C66 goff EVEN 0.04597f
+C67 VPR AZB 0.2344f
+C68 EMU_SRC SEL 0.04437f
+C69 gon vs 0.00665f
+C70 VSF tbon 0.03454f
+C71 xe_ss ON 0.40971f
+C72 OFF vfb 0.00161f
+C73 onx nsf 0.22975f
+C74 onx OFF 0.41254f
+C75 xe_ss VON 0.03615f
+C76 VOFF VSF 0
+C77 EMU_EN SEL 0
+C78 VLOG EVEN 0.02402f
+C79 RST vfb 0.03419f
+C80 VDD goff 0.23522f
+C81 EMU_SRC AZB 0
+C82 RST onx 0.02016f
+C83 TX_B EVEN 0.03046f
+C84 VOFF vs 0.0015f
+C85 AZB2 STEP 0.48666f
+C86 IB_SF goff 0.00153f
+C87 gon EMU_SRC 0.12281f
+C88 VDD VLOG 1.11717f
+C89 SEL AZB 0.00643f
+C90 VLOG IB_SF 0.0348f
+C91 xn2_n1 AZB 0
+C92 TX_B VDD 0.5989f
+C93 EMU_EN gon 0
+C94 X VDIFF 7.18376f
+C95 gon SEL 0.88683f
+C96 COL EVEN 0
+C97 AZi vint 0.00248f
+C98 RST_B VLOG 0
+C99 ON EVEN 0.06317f
+C100 gon AZB 0.03227f
+C101 TX_B RST_B 0
+C102 AZB2 AZ 0.79458f
+C103 EVB offx 1.55711f
+C104 nsf on_b 0.00485f
+C105 xe_e vint 0.07472f
+C106 COL VDD 0.39777f
+C107 OFF on_b 0.0282f
+C108 AZB tbon 0.03303f
+C109 COL IB_SF 0.18182f
+C110 vint VDB 0.40302f
+C111 AZi VDIFF 0.53723f
+C112 VDD ON 1.52861f
+C113 gon tbon 8.88684f
+C114 VOFF AZB 0.00169f
+C115 ON IB_SF 0
+C116 xe_ss X 0
+C117 RST on_b 0.00202f
+C118 VDD VON 0.09729f
+C119 IB_SF VON 0.00558f
+C120 VOFF gon 0.00647f
+C121 vfb VSF 0
+C122 onx VSF 0.02919f
+C123 VOFF tbon 0.24041f
+C124 vfb vs 0.05962f
+C125 RST_B ON 0.01067f
+C126 VDIFF VDB 0.07821f
+C127 onx vs 0.06333f
+C128 nsf PD 0.00746f
+C129 OFF PD 0.3394f
+C130 onx VPR 0.07791f
+C131 AZi xe_ss 0
+C132 RST PD 0.32197f
+C133 onx EMU_SRC 0.01503f
+C134 nsf goff 0
+C135 OFF goff 0.04981f
+C136 VDIFF STEP 0.001f
+C137 xe_ss xe_e 0
+C138 EMU_EN vfb 0.08636f
+C139 onx EMU_EN 0.07701f
+C140 xe_ss VDB 0.03502f
+C141 nsf VLOG 0.00245f
+C142 onx SEL 0.02443f
+C143 OFF VLOG 0.27019f
+C144 AZ vint 0
+C145 TX_B OFF 0
+C146 VDD X 1.01146f
+C147 X IB_SF 0.25513f
+C148 RST VLOG 0.27524f
+C149 onx AZB 0.03024f
+C150 vfb gon 0.00509f
+C151 vs on_b 0.00245f
+C152 onx gon 0.17951f
+C153 VPR on_b 0.14988f
+C154 VDIFF AZ 0.14737f
+C155 AZi EVEN 0.00128f
+C156 xe_ss STEP 0.27521f
+C157 COL nsf 0.16215f
+C158 onx tbon 0
+C159 VOFF vfb 0
+C160 COL OFF 0
+C161 EMU_SRC on_b 0.09267f
+C162 nsf ON 0
+C163 AZB2 EVB 0.02821f
+C164 AZi VDD 1.53981f
+C165 OFF ON 1.38811f
+C166 RST COL 0.01465f
+C167 PD VSF 0.08279f
+C168 AZi IB_SF 0.02055f
+C169 EVEN VDB 0.03426f
+C170 EMU_EN on_b 0.01091f
+C171 RST ON 0.00129f
+C172 SEL on_b 0.02643f
+C173 PD vs 0.09003f
+C174 VDD xe_e 0.00349f
+C175 xn2_n1 on_b 0.00135f
+C176 RST VON 0
+C177 PD VPR 0
+C178 VDD VDB 5.54088f
+C179 AZi RST_B 0.00313f
+C180 xe_ss AZ 0.06924f
+C181 VSF goff 3.60261f
+C182 IB_SF VDB 0.01252f
+C183 AZB on_b 0.00254f
+C184 vs goff 0.35683f
+C185 PD EMU_SRC 0.30414f
+C186 gon on_b 0.04098f
+C187 VSF VLOG 0.63928f
+C188 VPR goff 0.00261f
+C189 RST_B VDB 0.01863f
+C190 VLOG vs 0.11991f
+C191 EMU_EN PD 0.89822f
+C192 PD SEL 0.02909f
+C193 VDD STEP 0.12584f
+C194 TX_B vs 0.0818f
+C195 VLOG VPR 0.07019f
+C196 EMU_SRC goff 1.03062f
+C197 IB_SF STEP 0.00128f
+C198 TX_B VPR 0.00115f
+C199 PD AZB 0.03107f
+C200 EMU_EN goff 0.01539f
+C201 nsf X 0.0236f
+C202 VLOG EMU_SRC 0
+C203 onx vfb 0.01429f
+C204 AZB2 offx 0.4305f
+C205 SEL goff 0.00141f
+C206 COL VSF 0.02923f
+C207 PD gon 0.26354f
+C208 AZ EVEN 0.03809f
+C209 OFF X 0.04113f
+C210 TX_B EMU_SRC 0
+C211 EVB vint 0.13362f
+C212 COL vs 0.02533f
+C213 EMU_EN VLOG 0.00571f
+C214 RST X 0.11509f
+C215 VSF VON 0.00187f
+C216 VLOG SEL 0.00785f
+C217 AZB goff 0.03426f
+C218 ON vs 0.00437f
+C219 VDD AZ 1.12991f
+C220 VOFF PD 0
+C221 ON VPR 0.03168f
+C222 vs VON 0.00276f
+C223 AZ IB_SF 0.05434f
+C224 gon goff 0.60416f
+C225 VLOG AZB 0.0813f
+C226 COL EMU_SRC 0.00559f
+C227 AZi nsf 0
+C228 tbon goff 0
+C229 AZi OFF 0.00412f
+C230 gon VLOG 0.0369f
+C231 ON EMU_SRC 0.07627f
+C232 RST_B AZ 0
+C233 VOFF goff 0.05005f
+C234 COL EMU_EN 0
+C235 RST AZi 0
+C236 VLOG tbon 0.0043f
+C237 COL SEL 0.02486f
+C238 tboff AZB2 0.16558f
+C239 OFF xe_e 0.02854f
+C240 EMU_EN ON 0.15657f
+C241 VOFF VLOG 0
+C242 ON SEL 0.00185f
+C243 vfb on_b 0.00645f
+C244 EMU_EN VON 0
+C245 OFF VDB 0.13704f
+C246 xn2_n1 ON 0.00363f
+C247 onx on_b 0.34961f
+C248 COL AZB 0.02607f
+C249 xe_ss EVB 0.02765f
+C250 COL gon 0.0012f
+C251 ON AZB 0
+C252 VON AZB 0.311f
+C253 ON gon 0.16791f
+C254 X VSF 0.29528p
+C255 COL tbon 0
+C256 offx vint 0.17037f
+C257 gon VON 0
+C258 COL VOFF 0.51534f
+C259 X vs 0.02985f
+C260 PD vfb 0.13032f
+C261 VON tbon 0.16936f
+C262 X VPR 0.03175f
+C263 onx PD 0.04753f
+C264 RST STEP 0
+C265 VOFF VON 0.65806f
+C266 VDIFF offx 0
+C267 X EMU_SRC 0
+C268 vfb goff 0
+C269 AZi VSF 0.29551f
+C270 onx goff 0.04131f
+C271 EVB EVEN 1.2603f
+C272 nsf AZ 0.0201f
+C273 AZi vs 0
+C274 OFF AZ 0.01426f
+C275 vfb VLOG 0.06904f
+C276 X SEL 0.00623f
+C277 AZi VPR 0.14201f
+C278 onx VLOG 0.85497f
+C279 VDD EVB 1.84243f
+C280 TX_B onx 0.00261f
+C281 VSF VDB 0
+C282 RST AZ 0.02404f
+C283 xe_e vs 0.11124f
+C284 EVB IB_SF 0
+C285 xe_ss offx 0.03343f
+C286 X AZB 1.63449f
+C287 xn1_n1 on_b 0.02251f
+C288 AZi EMU_SRC 0
+C289 vs VDB 0.23395f
+C290 gon X 0.09959f
+C291 VPR VDB 1.15335f
+C292 tboff VDIFF 0.4471f
+C293 PD on_b 0.08737f
+C294 RST_B EVB 0.02543f
+C295 AZi EMU_EN 0
+C296 COL vfb 0.00426f
+C297 X tbon 0
+C298 xe_e EMU_SRC 0.23524f
+C299 AZi SEL 0
+C300 COL onx 0.03134f
+C301 ON vfb 0.03471f
+C302 EMU_SRC VDB 0.19423f
+C303 VOFF X 0.00249f
+C304 vfb VON 0.0092f
+C305 onx ON 1.06707f
+C306 EMU_EN xe_e 0.01699f
+C307 goff on_b 0.0349f
+C308 vs STEP 0.04421f
+C309 onx VON 0
+C310 AZi AZB 0.16922f
+C311 EMU_EN VDB 0.25148f
+C312 AZi gon 0.19319f
+C313 xn2_n1 VDB 0.00259f
+C314 VLOG on_b 0.09228f
+C315 TX_B on_b 0.10549f
+C316 offx EVEN 0.77612f
+C317 AZi tbon 0.24298f
+C318 AZB2 vint 0.02753f
+C319 xe_e gon 0
+C320 AZB VDB 0.00141f
+C321 AZi VOFF 1.34078f
+C322 gon VDB 0.04102f
+C323 VSF AZ 0.00429f
+C324 VDD offx 1.22325f
+C325 EMU_EN STEP 0
+C326 PD goff 0.96641f
+C327 offx IB_SF 0.1297f
+C328 vs AZ 0.56701f
+C329 AZB2 VDIFF 0.0429f
+C330 AZ VPR 0.04106f
+C331 COL on_b 0
+C332 TX_B xn1_n1 0.00152f
+C333 PD VLOG 17.106f
+C334 ON on_b 0.21242f
+C335 AZB STEP 0
+C336 TX_B PD 0
+C337 RST_B offx 0.36463f
+C338 AZ EMU_SRC 0.31968f
+C339 vfb X 0.00431f
+C340 nsf EVB 0
+C341 OFF EVB 0.58678f
+C342 onx X 0.02521f
+C343 VLOG goff 0.34728f
+C344 EMU_EN AZ 0.00279f
+C345 AZ SEL 0.02143f
+C346 TX_B goff 0
+C347 RST EVB 0
+C348 VOFF STEP 0.01441f
+C349 xn1_n1 ON 0.13107f
+C350 xe_ss AZB2 0.03227f
+C351 tboff VDD 0
+C352 COL PD 0
+C353 tboff IB_SF 0.00953f
+C354 TX_B VLOG 0.30195f
+C355 PD ON 0.0283f
+C356 AZ AZB 2.05933f
+C357 PD VON 0
+C358 AZi vfb 0.00436f
+C359 gon AZ 0.79297f
+C360 onx AZi 0.31199f
+C361 COL goff 0.02214f
+C362 AZ tbon 0.00144f
+C363 ON goff 0.12223f
+C364 VOFF AZ 0
+C365 VON goff 0.27814f
+C366 COL VLOG 0.3848f
+C367 onx xe_e 0
+C368 vfb VDB 0.02241f
+C369 onx VDB 2.06743f
+C370 X on_b 0
+C371 ON VLOG 1.2403f
+C372 TX_B ON 0.04857f
+C373 VLOG VON 0.00786f
+C374 AZB2 EVEN 0.02101f
+C375 nsf offx 0
+C376 OFF offx 0.56337f
+C377 EVB VSF 0
+C378 VDD AZB2 0.74623f
+C379 vfb STEP 0.00266f
+C380 RST offx 0
+C381 AZB2 IB_SF 0.85501f
+C382 onx STEP 0
+C383 EVB vs 0
+C384 COL ON 0
+C385 AZi on_b 0.54922f
+C386 EVB VPR 0.06655f
+C387 xe_ss vint 0.21432f
+C388 PD X 0.06109f
+C389 COL VON 0.43404f
+C390 RST_B AZB2 0
+C391 EVB EMU_SRC 0.03214f
+C392 on_b VDB 0.33962f
+C393 X goff 1.4185f
+C394 xe_ss VDIFF 0.00217f
+C395 vfb AZ 0.04347f
+C396 AZi xn1_n1 0
+C397 EMU_EN EVB 0
+C398 EVB SEL 0.02771f
+C399 onx AZ 0.09264f
+C400 xn2_n1 EVB 0.02676f
+C401 X VLOG 0.54699f
+C402 AZi PD 0.08451f
+C403 xn1_n1 VDB 0
+C404 on_b STEP 0
+C405 vint EVEN 0.02346f
+C406 PD xe_e 0.0536f
+C407 gon EVB 0.33488f
+C408 AZi goff 0.04765f
+C409 PD VDB 0.04025f
+C410 VSF offx 0
+C411 VDD vint 1.01076f
+C412 offx vs 0.04066f
+C413 COL X 0.37258f
+C414 AZi VLOG 1.81831f
+C415 xe_e goff 0.00774f
+C416 offx VPR 0.03547f
+C417 IB_SF vint 0
+C418 TX_B AZi 0.00325f
+C419 ON X 0.04732f
+C420 goff VDB 0.41773f
+C421 X VON 0.15731f
+C422 AZ on_b 0.46258f
+C423 RST_B vint 0.03243f
+C424 PD STEP 0
+C425 offx EMU_SRC 0.22058f
+C426 nsf AZB2 0
+C427 VDD VDIFF 0.60837f
+C428 VLOG VDB 0.05324f
+C429 VDIFF IB_SF 0.46864f
+C430 OFF AZB2 0.02235f
+C431 TX_B VDB 0.08088f
+C432 EMU_EN offx 0.02813f
+C433 COL AZi 0.60384f
+C434 offx SEL 0
+C435 RST AZB2 0
+C436 tboff VSF 0.17789f
+C437 xn2_n1 offx 0.02224f
+C438 goff STEP 0.41251f
+C439 AZi ON 0.0276f
+C440 xe_ss EVEN 0.02943f
+C441 AZi VON 1.10083f
+C442 offx AZB 0.0023f
+C443 VLOG STEP 0.00109f
+C444 COL VDB 0
+C445 PD AZ 0.54894f
+C446 xe_e ON 0
+C447 gon offx 0.15995f
+C448 VDD xe_ss 0.18854f
+C449 ON VDB 0.70828f
+C450 xe_ss IB_SF 0
+C451 VON VDB 0
+C452 vfb EVB 0.02264f
+C453 VOFF offx 0.01656f
+C454 AZ goff 0.05371f
+C455 onx EVB 0.47079f
+C456 tboff SEL 0
+C457 COL STEP 0.03742f
+C458 VLOG AZ 0.27725f
+C459 VON STEP 0.12114f
+C460 tboff AZB 0.00728f
+C461 AZB2 VSF 0.12003f
+C462 OFF vint 0.7995f
+C463 tboff gon 1.8603f
+C464 VDD EVEN 0.48643f
+C465 AZB2 vs 1.00681f
+C466 AZi X 0.50642f
+C467 tboff tbon 1.4687f
+C468 AZB2 VPR 0
+C469 COL AZ 0.09199f
+C470 nsf VDIFF 0.00533f
+C471 tboff VOFF 0.2166f
+C472 OFF VDIFF 0.03564f
+C473 ON AZ 0.00568f
+C474 VDD IB_SF 0.16065f
+C475 AZB2 EMU_SRC 0.34922f
+C476 EVB on_b 0.3739f
+C477 X VDB 0.00201f
+C478 AZ VON 0.73092f
+C479 RST VDIFF 0.09811f
+C480 EMU_EN AZB2 0.02759f
+C481 vfb offx 0.07037f
+C482 VDD RST_B 0.36988f
+C483 AZB2 SEL 0
+C484 onx offx 0.64153f
+C485 xe_ss nsf 0.14205f
+C486 xn1_n1 EVB 0.05833f
+C487 X STEP 0.00575f
+C488 OFF xe_ss 0.94229f
+C489 AZB2 AZB 0.32098f
+C490 AZi VDB 0.05336f
+C491 PD EVB 0.02452f
+C492 gon AZB2 0.01292f
+C493 RST xe_ss 0
+C494 AZB2 tbon 0.4526f
+C495 xe_e VDB 0.0022f
+C496 VOFF AZB2 0.06645f
+C497 vs vint 0.30334f
+C498 EVB goff 0.04308f
+C499 VPR vint 0.98072f
+C500 onx tboff 0.01955f
+C501 AZi STEP 0.2337f
+C502 X AZ 0.13815f
+C503 VDIFF VSF 2.6341f
+C504 EVB VLOG 0.02826f
+C505 offx on_b 0.09601f
+C506 TX_B EVB 0.31256f
+C507 EMU_SRC vint 0.75058f
+C508 nsf EVEN 0.00394f
+C509 VDIFF vs 0.03912f
+C510 OFF EVEN 0.0272f
+C511 VDIFF VPR 0.22866f
+C512 STEP VDB 0
+C513 EMU_EN vint 0.1389f
+C514 VDD nsf 0.60664f
+C515 RST EVEN 0
+C516 nsf IB_SF 0
+C517 VDD OFF 1.2477f
+C518 xn1_n1 offx 0
+C519 VDIFF EMU_SRC 0
+C520 AZi AZ 0.05069f
+C521 COL EVB 0
+C522 OFF IB_SF 0
+C523 xe_ss VSF 0
+C524 RST VDD 0.03003f
+C525 AZB vint 0
+C526 PD offx 0.05464f
+C527 ON EVB 0.71996f
+C528 RST IB_SF 0.03883f
+C529 EMU_EN VDIFF 0
+C530 gon vint 0
+C531 VDIFF SEL 0.00128f
+C532 xe_ss vs 0.05198f
+C533 RST_B OFF 0
+C534 AZ VDB 0.03227f
+C535 xe_ss VPR 0
+C536 vfb AZB2 0.02549f
+C537 offx goff 0.25469f
+C538 onx AZB2 0.00318f
+C539 VDIFF AZB 0.0769f
+C540 xe_ss EMU_SRC 0.14304f
+C541 gon VDIFF 61.4595f
+C542 VLOG offx 0.02741f
+C543 VDIFF tbon 0.78985f
+C544 TX_B offx 0.03368f
+C545 EMU_EN xe_ss 0.00189f
+C546 AZ STEP 0
+C547 xe_ss SEL 0.04795f
+C548 tboff PD 0.00711f
+C549 VOFF VDIFF 0.28227f
+C550 vs EVEN 0
+C551 xe_ss AZB 0
+C552 VPR EVEN 0.00328f
+C553 COL offx 0.10318f
+C554 VDD VSF 0.31285f
+C555 tboff goff 7.3028f
+C556 xe_ss gon 0.02312f
+C557 VSF IB_SF 0.20007f
+C558 X EVB 0
+C559 ON offx 0.6107f
+C560 VDD vs 0.32718f
+C561 AZB2 on_b 0.15458f
+C562 offx VON 0.32002f
+C563 VDD VPR 1.3964f
+C564 EMU_SRC EVEN 0.04754f
+C565 vs IB_SF 0.75172f
+C566 tboff VLOG 0.01963f
+C567 OFF nsf 0
+C568 EMU_EN EVEN 0
+C569 vfb vint 0.08187f
+C570 VDD EMU_SRC 0.15126f
+C571 SEL EVEN 0.37954f
+C572 onx vint 0.19397f
+C573 RST nsf 0.01077f
+C574 IB_SF EMU_SRC 0
+C575 RST_B VPR 0.00182f
+C576 RST OFF 0
+C577 AZi EVB 0.01629f
+C578 VDD EMU_EN 0.1139f
+C579 VDD SEL 0.05677f
+C580 AZB EVEN 0
+C581 EMU_EN IB_SF 0.00111f
+C582 PD AZB2 0.92282f
+C583 xn2_n1 VDD 0.2187f
+C584 COL tboff 0
+C585 IB_SF SEL 0
+C586 vfb VDIFF 0
+C587 gon EVEN 0.20984f
+C588 xe_e EVB 0
+C589 onx VDIFF 0.96586f
+C590 tboff VON 0
+C591 EVB VDB 0.52204f
+C592 VDD AZB 0.97814f
+C593 IB_SF AZB 0.08554f
+C594 AZB2 goff 0.61798f
+C595 VDD gon 0.27381f
+C596 gon IB_SF 0.00349f
+C597 X offx 0
+C598 IB_SF tbon 0
+C599 AZB2 VLOG 0.03932f
+C600 RST_B AZB 0
+C601 VDD VOFF 0.10701f
+C602 TX_B AZB2 0.01729f
+C603 vint on_b 0.30609f
+C604 VOFF IB_SF 0
+C605 EVB STEP 0
+C606 onx xe_ss 0.47608f
+C607 nsf VSF 0.00643f
+C608 nsf vs 0.08708f
+C609 VDIFF on_b 0.02304f
+C610 AZi offx 0.07005f
+C611 OFF vs 0.02596f
+C612 COL AZB2 0.10338f
+C613 RST VSF 0
+C614 xn1_n1 vint 0.00517f
+C615 OFF VPR 0.05566f
+C616 ON AZB2 0.09569f
+C617 RST vs 0.39414f
+C618 PD vint 0.12976f
+C619 tboff X 0
+C620 AZB2 VON 0.53746f
+C621 EVB AZ 0.00715f
+C622 xe_e offx 0
+C623 nsf EMU_SRC 0.0145f
+C624 offx VDB 0.57884f
+C625 OFF EMU_SRC 0.6208f
+C626 TX_B VSS 0.07057f
+C627 xn1_n1 VSS 0
+C628 RST_B VSS 0.03504f
+C629 VPR VSS 0.08453f
+C630 xe_e VSS 0.33874f
+C631 EMU_EN VSS 0.48989f
+C632 STEP VSS 0.60054f
+C633 vint VSS 1.27642f
+C634 VDB VSS 0.99598f
+C635 goff VSS 6.22871f
+C636 ON VSS 1.41211f
+C637 OFF VSS 2.00982f
+C638 EVEN VSS 0.67433f
+C639 on_b VSS 1.15978f
+C640 offx VSS 1.55927f
+C641 EVB VSS 1.27619f
+C642 vfb VSS 0.64628f
+C643 xe_ss VSS 2.18972f
+C644 EMU_SRC VSS 2.34683f
+C645 vs VSS 2.66345f
+C646 VDIFF VSS 9.23526f
+C647 RST VSS 0.4573f
+C648 X VSS 19.0538f
+C649 nsf VSS 0.28971f
+C650 COL VSS 1.44124f
+C651 SEL VSS 0.49201f
+C652 AZ VSS 0.92584f
+C653 AZB VSS 1.24422f
+C654 IB_SF VSS 1.8197f
+C655 VSF VSS 14.1676f
+C656 onx VSS 2.05826f
+C657 gon VSS 4.62706f
+C658 VOFF VSS 1.45707f
+C659 tboff VSS 1.04853f
+C660 tbon VSS 0.91932f
+C661 VON VSS 0.94864f
+C662 VLOG VSS 0.15713p
+C663 AZi VSS 2.83423f
+C664 AZB2 VSS 2.30938f
+C665 PD VSS 17.8249f
+C666 VDD VSS 42.7741f
+D1 VSS PD diode_nw2ps_03v3 area='8u * 8u ' pj='2*8u + 2*8u ' m=1
+Vtie_EMU_SRC EMU_SRC VSS 0
+Vtie_EMU_EN EMU_EN VSS 0
+Vtie_STEP STEP VSS 0
+.ends
+
+* the schematic pixel (same elements as the schematic subcircuit) with the same tied-off emulator sink,
+* for a like-for-like comparison
+.subckt hs_pixel_sch VDD PD VPR VDB VON VOFF IB_SF RST AZ EVEN RST_B TX_B SEL VSS ON OFF VLOG VSF VDIFF COL
+D1 VSS PD diode_nw2ps_03v3 area='8u * 8u ' pj='2*8u + 2*8u ' m=1
+x3 VDD VPR PD VSS VLOG vfb logpr_c2
+XMac vint VDB vfb VSS nfet_03v3 L=0.5u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+x2 VDD VLOG IB_SF VSS VSF sf_buf
+XMdp VDIFF VDB VDD VDD pfet_03v3 L=4u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XMdn VDIFF X VSS VSS nfet_03v3 L=2u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XMr X RST VDIFF VSS nfet_03v3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+C1 VSF X 200f m=1
+C2 X VDIFF 4f m=1
+xazb VDD AZ VSS AZB inv
+xazi VDD AZB VSS AZi inv
+xazb2 VDD AZi VSS AZB2 inv
+xevb VDD EVEN VSS EVB inv
+Caz1 VDIFF gon 40f m=1
+Cth1 tbon gon 5f m=1
+XSon1 tbon AZi VSS VSS nfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XSon2 tbon AZB2 VON VSS nfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XMn1 onx gon VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XMp1 onx VDB VDD VDD pfet_03v3 L=4u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XSaz1 onx AZi gon VSS nfet_03v3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+Caz2 VDIFF goff 40f m=1
+Cth2 tboff goff 5f m=1
+XSoff1 tboff AZi VOFF VSS nfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XSoff2 tboff AZB2 VSS VSS nfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XMn2 offx goff VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XMp2 offx VDB VDD VDD pfet_03v3 L=4u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XSaz2 offx AZi goff VSS nfet_03v3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+xi1 VDD onx VSS on_b inv
+xn1 VDD on_b EVB VSS ON nor2
+xn2 VDD offx EVB VSS OFF nor2
+XMrst vint RST_B VDD VDD pfet_03v3 L=0.28u W=0.84u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XMtx vs TX_B vint VDD pfet_03v3 L=0.28u W=0.42u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+Cs vs VSS 16f m=1
+XMsfa VDD vs nsf VSS nfet_03v3 L=0.5u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XMsel nsf SEL COL VSS nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+XMcol COL IB_SF VSS VSS nfet_03v3 L=1u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u'  pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W'  sa=0 sb=0 sd=0 m=1
+xe PD EMU_SRC EMU_EN STEP VSS emu_sink
+Vtie_EMU_SRC EMU_SRC VSS 0
+Vtie_EMU_EN EMU_EN VSS 0
+Vtie_STEP STEP VSS 0
+.ends

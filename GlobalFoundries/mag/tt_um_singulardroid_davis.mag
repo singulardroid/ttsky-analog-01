@@ -1,7 +1,7 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1710087595
+timestamp 1747051569
 << metal4 >>
 rect 6522 64872 6582 65072
 rect 7978 64872 8038 65072
@@ -69,304 +69,712 @@ rect 0 42438 69328 45338
 rect 0 52662 69328 55562
 rect 0 55782 69328 58682
 rect 0 58902 69328 61802
-rect 53200 12400 68920 53600
+rect 59730 12400 68920 53600
 rect 36000 800 40000 3200
-rect 43400 6000 47000 62400
-rect 47400 22000 52680 54200
+rect 49930 6000 53530 62400
+rect 53930 22000 59210 54200
 use PIX_A_davis  xa0
-timestamp 1774348216
+timestamp 1723816532
 transform 1 0 1600 0 1 16072
 box 0 -1114 3600 14250
 use PIX_B_dvs  xb0
-timestamp 1786972554
+timestamp 1725442628
 transform 1 0 5800 0 1 16072
 box 0 -1114 3600 14250
 use PIX_C_hs  xc0
-timestamp 1707638408
+timestamp 1733256409
 transform 1 0 10000 0 1 16072
-box 0 -1114 4980 14353
+box 0 -1114 7120 13280
 use PIX_A_davis  xa1
-timestamp 1774348216
-transform 1 0 15580 0 1 16072
+timestamp 1723816532
+transform 1 0 17720 0 1 16072
 box 0 -1114 3600 14250
 use PIX_B_dvs  xb1
-timestamp 1786972554
-transform 1 0 19780 0 1 16072
+timestamp 1725442628
+transform 1 0 21920 0 1 16072
 box 0 -1114 3600 14250
 use PIX_C_hs  xc1
-timestamp 1707638408
-transform 1 0 23980 0 1 16072
-box 0 -1114 4980 14353
+timestamp 1733256409
+transform 1 0 26120 0 1 16072
+box 0 -1114 7120 13280
 use PIX_A_davis  xa2
-timestamp 1774348216
-transform 1 0 29560 0 1 16072
+timestamp 1723816532
+transform 1 0 33840 0 1 16072
 box 0 -1114 3600 14250
 use PIX_B_dvs  xb2
-timestamp 1786972554
-transform 1 0 33760 0 1 16072
+timestamp 1725442628
+transform 1 0 38040 0 1 16072
 box 0 -1114 3600 14250
 use PIX_C_hs  xc2
-timestamp 1707638408
-transform 1 0 37960 0 1 16072
-box 0 -1114 4980 14353
+timestamp 1733256409
+transform 1 0 42240 0 1 16072
+box 0 -1114 7120 13280
 use PIX_A_davis  xa3
-timestamp 1774348216
+timestamp 1723816532
 transform 1 0 1600 0 1 32536
 box 0 -1114 3600 14250
 use PIX_B_dvs  xb3
-timestamp 1786972554
+timestamp 1725442628
 transform 1 0 5800 0 1 32536
 box 0 -1114 3600 14250
 use PIX_C_hs  xc3
-timestamp 1707638408
+timestamp 1733256409
 transform 1 0 10000 0 1 32536
-box 0 -1114 4980 14353
+box 0 -1114 7120 13280
 use PIX_A_davis  xa4
-timestamp 1774348216
-transform 1 0 15580 0 1 32536
+timestamp 1723816532
+transform 1 0 17720 0 1 32536
 box 0 -1114 3600 14250
 use PIX_B_dvs  xb4
-timestamp 1786972554
-transform 1 0 19780 0 1 32536
+timestamp 1725442628
+transform 1 0 21920 0 1 32536
 box 0 -1114 3600 14250
 use PIX_C_hs  xc4
-timestamp 1707638408
-transform 1 0 23980 0 1 32536
-box 0 -1114 4980 14353
+timestamp 1733256409
+transform 1 0 26120 0 1 32536
+box 0 -1114 7120 13280
 use PIX_A_davis  xa5
-timestamp 1774348216
-transform 1 0 29560 0 1 32536
+timestamp 1723816532
+transform 1 0 33840 0 1 32536
 box 0 -1114 3600 14250
 use PIX_B_dvs  xb5
-timestamp 1786972554
-transform 1 0 33760 0 1 32536
+timestamp 1725442628
+transform 1 0 38040 0 1 32536
 box 0 -1114 3600 14250
 use PIX_C_hs  xc5
-timestamp 1707638408
-transform 1 0 37960 0 1 32536
-box 0 -1114 4980 14353
+timestamp 1733256409
+transform 1 0 42240 0 1 32536
+box 0 -1114 7120 13280
 use PIX_A_davis  xa6
-timestamp 1774348216
+timestamp 1723816532
 transform 1 0 1600 0 1 49000
 box 0 -1114 3600 14250
 use PIX_B_dvs  xb6
-timestamp 1786972554
+timestamp 1725442628
 transform 1 0 5800 0 1 49000
 box 0 -1114 3600 14250
 use PIX_C_hs  xc6
-timestamp 1707638408
+timestamp 1733256409
 transform 1 0 10000 0 1 49000
-box 0 -1114 4980 14353
+box 0 -1114 7120 13280
 use PIX_A_davis  xa7
-timestamp 1774348216
-transform 1 0 15580 0 1 49000
+timestamp 1723816532
+transform 1 0 17720 0 1 49000
 box 0 -1114 3600 14250
 use PIX_B_dvs  xb7
-timestamp 1786972554
-transform 1 0 19780 0 1 49000
+timestamp 1725442628
+transform 1 0 21920 0 1 49000
 box 0 -1114 3600 14250
 use PIX_C_hs  xc7
-timestamp 1707638408
-transform 1 0 23980 0 1 49000
-box 0 -1114 4980 14353
+timestamp 1733256409
+transform 1 0 26120 0 1 49000
+box 0 -1114 7120 13280
 use PIX_A_davis  xa8
-timestamp 1774348216
-transform 1 0 29560 0 1 49000
+timestamp 1723816532
+transform 1 0 33840 0 1 49000
 box 0 -1114 3600 14250
 use PIX_B_dvs  xb8
-timestamp 1786972554
-transform 1 0 33760 0 1 49000
+timestamp 1725442628
+transform 1 0 38040 0 1 49000
 box 0 -1114 3600 14250
 use PIX_C_hs  xc8
-timestamp 1707638408
-transform 1 0 37960 0 1 49000
-box 0 -1114 4980 14353
-use B_amux32  xmux
-timestamp 1752774378
-transform 1 0 20800 0 1 800
-box 0 0 14312 3804
+timestamp 1733256409
+transform 1 0 42240 0 1 49000
+box 0 -1114 7120 13280
+use W_PIX_A_davis  wxa0
+timestamp 1721869917
+transform 1 0 1600 0 1 16072
+box 0 612 3600 9648
+use W_PIX_B_dvs  wxb0
+timestamp 1736960190
+transform 1 0 5800 0 1 16072
+box 0 612 3600 9688
+use W_PIX_C_hs  wxc0
+timestamp 1763918262
+transform 1 0 10000 0 1 16072
+box 0 612 7120 11168
+use W_PIX_A_davis  wxa1
+timestamp 1721869917
+transform 1 0 17720 0 1 16072
+box 0 612 3600 9648
+use W_PIX_B_dvs  wxb1
+timestamp 1736960190
+transform 1 0 21920 0 1 16072
+box 0 612 3600 9688
+use W_PIX_C_hs  wxc1
+timestamp 1763918262
+transform 1 0 26120 0 1 16072
+box 0 612 7120 11168
+use W_PIX_A_davis  wxa2
+timestamp 1721869917
+transform 1 0 33840 0 1 16072
+box 0 612 3600 9648
+use W_PIX_B_dvs  wxb2
+timestamp 1736960190
+transform 1 0 38040 0 1 16072
+box 0 612 3600 9688
+use W_PIX_C_hs  wxc2
+timestamp 1763918262
+transform 1 0 42240 0 1 16072
+box 0 612 7120 11168
+use W_PIX_A_davis  wxa3
+timestamp 1721869917
+transform 1 0 1600 0 1 32536
+box 0 612 3600 9648
+use W_PIX_B_dvs  wxb3
+timestamp 1736960190
+transform 1 0 5800 0 1 32536
+box 0 612 3600 9688
+use W_PIX_C_hs  wxc3
+timestamp 1763918262
+transform 1 0 10000 0 1 32536
+box 0 612 7120 11168
+use W_PIX_A_davis  wxa4
+timestamp 1721869917
+transform 1 0 17720 0 1 32536
+box 0 612 3600 9648
+use W_PIX_B_dvs  wxb4
+timestamp 1736960190
+transform 1 0 21920 0 1 32536
+box 0 612 3600 9688
+use W_PIX_C_hs  wxc4
+timestamp 1763918262
+transform 1 0 26120 0 1 32536
+box 0 612 7120 11168
+use W_PIX_A_davis  wxa5
+timestamp 1721869917
+transform 1 0 33840 0 1 32536
+box 0 612 3600 9648
+use W_PIX_B_dvs  wxb5
+timestamp 1736960190
+transform 1 0 38040 0 1 32536
+box 0 612 3600 9688
+use W_PIX_C_hs  wxc5
+timestamp 1763918262
+transform 1 0 42240 0 1 32536
+box 0 612 7120 11168
+use W_PIX_A_davis  wxa6
+timestamp 1721869917
+transform 1 0 1600 0 1 49000
+box 0 612 3600 9648
+use W_PIX_B_dvs  wxb6
+timestamp 1736960190
+transform 1 0 5800 0 1 49000
+box 0 612 3600 9688
+use W_PIX_C_hs  wxc6
+timestamp 1763918262
+transform 1 0 10000 0 1 49000
+box 0 612 7120 11168
+use W_PIX_A_davis  wxa7
+timestamp 1721869917
+transform 1 0 17720 0 1 49000
+box 0 612 3600 9648
+use W_PIX_B_dvs  wxb7
+timestamp 1736960190
+transform 1 0 21920 0 1 49000
+box 0 612 3600 9688
+use W_PIX_C_hs  wxc7
+timestamp 1763918262
+transform 1 0 26120 0 1 49000
+box 0 612 7120 11168
+use W_PIX_A_davis  wxa8
+timestamp 1721869917
+transform 1 0 33840 0 1 49000
+box 0 612 3600 9648
+use W_PIX_B_dvs  wxb8
+timestamp 1736960190
+transform 1 0 38040 0 1 49000
+box 0 612 3600 9688
+use W_PIX_C_hs  wxc8
+timestamp 1763918262
+transform 1 0 42240 0 1 49000
+box 0 612 7120 11168
+use W_bus  wbus
+timestamp 1778830946
+transform 1 0 0 0 1 0
+box 200 6800 53770 58630
+use W_top  wtop
+timestamp 1755388894
+transform 1 0 0 0 1 0
+box 422 62 69138 65010
+use B_amux32_g0  xmux_g0
+timestamp 1734783921
+transform 1 0 1600 0 1 1600
+box 0 0 4296 2492
+use W_B_amux32_g0  wxmux_g0
+timestamp 1703449308
+transform 1 0 1600 0 1 1600
+box 0 -198 4296 3292
+use B_amux32_g1  xmux_g1
+timestamp 1763812697
+transform 1 0 6296 0 1 1600
+box 0 0 4296 2492
+use W_B_amux32_g1  wxmux_g1
+timestamp 1725536216
+transform 1 0 6296 0 1 1600
+box 0 -198 4296 3292
+use B_amux32_g2  xmux_g2
+timestamp 1712760864
+transform 1 0 10992 0 1 1600
+box 0 0 4296 2492
+use W_B_amux32_g2  wxmux_g2
+timestamp 1746454798
+transform 1 0 10992 0 1 1600
+box 0 -198 4296 3292
+use B_amux32_g3  xmux_g3
+timestamp 1707147592
+transform 1 0 15688 0 1 1600
+box 0 0 4296 2492
+use W_B_amux32_g3  wxmux_g3
+timestamp 1741640643
+transform 1 0 15688 0 1 1600
+box 0 -198 4296 3292
+use B_amux32_g4  xmux_g4
+timestamp 1733252946
+transform 1 0 20384 0 1 1600
+box 0 0 4296 2492
+use W_B_amux32_g4  wxmux_g4
+timestamp 1743624393
+transform 1 0 20384 0 1 1600
+box 0 -198 4296 3292
+use B_amux32_g5  xmux_g5
+timestamp 1705841722
+transform 1 0 25080 0 1 1600
+box 0 0 4296 2492
+use W_B_amux32_g5  wxmux_g5
+timestamp 1723928481
+transform 1 0 25080 0 1 1600
+box 0 -198 4296 3292
+use B_amux32_g6  xmux_g6
+timestamp 1725089475
+transform 1 0 29776 0 1 1600
+box 0 0 4296 2492
+use W_B_amux32_g6  wxmux_g6
+timestamp 1703281897
+transform 1 0 29776 0 1 1600
+box 0 -198 4296 3292
+use B_amux32_g7  xmux_g7
+timestamp 1775916075
+transform 1 0 34472 0 1 1600
+box 0 0 4296 2492
+use W_B_amux32_g7  wxmux_g7
+timestamp 1754871119
+transform 1 0 34472 0 1 1600
+box 0 -198 4296 3292
+use B_amux32_h0  xmux_h0
+timestamp 1728971033
+transform 1 0 1600 0 1 6892
+box 0 0 4296 2492
+use W_B_amux32_h0  wxmux_h0
+timestamp 1725876142
+transform 1 0 1600 0 1 6892
+box 0 -198 4296 3292
+use B_amux32_h1  xmux_h1
+timestamp 1788894321
+transform 1 0 6296 0 1 6892
+box 0 0 4296 2492
+use W_B_amux32_h1  wxmux_h1
+timestamp 1756090275
+transform 1 0 6296 0 1 6892
+box 0 -198 4296 3292
+use B_amux32_top  xmux_top
+timestamp 1789696097
+transform 1 0 10992 0 1 6892
+box 0 0 1896 2492
+use W_B_amux32_top  wxmux_top
+timestamp 1723546588
+transform 1 0 10992 0 1 6892
+box 0 -198 1896 3292
 use B_biasgen  xbias
 timestamp 1763660513
 transform 1 0 41000 0 1 800
 box 0 0 8532 4912
+use W_B_biasgen  wxbias
+timestamp 1782094739
+transform 1 0 41000 0 1 800
+box 0 -198 8532 5712
 use B_obuf  xbuf
 timestamp 1750046267
 transform 1 0 52400 0 1 800
 box 0 0 3668 2512
+use W_B_obuf  wxbuf
+timestamp 1785468016
+transform 1 0 52400 0 1 800
+box 0 -198 3668 3312
 use B_emu_mirror  xemu
 timestamp 1747373847
 transform 1 0 60600 0 1 800
 box 0 0 7700 2072
-use B_osel8  xsel
-timestamp 1742248832
-transform 1 0 47400 0 1 54200
-box 0 0 15604 5116
+use W_B_emu_mirror  wxemu
+timestamp 1728977243
+transform 1 0 60600 0 1 800
+box 0 -198 7700 2872
+use B_osel8_a0  xsel_a0
+timestamp 1717796430
+transform 1 0 58730 0 1 18372
+box 0 0 4296 2492
+use W_B_osel8_a0  wxsel_a0
+timestamp 1769409868
+transform 1 0 58730 0 1 18372
+box 0 -198 4296 3292
+use B_osel8_b0  xsel_b0
+timestamp 1702455463
+transform 1 0 63426 0 1 18372
+box 0 0 5136 2492
+use W_B_osel8_b0  wxsel_b0
+timestamp 1765820228
+transform 1 0 63426 0 1 18372
+box 0 -198 5136 3292
+use B_osel8_a1  xsel_a1
+timestamp 1714360033
+transform 1 0 58730 0 1 23664
+box 0 0 4296 2492
+use W_B_osel8_a1  wxsel_a1
+timestamp 1733935806
+transform 1 0 58730 0 1 23664
+box 0 -198 4296 3292
+use B_osel8_b1  xsel_b1
+timestamp 1751367974
+transform 1 0 63426 0 1 23664
+box 0 0 5136 2492
+use W_B_osel8_b1  wxsel_b1
+timestamp 1765352043
+transform 1 0 63426 0 1 23664
+box 0 -198 5136 3292
+use B_osel8_a2  xsel_a2
+timestamp 1783333585
+transform 1 0 58730 0 1 28956
+box 0 0 4296 2492
+use W_B_osel8_a2  wxsel_a2
+timestamp 1725058856
+transform 1 0 58730 0 1 28956
+box 0 -198 4296 3292
+use B_osel8_b2  xsel_b2
+timestamp 1757539749
+transform 1 0 63426 0 1 28956
+box 0 0 5136 2492
+use W_B_osel8_b2  wxsel_b2
+timestamp 1785660186
+transform 1 0 63426 0 1 28956
+box 0 -198 5136 3292
+use B_osel8_a3  xsel_a3
+timestamp 1753325438
+transform 1 0 58730 0 1 34248
+box 0 0 4296 2492
+use W_B_osel8_a3  wxsel_a3
+timestamp 1789538010
+transform 1 0 58730 0 1 34248
+box 0 -198 4296 3292
+use B_osel8_b3  xsel_b3
+timestamp 1716507428
+transform 1 0 63426 0 1 34248
+box 0 0 5136 2492
+use W_B_osel8_b3  wxsel_b3
+timestamp 1750276661
+transform 1 0 63426 0 1 34248
+box 0 -198 5136 3292
+use B_osel8_a4  xsel_a4
+timestamp 1749178801
+transform 1 0 58730 0 1 39540
+box 0 0 4296 2492
+use W_B_osel8_a4  wxsel_a4
+timestamp 1744648133
+transform 1 0 58730 0 1 39540
+box 0 -198 4296 3292
+use B_osel8_b4  xsel_b4
+timestamp 1702084450
+transform 1 0 63426 0 1 39540
+box 0 0 5136 2492
+use W_B_osel8_b4  wxsel_b4
+timestamp 1770957048
+transform 1 0 63426 0 1 39540
+box 0 -198 5136 3292
+use B_osel8_a5  xsel_a5
+timestamp 1748732702
+transform 1 0 58730 0 1 44832
+box 0 0 4296 2492
+use W_B_osel8_a5  wxsel_a5
+timestamp 1735838903
+transform 1 0 58730 0 1 44832
+box 0 -198 4296 3292
+use B_osel8_b5  xsel_b5
+timestamp 1710077539
+transform 1 0 63426 0 1 44832
+box 0 0 5136 2492
+use W_B_osel8_b5  wxsel_b5
+timestamp 1717150039
+transform 1 0 63426 0 1 44832
+box 0 -198 5136 3292
+use B_osel8_a6  xsel_a6
+timestamp 1774198702
+transform 1 0 58730 0 1 50124
+box 0 0 4296 2492
+use W_B_osel8_a6  wxsel_a6
+timestamp 1702128161
+transform 1 0 58730 0 1 50124
+box 0 -198 4296 3292
+use B_osel8_b6  xsel_b6
+timestamp 1715602400
+transform 1 0 63426 0 1 50124
+box 0 0 5136 2492
+use W_B_osel8_b6  wxsel_b6
+timestamp 1733082662
+transform 1 0 63426 0 1 50124
+box 0 -198 5136 3292
+use B_osel8_a7  xsel_a7
+timestamp 1709210241
+transform 1 0 58730 0 1 55416
+box 0 0 4296 2492
+use W_B_osel8_a7  wxsel_a7
+timestamp 1773365843
+transform 1 0 58730 0 1 55416
+box 0 -198 4296 3292
+use B_osel8_b7  xsel_b7
+timestamp 1722622817
+transform 1 0 63426 0 1 55416
+box 0 0 5136 2492
+use W_B_osel8_b7  wxsel_b7
+timestamp 1751570313
+transform 1 0 63426 0 1 55416
+box 0 -198 5136 3292
+use B_osel8_dec  xsel_dec
+timestamp 1731077630
+transform 1 0 58730 0 1 60708
+box 0 0 1896 2492
+use W_B_osel8_dec  wxsel_dec
+timestamp 1782038350
+transform 1 0 58730 0 1 60708
+box 0 -198 1896 3292
 use B_tielo  xt_uio_out0
 timestamp 1763685153
 transform 1 0 28026 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_out0
+timestamp 1728110011
+transform 1 0 28026 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_out1
 timestamp 1763685153
 transform 1 0 26570 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_out1
+timestamp 1728110011
+transform 1 0 26570 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_out2
 timestamp 1763685153
 transform 1 0 25114 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_out2
+timestamp 1728110011
+transform 1 0 25114 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_out3
 timestamp 1763685153
 transform 1 0 23658 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_out3
+timestamp 1728110011
+transform 1 0 23658 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_out4
 timestamp 1763685153
 transform 1 0 22202 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_out4
+timestamp 1728110011
+transform 1 0 22202 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_out5
 timestamp 1763685153
 transform 1 0 20746 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_out5
+timestamp 1728110011
+transform 1 0 20746 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_out6
 timestamp 1763685153
 transform 1 0 19290 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_out6
+timestamp 1728110011
+transform 1 0 19290 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_out7
 timestamp 1763685153
 transform 1 0 17834 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_out7
+timestamp 1728110011
+transform 1 0 17834 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_oe0
 timestamp 1763685153
 transform 1 0 16378 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_oe0
+timestamp 1728110011
+transform 1 0 16378 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_oe1
 timestamp 1763685153
 transform 1 0 14922 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_oe1
+timestamp 1728110011
+transform 1 0 14922 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_oe2
 timestamp 1763685153
 transform 1 0 13466 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_oe2
+timestamp 1728110011
+transform 1 0 13466 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_oe3
 timestamp 1763685153
 transform 1 0 12010 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_oe3
+timestamp 1728110011
+transform 1 0 12010 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_oe4
 timestamp 1763685153
 transform 1 0 10554 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_oe4
+timestamp 1728110011
+transform 1 0 10554 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_oe5
 timestamp 1763685153
 transform 1 0 9098 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_oe5
+timestamp 1728110011
+transform 1 0 9098 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_oe6
 timestamp 1763685153
 transform 1 0 7642 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_oe6
+timestamp 1728110011
+transform 1 0 7642 0 1 63660
+box 0 80 732 998
 use B_tielo  xt_uio_oe7
 timestamp 1763685153
 transform 1 0 6186 0 1 63660
 box 0 0 732 800
+use W_B_tielo  wxt_uio_oe7
+timestamp 1728110011
+transform 1 0 6186 0 1 63660
+box 0 80 732 998
 << labels >>
-flabel metal4 s 66218 64872 66278 65072 0 FreeSans 368 90 0 0 clk
+flabel metal4 s 66218 64872 66278 65072 0 FreeSans 448 90 0 0 clk
 port 0 nsew signal input
-flabel metal4 s 67674 64872 67734 65072 0 FreeSans 368 90 0 0 ena
+flabel metal4 s 67674 64872 67734 65072 0 FreeSans 448 90 0 0 ena
 port 1 nsew signal input
-flabel metal4 s 64762 64872 64822 65072 0 FreeSans 368 90 0 0 rst_n
+flabel metal4 s 64762 64872 64822 65072 0 FreeSans 448 90 0 0 rst_n
 port 2 nsew signal input
-flabel metal4 s 65164 0 65764 200 0 FreeSans 1472 0 0 0 ua[0]
+flabel metal4 s 65164 0 65764 200 0 FreeSans 896 0 0 0 ua[0]
 port 3 nsew signal bidirectional
-flabel metal4 s 56428 0 57028 200 0 FreeSans 1472 0 0 0 ua[1]
+flabel metal4 s 56428 0 57028 200 0 FreeSans 896 0 0 0 ua[1]
 port 4 nsew signal bidirectional
-flabel metal4 s 47692 0 48292 200 0 FreeSans 1472 0 0 0 ua[2]
+flabel metal4 s 47692 0 48292 200 0 FreeSans 896 0 0 0 ua[2]
 port 5 nsew signal bidirectional
-flabel metal4 s 38956 0 39556 200 0 FreeSans 1472 0 0 0 ua[3]
+flabel metal4 s 38956 0 39556 200 0 FreeSans 896 0 0 0 ua[3]
 port 6 nsew signal bidirectional
-flabel metal4 s 30220 0 30820 200 0 FreeSans 1472 0 0 0 ua[4]
+flabel metal4 s 30220 0 30820 200 0 FreeSans 896 0 0 0 ua[4]
 port 7 nsew signal bidirectional
-flabel metal4 s 21484 0 22084 200 0 FreeSans 1472 0 0 0 ua[5]
+flabel metal4 s 21484 0 22084 200 0 FreeSans 896 0 0 0 ua[5]
 port 8 nsew signal bidirectional
-flabel metal4 s 12748 0 13348 200 0 FreeSans 1472 0 0 0 ua[6]
+flabel metal4 s 12748 0 13348 200 0 FreeSans 896 0 0 0 ua[6]
 port 9 nsew signal bidirectional
-flabel metal4 s 4012 0 4612 200 0 FreeSans 1472 0 0 0 ua[7]
+flabel metal4 s 4012 0 4612 200 0 FreeSans 896 0 0 0 ua[7]
 port 10 nsew signal bidirectional
-flabel metal4 s 63306 64872 63366 65072 0 FreeSans 368 90 0 0 ui_in[0]
+flabel metal4 s 63306 64872 63366 65072 0 FreeSans 448 90 0 0 ui_in[0]
 port 11 nsew signal input
-flabel metal4 s 61850 64872 61910 65072 0 FreeSans 368 90 0 0 ui_in[1]
+flabel metal4 s 61850 64872 61910 65072 0 FreeSans 448 90 0 0 ui_in[1]
 port 12 nsew signal input
-flabel metal4 s 60394 64872 60454 65072 0 FreeSans 368 90 0 0 ui_in[2]
+flabel metal4 s 60394 64872 60454 65072 0 FreeSans 448 90 0 0 ui_in[2]
 port 13 nsew signal input
-flabel metal4 s 58938 64872 58998 65072 0 FreeSans 368 90 0 0 ui_in[3]
+flabel metal4 s 58938 64872 58998 65072 0 FreeSans 448 90 0 0 ui_in[3]
 port 14 nsew signal input
-flabel metal4 s 57482 64872 57542 65072 0 FreeSans 368 90 0 0 ui_in[4]
+flabel metal4 s 57482 64872 57542 65072 0 FreeSans 448 90 0 0 ui_in[4]
 port 15 nsew signal input
-flabel metal4 s 56026 64872 56086 65072 0 FreeSans 368 90 0 0 ui_in[5]
+flabel metal4 s 56026 64872 56086 65072 0 FreeSans 448 90 0 0 ui_in[5]
 port 16 nsew signal input
-flabel metal4 s 54570 64872 54630 65072 0 FreeSans 368 90 0 0 ui_in[6]
+flabel metal4 s 54570 64872 54630 65072 0 FreeSans 448 90 0 0 ui_in[6]
 port 17 nsew signal input
-flabel metal4 s 53114 64872 53174 65072 0 FreeSans 368 90 0 0 ui_in[7]
+flabel metal4 s 53114 64872 53174 65072 0 FreeSans 448 90 0 0 ui_in[7]
 port 18 nsew signal input
-flabel metal4 s 51658 64872 51718 65072 0 FreeSans 368 90 0 0 uio_in[0]
+flabel metal4 s 51658 64872 51718 65072 0 FreeSans 448 90 0 0 uio_in[0]
 port 19 nsew signal input
-flabel metal4 s 50202 64872 50262 65072 0 FreeSans 368 90 0 0 uio_in[1]
+flabel metal4 s 50202 64872 50262 65072 0 FreeSans 448 90 0 0 uio_in[1]
 port 20 nsew signal input
-flabel metal4 s 48746 64872 48806 65072 0 FreeSans 368 90 0 0 uio_in[2]
+flabel metal4 s 48746 64872 48806 65072 0 FreeSans 448 90 0 0 uio_in[2]
 port 21 nsew signal input
-flabel metal4 s 47290 64872 47350 65072 0 FreeSans 368 90 0 0 uio_in[3]
+flabel metal4 s 47290 64872 47350 65072 0 FreeSans 448 90 0 0 uio_in[3]
 port 22 nsew signal input
-flabel metal4 s 45834 64872 45894 65072 0 FreeSans 368 90 0 0 uio_in[4]
+flabel metal4 s 45834 64872 45894 65072 0 FreeSans 448 90 0 0 uio_in[4]
 port 23 nsew signal input
-flabel metal4 s 44378 64872 44438 65072 0 FreeSans 368 90 0 0 uio_in[5]
+flabel metal4 s 44378 64872 44438 65072 0 FreeSans 448 90 0 0 uio_in[5]
 port 24 nsew signal input
-flabel metal4 s 42922 64872 42982 65072 0 FreeSans 368 90 0 0 uio_in[6]
+flabel metal4 s 42922 64872 42982 65072 0 FreeSans 448 90 0 0 uio_in[6]
 port 25 nsew signal input
-flabel metal4 s 41466 64872 41526 65072 0 FreeSans 368 90 0 0 uio_in[7]
+flabel metal4 s 41466 64872 41526 65072 0 FreeSans 448 90 0 0 uio_in[7]
 port 26 nsew signal input
-flabel metal4 s 16714 64872 16774 65072 0 FreeSans 368 90 0 0 uio_oe[0]
+flabel metal4 s 16714 64872 16774 65072 0 FreeSans 448 90 0 0 uio_oe[0]
 port 27 nsew signal output
-flabel metal4 s 15258 64872 15318 65072 0 FreeSans 368 90 0 0 uio_oe[1]
+flabel metal4 s 15258 64872 15318 65072 0 FreeSans 448 90 0 0 uio_oe[1]
 port 28 nsew signal output
-flabel metal4 s 13802 64872 13862 65072 0 FreeSans 368 90 0 0 uio_oe[2]
+flabel metal4 s 13802 64872 13862 65072 0 FreeSans 448 90 0 0 uio_oe[2]
 port 29 nsew signal output
-flabel metal4 s 12346 64872 12406 65072 0 FreeSans 368 90 0 0 uio_oe[3]
+flabel metal4 s 12346 64872 12406 65072 0 FreeSans 448 90 0 0 uio_oe[3]
 port 30 nsew signal output
-flabel metal4 s 10890 64872 10950 65072 0 FreeSans 368 90 0 0 uio_oe[4]
+flabel metal4 s 10890 64872 10950 65072 0 FreeSans 448 90 0 0 uio_oe[4]
 port 31 nsew signal output
-flabel metal4 s 9434 64872 9494 65072 0 FreeSans 368 90 0 0 uio_oe[5]
+flabel metal4 s 9434 64872 9494 65072 0 FreeSans 448 90 0 0 uio_oe[5]
 port 32 nsew signal output
-flabel metal4 s 7978 64872 8038 65072 0 FreeSans 368 90 0 0 uio_oe[6]
+flabel metal4 s 7978 64872 8038 65072 0 FreeSans 448 90 0 0 uio_oe[6]
 port 33 nsew signal output
-flabel metal4 s 6522 64872 6582 65072 0 FreeSans 368 90 0 0 uio_oe[7]
+flabel metal4 s 6522 64872 6582 65072 0 FreeSans 448 90 0 0 uio_oe[7]
 port 34 nsew signal output
-flabel metal4 s 28362 64872 28422 65072 0 FreeSans 368 90 0 0 uio_out[0]
+flabel metal4 s 28362 64872 28422 65072 0 FreeSans 448 90 0 0 uio_out[0]
 port 35 nsew signal output
-flabel metal4 s 26906 64872 26966 65072 0 FreeSans 368 90 0 0 uio_out[1]
+flabel metal4 s 26906 64872 26966 65072 0 FreeSans 448 90 0 0 uio_out[1]
 port 36 nsew signal output
-flabel metal4 s 25450 64872 25510 65072 0 FreeSans 368 90 0 0 uio_out[2]
+flabel metal4 s 25450 64872 25510 65072 0 FreeSans 448 90 0 0 uio_out[2]
 port 37 nsew signal output
-flabel metal4 s 23994 64872 24054 65072 0 FreeSans 368 90 0 0 uio_out[3]
+flabel metal4 s 23994 64872 24054 65072 0 FreeSans 448 90 0 0 uio_out[3]
 port 38 nsew signal output
-flabel metal4 s 22538 64872 22598 65072 0 FreeSans 368 90 0 0 uio_out[4]
+flabel metal4 s 22538 64872 22598 65072 0 FreeSans 448 90 0 0 uio_out[4]
 port 39 nsew signal output
-flabel metal4 s 21082 64872 21142 65072 0 FreeSans 368 90 0 0 uio_out[5]
+flabel metal4 s 21082 64872 21142 65072 0 FreeSans 448 90 0 0 uio_out[5]
 port 40 nsew signal output
-flabel metal4 s 19626 64872 19686 65072 0 FreeSans 368 90 0 0 uio_out[6]
+flabel metal4 s 19626 64872 19686 65072 0 FreeSans 448 90 0 0 uio_out[6]
 port 41 nsew signal output
-flabel metal4 s 18170 64872 18230 65072 0 FreeSans 368 90 0 0 uio_out[7]
+flabel metal4 s 18170 64872 18230 65072 0 FreeSans 448 90 0 0 uio_out[7]
 port 42 nsew signal output
-flabel metal4 s 40010 64872 40070 65072 0 FreeSans 368 90 0 0 uo_out[0]
+flabel metal4 s 40010 64872 40070 65072 0 FreeSans 448 90 0 0 uo_out[0]
 port 43 nsew signal output
-flabel metal4 s 38554 64872 38614 65072 0 FreeSans 368 90 0 0 uo_out[1]
+flabel metal4 s 38554 64872 38614 65072 0 FreeSans 448 90 0 0 uo_out[1]
 port 44 nsew signal output
-flabel metal4 s 37098 64872 37158 65072 0 FreeSans 368 90 0 0 uo_out[2]
+flabel metal4 s 37098 64872 37158 65072 0 FreeSans 448 90 0 0 uo_out[2]
 port 45 nsew signal output
-flabel metal4 s 35642 64872 35702 65072 0 FreeSans 368 90 0 0 uo_out[3]
+flabel metal4 s 35642 64872 35702 65072 0 FreeSans 448 90 0 0 uo_out[3]
 port 46 nsew signal output
-flabel metal4 s 34186 64872 34246 65072 0 FreeSans 368 90 0 0 uo_out[4]
+flabel metal4 s 34186 64872 34246 65072 0 FreeSans 448 90 0 0 uo_out[4]
 port 47 nsew signal output
-flabel metal4 s 32730 64872 32790 65072 0 FreeSans 368 90 0 0 uo_out[5]
+flabel metal4 s 32730 64872 32790 65072 0 FreeSans 448 90 0 0 uo_out[5]
 port 48 nsew signal output
-flabel metal4 s 31274 64872 31334 65072 0 FreeSans 368 90 0 0 uo_out[6]
+flabel metal4 s 31274 64872 31334 65072 0 FreeSans 448 90 0 0 uo_out[6]
 port 49 nsew signal output
-flabel metal4 s 29818 64872 29878 65072 0 FreeSans 368 90 0 0 uo_out[7]
+flabel metal4 s 29818 64872 29878 65072 0 FreeSans 448 90 0 0 uo_out[7]
 port 50 nsew signal output
 flabel metal4 200 1000 600 64072 1 FreeSans 400 0 0 0 VDPWR
 port 51 nsew power bidirectional
@@ -384,10 +792,10 @@ flabel comment s 400 42438 8000 45338 0 FreeSans 400 0 0 0 TT_METAL5_vapwr
 flabel comment s 400 52662 8000 55562 0 FreeSans 400 0 0 0 TT_METAL5_vdpwr
 flabel comment s 400 55782 8000 58682 0 FreeSans 400 0 0 0 TT_METAL5_vgnd
 flabel comment s 400 58902 8000 61802 0 FreeSans 400 0 0 0 TT_METAL5_vapwr
-flabel comment s 53200 12400 68920 53600 0 FreeSans 400 0 0 0 FREE_AREA
+flabel comment s 59730 12400 68920 53600 0 FreeSans 400 0 0 0 FREE_AREA
 flabel comment s 36000 800 40000 3200 0 FreeSans 400 0 0 0 C_DIVIDERS_RESERVED
-flabel comment s 43400 6000 47000 62400 0 FreeSans 400 0 0 0 TRUNK_M3
-flabel comment s 47400 22000 52680 54200 0 FreeSans 400 0 0 0 EVENT_LANES_M3
+flabel comment s 49930 6000 53530 62400 0 FreeSans 400 0 0 0 TRUNK_M3
+flabel comment s 53930 22000 59210 54200 0 FreeSans 400 0 0 0 EVENT_LANES_M3
 << properties >>
 string FIXED_BBOX 0 0 69328 65072
 << end >>

@@ -1,0 +1,15 @@
+Checks of the routed pixel osel8_b3 (B_osel8_b3 + W_B_osel8_b3)
+   ok    router: 15 nets wired, failed: none
+   ok    the wiring belongs to the present placement of the pixel
+1. Magic DRC, style drc(full)
+   ok    hierarchical: 0 errors
+   ok    flattened: 0 errors
+2. connections: every pin on the right net (Magic extraction of the flattened pixel)
+   ok    50 of 50 probes found on a node
+   ok    opens: 0 of 15 nets are in more than one piece
+   ok    shorts: 0
+3. transistors: netgen, extracted layout against the schematic
+   ok    transistor fingers: layout 16, schematic 16
+   ok    netgen: circuits match
+
+RESULT pixel osel8_b3: all checks pass

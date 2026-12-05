@@ -1,0 +1,21 @@
+Checks of the routed pixel obuf (B_obuf + W_B_obuf)
+   ok    router: 8 nets wired, failed: none
+   ok    the wiring belongs to the present placement of the pixel
+1. Magic DRC, style drc(full)
+   ok    hierarchical: 0 errors
+   ok    flattened: 0 errors
+2. connections: every pin on the right net (Magic extraction of the flattened pixel)
+   ok    22 of 22 probes found on a node
+   ok    opens: 0 of 8 nets are in more than one piece
+   ok    shorts: 0
+3. transistors: netgen, extracted layout against the schematic
+   ok    transistor fingers: layout 8, schematic 8
+   FAIL  netgen: circuits match but with property errors
+            ---------------------------------------------------------------------------------------
+            Cell pin lists for flat_x and B_obuf_ref altered to match.
+            Device classes flat_x and B_obuf_ref are equivalent.
+            Final result: Top level cell failed pin matching.
+            The following cells had property errors:
+             flat_x
+
+RESULT pixel obuf: 1 check(s) FAILED

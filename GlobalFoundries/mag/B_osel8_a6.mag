@@ -1,0 +1,100 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1774198702
+<< psubdiffcont >>
+rect 14 14 4070 102
+rect 14 798 4070 886
+rect 14 102 102 798
+rect 3982 102 4070 798
+<< psubdiff >>
+rect 0 0 4084 116
+rect 0 784 4084 900
+rect 0 102 116 798
+rect 3968 102 4084 798
+<< metal1 >>
+rect 2 2 4082 114
+rect 2 786 4082 898
+rect 2 102 114 798
+rect 3970 102 4082 798
+rect 108 1288 4188 1400
+rect 108 2272 4188 2384
+rect 108 1388 220 2284
+rect 4076 1388 4188 2284
+<< nsubdiffcont >>
+rect 120 1300 4176 1388
+rect 120 2284 4176 2372
+rect 120 1388 208 2284
+rect 4088 1388 4176 2284
+<< nsubdiff >>
+rect 106 1286 4190 1402
+rect 106 2270 4190 2386
+rect 106 1388 222 2284
+rect 4074 1388 4190 2284
+<< nwell >>
+rect 0 1180 4296 2492
+use D_n_1_0p28_m1_g0  xa6_0_Mn
+timestamp 1795560551
+transform 1 0 362 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb6_0_Mn
+timestamp 1795560551
+transform 1 0 842 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa6_1_Mn
+timestamp 1795560551
+transform 1 0 1322 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb6_1_Mn
+timestamp 1795560551
+transform 1 0 1802 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa6_2_Mn
+timestamp 1795560551
+transform 1 0 2282 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb6_2_Mn
+timestamp 1795560551
+transform 1 0 2762 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xa6_3_Mn
+timestamp 1795560551
+transform 1 0 3242 0 1 450
+box -140 -228 140 228
+use D_n_1_0p28_m1_g0  xb6_3_Mn
+timestamp 1795560551
+transform 1 0 3722 0 1 450
+box -140 -228 140 228
+use D_p_2_0p28_m1_g0  xa6_0_Mp
+timestamp 1795560551
+transform 1 0 468 0 1 1836
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb6_0_Mp
+timestamp 1795560551
+transform 1 0 948 0 1 1836
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa6_1_Mp
+timestamp 1795560551
+transform 1 0 1428 0 1 1836
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb6_1_Mp
+timestamp 1795560551
+transform 1 0 1908 0 1 1836
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa6_2_Mp
+timestamp 1795560551
+transform 1 0 2388 0 1 1836
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb6_2_Mp
+timestamp 1795560551
+transform 1 0 2868 0 1 1836
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xa6_3_Mp
+timestamp 1795560551
+transform 1 0 3348 0 1 1836
+box -202 -390 202 390
+use D_p_2_0p28_m1_g0  xb6_3_Mp
+timestamp 1795560551
+transform 1 0 3828 0 1 1836
+box -202 -390 202 390
+<< end >>

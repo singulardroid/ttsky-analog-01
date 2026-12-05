@@ -1,0 +1,15 @@
+Checks of the routed pixel emu_mirror (B_emu_mirror + W_B_emu_mirror)
+   ok    router: 5 nets wired, failed: none
+   ok    the wiring belongs to the present placement of the pixel
+1. Magic DRC, style drc(full)
+   ok    hierarchical: 0 errors
+   ok    flattened: 0 errors
+2. connections: every pin on the right net (Magic extraction of the flattened pixel)
+   ok    71 of 71 probes found on a node
+   ok    opens: 0 of 5 nets are in more than one piece
+   ok    shorts: 0
+3. transistors: netgen, extracted layout against the schematic
+   ok    transistor fingers: layout 32, schematic 32
+   ok    netgen: circuits match
+
+RESULT pixel emu_mirror: all checks pass
