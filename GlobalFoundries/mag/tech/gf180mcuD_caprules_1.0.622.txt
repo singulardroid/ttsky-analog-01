@@ -1,0 +1,291 @@
+# GF180MCU-D Magic capacitance rules, open_pdks 1.0.622 (commit 90e033b, after bb8c82e 2026-11-03 recalculation)
+# In file order; applied by swfix_tech.py. Sidewall values are as shipped (for Magic >= 8.3.693).
+ sidehalo 8
+ fringeshieldhalo 8
+defaultareacap     nwell well 120
+ defaultsidewall    *poly active  11.156 -0.082
+ defaultareacap     *poly active  110.670
+ defaultperimeter   *poly active  50.695
+ defaultoverlap     *poly active nwell,obswell,pwell well  110.670
+ defaultsideoverlap *poly active nwell,obswell,pwell well  50.695
+ defaultsidewall    allm1 metal1  33.896 0.034
+ defaultareacap     allm1 metal1  29.304
+ defaultperimeter   allm1 metal1  40.002
+ defaultoverlap     allm1 metal1 nwell well 29.304
+ defaultsideoverlap allm1 metal1 nwell well 40.002
+ defaultoverlap     allm1 metal1 alllvactivenonfet active 39.502
+ defaultsideoverlap allm1 metal1 alllvactivenonfet active 43.384
+ defaultoverlap     allm1 metal1 allmvactivenonfet active 39.187
+ defaultsideoverlap allm1 metal1 allmvactivenonfet active 43.289
+ defaultoverlap     allm1 metal1 allpolynonres active 51.434
+ defaultsideoverlap allm1 metal1 allpolynonres active 46.685
+ defaultsideoverlap *poly active allm1 metal1 17.958
+ defaultsidewall    allm2 metal2  45.790 0.116
+ defaultareacap     allm2 metal2  15.016
+ defaultperimeter   allm2 metal2  33.938
+ defaultoverlap     allm2 metal2 nwell well 15.016
+ defaultsideoverlap allm2 metal2 nwell well 33.938
+ defaultoverlap     allm2 metal2 alllvactivenonfet active 17.305
+ defaultsideoverlap allm2 metal2 alllvactivenonfet active 35.189
+ defaultoverlap     allm2 metal2 allmvactivenonfet active 17.244
+ defaultsideoverlap allm2 metal2 allmvactivenonfet active 35.157
+ defaultoverlap     allm2 metal2 allpolynonres active 19.263
+ defaultsideoverlap allm2 metal2 allpolynonres active 36.179
+ defaultsideoverlap *poly active allm2 metal2 8.801
+ defaultoverlap     allm2 metal2 allm1 metal1 59.027
+ defaultsideoverlap allm2 metal2 allm1 metal1 49.021
+ defaultsideoverlap allm1 metal1 allm2 metal2 32.918
+ defaultsidewall    allm3 metal3  54.507 0.188
+ defaultareacap     allm3 metal3  10.094
+ defaultperimeter   allm3 metal3  30.707
+ defaultoverlap     allm3 metal3 nwell well 10.094
+ defaultsideoverlap allm3 metal3 nwell well 30.707
+ defaultoverlap     allm3 metal3 alllvactivenonfet active 11.079
+ defaultsideoverlap allm3 metal3 alllvactivenonfet active 31.415
+ defaultoverlap     allm3 metal3 allmvactivenonfet active 11.054
+ defaultsideoverlap allm3 metal3 allmvactivenonfet active 31.398
+ defaultoverlap     allm3 metal3 allpolynonres active 11.850
+ defaultsideoverlap allm3 metal3 allpolynonres active 31.943
+ defaultsideoverlap *poly active allm3 metal3 5.897
+ defaultoverlap     allm3 metal3 allm1 metal1 20.238
+ defaultsideoverlap allm3 metal3 allm1 metal1 36.619
+ defaultsideoverlap allm1 metal1 allm3 metal3 18.424
+ defaultoverlap     allm3 metal3 allm2 metal2 59.027
+ defaultsideoverlap allm3 metal3 allm2 metal2 49.006
+ defaultsideoverlap allm2 metal2 allm3 metal3 37.604
+ defaultsidewall    allm4 metal4  61.684 0.250
+ defaultareacap     allm4 metal4  7.602
+ defaultperimeter   allm4 metal4  28.614
+ defaultoverlap     allm4 metal4 nwell well 7.602
+ defaultsideoverlap allm4 metal4 nwell well 28.614
+ defaultoverlap     allm4 metal4 alllvactivenonfet active 8.148
+ defaultsideoverlap allm4 metal4 alllvactivenonfet active 29.090
+ defaultoverlap     allm4 metal4 allmvactivenonfet active 8.135
+ defaultsideoverlap allm4 metal4 allmvactivenonfet active 29.079
+ defaultoverlap     allm4 metal4 allpolynonres active 8.557
+ defaultsideoverlap allm4 metal4 allpolynonres active 29.435
+ defaultsideoverlap *poly active allm4 metal4 4.443
+ defaultoverlap     allm4 metal4 allm1 metal1 12.212
+ defaultsideoverlap allm4 metal4 allm1 metal1 32.121
+ defaultsideoverlap allm1 metal1 allm4 metal4 13.241
+ defaultoverlap     allm4 metal4 allm2 metal2 20.238
+ defaultsideoverlap allm4 metal4 allm2 metal2 36.571
+ defaultsideoverlap allm2 metal2 allm4 metal4 22.562
+ defaultoverlap     allm4 metal4 allm3 metal3 59.027
+ defaultsideoverlap allm4 metal4 allm3 metal3 48.976
+ defaultsideoverlap allm3 metal3 allm4 metal4 40.114
+ defaultsidewall    allm5 metal5       99.669 0.250
+ defaultareacap     allm5 metal5  5.798
+ defaultperimeter   allm5 metal5  30.791
+ defaultoverlap     allm5 metal5 nwell well 5.798
+ defaultsideoverlap allm5 metal5 nwell well 30.791
+ defaultoverlap     allm5 metal5 alllvactivenonfet active 6.110
+ defaultsideoverlap allm5 metal5 alllvactivenonfet active 31.213
+ defaultoverlap     allm5 metal5 allmvactivenonfet active 6.102
+ defaultsideoverlap allm5 metal5 allmvactivenonfet active 31.203
+ defaultoverlap     allm5 metal5 allpolynonres active 6.337
+ defaultsideoverlap allm5 metal5 allpolynonres active 31.513
+ defaultsideoverlap *poly active allm5 metal5 3.393
+ defaultoverlap     allm5 metal5 allm1 metal1 8.142
+ defaultsideoverlap allm5 metal5 allm1 metal1 33.682
+ defaultsideoverlap allm1 metal1 allm5 metal5 9.878
+ defaultoverlap     allm5 metal5 allm2 metal2 11.067
+ defaultsideoverlap allm5 metal5 allm2 metal2 36.632
+ defaultsideoverlap allm2 metal2 allm5 metal5 15.854
+ defaultoverlap     allm5 metal5 allm3 metal3 17.276
+ defaultsideoverlap allm5 metal5 allm3 metal3 41.531
+ defaultsideoverlap allm3 metal3 allm5 metal5 23.133
+ defaultoverlap     allm5 metal5 allm4 metal4 39.351
+ defaultsideoverlap allm5 metal5 allm4 metal4 52.667
+ defaultsideoverlap allm4 metal4 allm5 metal5 35.678
+defaultareacap     nwell well 120
+ defaultsidewall    *poly active  10.455 -0.090
+ defaultareacap     *poly active  130.210
+ defaultperimeter   *poly active  53.506
+ defaultoverlap     *poly active nwell,obswell,pwell well  130.210
+ defaultsideoverlap *poly active nwell,obswell,pwell well  53.506
+ defaultsidewall    allm1 metal1  34.059 0.021
+ defaultareacap     allm1 metal1  33.126
+ defaultperimeter   allm1 metal1  42.144
+ defaultoverlap     allm1 metal1 nwell well 33.126
+ defaultsideoverlap allm1 metal1 nwell well 42.144
+ defaultoverlap     allm1 metal1 alllvactivenonfet active 43.987
+ defaultsideoverlap allm1 metal1 alllvactivenonfet active 45.576
+ defaultoverlap     allm1 metal1 allmvactivenonfet active 43.597
+ defaultsideoverlap allm1 metal1 allmvactivenonfet active 45.461
+ defaultoverlap     allm1 metal1 allpolynonres active 60.319
+ defaultsideoverlap allm1 metal1 allpolynonres active 49.798
+ defaultsideoverlap *poly active allm1 metal1 19.221
+ defaultsidewall    allm2 metal2  45.828 0.096
+ defaultareacap     allm2 metal2  16.471
+ defaultperimeter   allm2 metal2  35.327
+ defaultoverlap     allm2 metal2 nwell well 16.471
+ defaultsideoverlap allm2 metal2 nwell well 35.327
+ defaultoverlap     allm2 metal2 alllvactivenonfet active 18.777
+ defaultsideoverlap allm2 metal2 alllvactivenonfet active 36.551
+ defaultoverlap     allm2 metal2 allmvactivenonfet active 18.706
+ defaultsideoverlap allm2 metal2 allmvactivenonfet active 36.515
+ defaultoverlap     allm2 metal2 allpolynonres active 21.231
+ defaultsideoverlap allm2 metal2 allpolynonres active 37.755
+ defaultsideoverlap *poly active allm2 metal2 9.086
+ defaultoverlap     allm2 metal2 allm1 metal1 73.630
+ defaultsideoverlap allm2 metal2 allm1 metal1 53.167
+ defaultsideoverlap allm1 metal1 allm2 metal2 36.404
+ defaultsidewall    allm3 metal3  54.477 0.163
+ defaultareacap     allm3 metal3  10.961
+ defaultperimeter   allm3 metal3  31.819
+ defaultoverlap     allm3 metal3 nwell well 10.961
+ defaultsideoverlap allm3 metal3 nwell well 31.819
+ defaultoverlap     allm3 metal3 alllvactivenonfet active 11.936
+ defaultsideoverlap allm3 metal3 alllvactivenonfet active 32.504
+ defaultoverlap     allm3 metal3 allmvactivenonfet active 11.907
+ defaultsideoverlap allm3 metal3 allmvactivenonfet active 32.485
+ defaultoverlap     allm3 metal3 allpolynonres active 12.883
+ defaultsideoverlap allm3 metal3 allpolynonres active 33.136
+ defaultsideoverlap *poly active allm3 metal3 6.028
+ defaultoverlap     allm3 metal3 allm1 metal1 22.673
+ defaultsideoverlap allm3 metal3 allm1 metal1 38.397
+ defaultsideoverlap allm1 metal1 allm3 metal3 19.554
+ defaultoverlap     allm3 metal3 allm2 metal2 73.630
+ defaultsideoverlap allm3 metal3 allm2 metal2 53.157
+ defaultsideoverlap allm2 metal2 allm3 metal3 41.317
+ defaultsidewall    allm4 metal4  61.563 0.220
+ defaultareacap     allm4 metal4  8.213
+ defaultperimeter   allm4 metal4  29.587
+ defaultoverlap     allm4 metal4 nwell well 8.213
+ defaultsideoverlap allm4 metal4 nwell well 29.587
+ defaultoverlap     allm4 metal4 alllvactivenonfet active 8.749
+ defaultsideoverlap allm4 metal4 alllvactivenonfet active 30.045
+ defaultoverlap     allm4 metal4 allmvactivenonfet active 8.733
+ defaultsideoverlap allm4 metal4 allmvactivenonfet active 30.032
+ defaultoverlap     allm4 metal4 allpolynonres active 9.247
+ defaultsideoverlap allm4 metal4 allpolynonres active 30.454
+ defaultsideoverlap *poly active allm4 metal4 4.520
+ defaultoverlap     allm4 metal4 allm1 metal1 13.400
+ defaultsideoverlap allm4 metal4 allm1 metal1 33.421
+ defaultsideoverlap allm1 metal1 allm4 metal4 13.914
+ defaultoverlap     allm4 metal4 allm2 metal2 22.673
+ defaultsideoverlap allm4 metal4 allm2 metal2 38.361
+ defaultsideoverlap allm2 metal2 allm4 metal4 23.857
+ defaultoverlap     allm4 metal4 allm3 metal3 73.630
+ defaultsideoverlap allm4 metal4 allm3 metal3 53.137
+ defaultsideoverlap allm3 metal3 allm4 metal4 43.947
+ defaultsidewall    allm5 metal5  104.126 0.213
+ defaultareacap     allm5 metal5  6.240
+ defaultperimeter   allm5 metal5  32.324
+ defaultoverlap     allm5 metal5 nwell well 6.240
+ defaultsideoverlap allm5 metal5 nwell well 32.324
+ defaultoverlap     allm5 metal5 alllvactivenonfet active 6.545
+ defaultsideoverlap allm5 metal5 alllvactivenonfet active 32.737
+ defaultoverlap     allm5 metal5 allmvactivenonfet active 6.536
+ defaultsideoverlap allm5 metal5 allmvactivenonfet active 32.725
+ defaultoverlap     allm5 metal5 allpolynonres active 6.820
+ defaultsideoverlap allm5 metal5 allpolynonres active 33.100
+ defaultsideoverlap *poly active allm5 metal5 3.439
+ defaultoverlap     allm5 metal5 allm1 metal1 8.841
+ defaultsideoverlap allm5 metal5 allm1 metal1 35.526
+ defaultsideoverlap allm1 metal1 allm5 metal5 10.324
+ defaultoverlap     allm5 metal5 allm2 metal2 12.108
+ defaultsideoverlap allm5 metal5 allm2 metal2 38.793
+ defaultsideoverlap allm2 metal2 allm5 metal5 16.584
+ defaultoverlap     allm5 metal5 allm3 metal3 19.206
+ defaultsideoverlap allm5 metal5 allm3 metal3 44.284
+ defaultsideoverlap allm3 metal3 allm5 metal5 24.338
+ defaultoverlap     allm5 metal5 allm4 metal4 46.417
+ defaultsideoverlap allm5 metal5 allm4 metal4 57.180
+ defaultsideoverlap allm4 metal4 allm5 metal5 38.327
+defaultareacap     nwell well 120
+ defaultsidewall    *poly active  11.799 -0.074
+ defaultareacap     *poly active  96.239
+ defaultperimeter   *poly active  48.373
+ defaultoverlap     *poly active nwell,obswell,pwell well  96.239
+ defaultsideoverlap *poly active nwell,obswell,pwell well  48.373
+ defaultsidewall    allm1 metal1  33.603 0.047
+ defaultareacap     allm1 metal1  26.273
+ defaultperimeter   allm1 metal1  38.089
+ defaultoverlap     allm1 metal1 nwell well 26.273
+ defaultsideoverlap allm1 metal1 nwell well 38.089
+ defaultoverlap     allm1 metal1 alllvactivenonfet active 35.846
+ defaultsideoverlap allm1 metal1 alllvactivenonfet active 41.384
+ defaultoverlap     allm1 metal1 allmvactivenonfet active 35.587
+ defaultsideoverlap allm1 metal1 allmvactivenonfet active 41.302
+ defaultoverlap     allm1 metal1 allpolynonres active 44.830
+ defaultsideoverlap allm1 metal1 allpolynonres active 43.999
+ defaultsideoverlap *poly active allm1 metal1 16.943
+ defaultsidewall    allm2 metal2  45.641 0.137
+ defaultareacap     allm2 metal2  13.797
+ defaultperimeter   allm2 metal2  32.657
+ defaultoverlap     allm2 metal2 nwell well 13.797
+ defaultoverlap     allm2 metal2 alllvactivenonfet active 16.047
+ defaultsideoverlap allm2 metal2 alllvactivenonfet active 33.914
+ defaultoverlap     allm2 metal2 allmvactivenonfet active 15.995
+ defaultsideoverlap allm2 metal2 allmvactivenonfet active 33.886
+ defaultoverlap     allm2 metal2 allpolynonres active 17.629
+ defaultsideoverlap allm2 metal2 allpolynonres active 34.732
+ defaultsideoverlap *poly active allm2 metal2 8.547
+ defaultoverlap     allm2 metal2 allm1 metal1 49.257
+ defaultsideoverlap allm2 metal2 allm1 metal1 45.664
+ defaultsideoverlap allm1 metal1 allm2 metal2 30.171
+ defaultsidewall    allm3 metal3  54.440 0.215
+ defaultareacap     allm3 metal3  9.354
+ defaultperimeter   allm3 metal3  29.662
+ defaultoverlap     allm3 metal3 nwell well 9.354
+ defaultsideoverlap allm3 metal3 nwell well 29.662
+ defaultoverlap     allm3 metal3 alllvactivenonfet active 10.337
+ defaultsideoverlap allm3 metal3 alllvactivenonfet active 30.382
+ defaultoverlap     allm3 metal3 allmvactivenonfet active 10.316
+ defaultsideoverlap allm3 metal3 allmvactivenonfet active 30.366
+ defaultoverlap     allm3 metal3 allpolynonres active 10.971
+ defaultsideoverlap allm3 metal3 allpolynonres active 30.823
+ defaultsideoverlap *poly active allm3 metal3 5.776
+ defaultoverlap     allm3 metal3 allm1 metal1 18.275
+ defaultsideoverlap allm3 metal3 allm1 metal1 35.016
+ defaultsideoverlap allm1 metal1 allm3 metal3 17.429
+ defaultoverlap     allm3 metal3 allm2 metal2 49.257
+ defaultsideoverlap allm3 metal3 allm2 metal2 45.644
+ defaultsideoverlap allm2 metal2 allm3 metal3 34.658
+ defaultsidewall    allm4 metal4  61.705 0.282
+ defaultareacap     allm4 metal4  7.076
+ defaultperimeter   allm4 metal4  27.689
+ defaultoverlap     allm4 metal4 nwell well 7.076
+ defaultsideoverlap allm4 metal4 nwell well 27.689
+ defaultoverlap     allm4 metal4 alllvactivenonfet active 7.625
+ defaultsideoverlap allm4 metal4 alllvactivenonfet active 28.177
+ defaultoverlap     allm4 metal4 allmvactivenonfet active 7.613
+ defaultsideoverlap allm4 metal4 allmvactivenonfet active 28.166
+ defaultoverlap     allm4 metal4 allpolynonres active 7.964
+ defaultsideoverlap allm4 metal4 allpolynonres active 28.467
+ defaultsideoverlap *poly active allm4 metal4 4.370
+ defaultoverlap     allm4 metal4 allm1 metal1 11.218
+ defaultsideoverlap allm4 metal4 allm1 metal1 30.915
+ defaultsideoverlap allm1 metal1 allm4 metal4 12.630
+ defaultoverlap     allm4 metal4 allm2 metal2 18.275
+ defaultsideoverlap allm4 metal4 allm2 metal2 34.956
+ defaultsideoverlap allm2 metal2 allm4 metal4 21.420
+ defaultoverlap     allm4 metal4 allm3 metal3 49.257
+ defaultsideoverlap allm4 metal4 allm3 metal3 45.614
+ defaultsideoverlap allm3 metal3 allm4 metal4 37.061
+ defaultsidewall    allm5 metal5  99.225 0.274
+ defaultareacap     allm5 metal5  5.414
+ defaultperimeter   allm5 metal5  29.818
+ defaultoverlap     allm5 metal5 nwell well 5.414
+ defaultsideoverlap allm5 metal5 nwell well 29.818
+ defaultoverlap     allm5 metal5 alllvactivenonfet active 5.729
+ defaultsideoverlap allm5 metal5 alllvactivenonfet active 30.253
+ defaultoverlap     allm5 metal5 allmvactivenonfet active 5.722
+ defaultsideoverlap allm5 metal5 allmvactivenonfet active 30.245
+ defaultoverlap     allm5 metal5 allpolynonres active 5.918
+ defaultsideoverlap allm5 metal5 allpolynonres active 30.508
+ defaultsideoverlap *poly active allm5 metal5 3.347
+ defaultoverlap     allm5 metal5 allm1 metal1 7.545
+ defaultsideoverlap allm5 metal5 allm1 metal1 32.514
+ defaultsideoverlap allm1 metal1 allm5 metal5 9.467
+ defaultoverlap     allm5 metal5 allm2 metal2 10.192
+ defaultsideoverlap allm5 metal5 allm2 metal2 35.267
+ defaultsideoverlap allm2 metal2 allm5 metal5 15.189
+ defaultoverlap     allm5 metal5 allm3 metal3 15.699
+ defaultsideoverlap allm5 metal5 allm3 metal3 39.792
+ defaultsideoverlap allm3 metal3 allm5 metal5 22.057
+ defaultoverlap     allm5 metal5 allm4 metal4 34.152
+ defaultsideoverlap allm5 metal5 allm4 metal4 49.778
+ defaultsideoverlap allm4 metal4 allm5 metal5 33.450
