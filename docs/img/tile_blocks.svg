@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="920" height="520" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker>
+  </defs>
+  <g fill="none" stroke="#333" stroke-width="1.5">
+    <rect x="250" y="60" width="150" height="170" fill="#fdecea"/>
+    <rect x="410" y="60" width="150" height="170" fill="#eaf6ec"/>
+    <rect x="570" y="60" width="150" height="170" fill="#e9f1fb"/>
+    <rect x="250" y="290" width="470" height="60" fill="#f4f4f4"/>
+    <rect x="250" y="400" width="220" height="60" fill="#f4f4f4"/>
+    <rect x="500" y="400" width="220" height="60" fill="#f4f4f4"/>
+    <rect x="30" y="60" width="160" height="60" fill="#fff7e0"/>
+    <rect x="30" y="150" width="160" height="60" fill="#fff7e0"/>
+    <path d="M190 90H250" marker-end="url(#a)"/>
+    <path d="M190 180H250" marker-end="url(#a)"/>
+    <path d="M325 230V290" marker-end="url(#a)"/>
+    <path d="M485 230V290" marker-end="url(#a)"/>
+    <path d="M645 230V290" marker-end="url(#a)"/>
+    <path d="M740 320H800" marker-end="url(#a)"/>
+    <path d="M720 320H740"/>
+    <path d="M230 110V430H250" marker-end="url(#a)" stroke-dasharray="5 4"/>
+    <path d="M230 110H250" stroke-dasharray="5 4"/>
+    <path d="M470 430H500" marker-end="url(#a)"/>
+    <path d="M720 430H800" marker-end="url(#a)"/>
+    <path d="M30 320H250" marker-end="url(#a)"/>
+    <path d="M30 445H250" marker-end="url(#a)"/>
+  </g>
+  <g fill="#111">
+    <text x="325" y="88" text-anchor="middle" font-weight="bold">Array A, 3 x 3</text>
+    <text x="325" y="110" text-anchor="middle">DAVIS pixel</text>
+    <text x="325" y="132" text-anchor="middle" font-size="12">events + frame (APS)</text>
+    <text x="325" y="200" text-anchor="middle" font-size="12">A0 .. A8</text>
+    <text x="485" y="88" text-anchor="middle" font-weight="bold">Array B, 3 x 3</text>
+    <text x="485" y="110" text-anchor="middle">DVS pixel</text>
+    <text x="485" y="132" text-anchor="middle" font-size="12">events only</text>
+    <text x="485" y="200" text-anchor="middle" font-size="12">B0 .. B8</text>
+    <text x="645" y="88" text-anchor="middle" font-weight="bold">Array C, 3 x 3</text>
+    <text x="645" y="110" text-anchor="middle">high-sensitivity</text>
+    <text x="645" y="132" text-anchor="middle" font-size="12">auto-zero, gain 50</text>
+    <text x="645" y="200" text-anchor="middle" font-size="12">C0 .. C8</text>
+    <text x="110" y="85" text-anchor="middle" font-weight="bold">Photocurrent</text>
+    <text x="110" y="105" text-anchor="middle">emulator</text>
+    <text x="110" y="175" text-anchor="middle" font-weight="bold">Bias</text>
+    <text x="110" y="195" text-anchor="middle">generator</text>
+    <text x="110" y="50" text-anchor="middle" font-size="12">ua[0] IPH, EMU_EN, STEP</text>
+    <text x="110" y="228" text-anchor="middle" font-size="12">ua[2] IBIAS</text>
+    <text x="485" y="316" text-anchor="middle" font-weight="bold">Output selector, 7 groups of 8 lines</text>
+    <text x="485" y="338" text-anchor="middle" font-size="12">54 ON / OFF lines in, 8 out</text>
+    <text x="810" y="315" font-size="12">uo[7:0]</text>
+    <text x="810" y="333" font-size="12">ON / OFF x 4</text>
+    <text x="34" y="312" font-size="12">G2 G1 G0 (uio[5:3])</text>
+    <text x="360" y="426" text-anchor="middle" font-weight="bold">Monitor mux, 32 to 1</text>
+    <text x="360" y="447" text-anchor="middle" font-size="12">nodes of A0 A1 B0 B1 C0 C1</text>
+    <text x="610" y="426" text-anchor="middle" font-weight="bold">Output buffer</text>
+    <text x="610" y="447" text-anchor="middle" font-size="12">unity gain</text>
+    <text x="810" y="425" font-size="12">ua[1]</text>
+    <text x="810" y="443" font-size="12">AMON</text>
+    <text x="34" y="437" font-size="12">S4 .. S0 (uio[2:0], ui[7:6])</text>
+    <text x="485" y="500" text-anchor="middle" font-size="12">Global lines to all pixels: RST, VON, VOFF, VPR.  Arrays A and C also: RST_B, TX_B, SEL.  Array C also: AZ, EVEN.</text>
+    <text x="222" y="270" font-size="12" text-anchor="middle" transform="rotate(-90 222 270)">internal nodes</text>
+  </g>
+</svg>

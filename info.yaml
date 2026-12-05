@@ -47,12 +47,12 @@ pinout:
   # Bidirectional pins
   uio[0]: "S2"
   uio[1]: "S3"
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  uio[2]: "S4"
+  uio[3]: "G0"
+  uio[4]: "G1"
+  uio[5]: "G2"
+  uio[6]: "AZ"
+  uio[7]: "EVEN"
 
   # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
   ua[0]: "IPH"
