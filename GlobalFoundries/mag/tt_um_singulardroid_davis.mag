@@ -677,6 +677,10 @@ use W_B_tielo  wxt_uio_oe7
 timestamp 1728110011
 transform 1 0 6186 0 1 63660
 box 0 80 732 998
+use ART_vorctis  xart
+timestamp 1796600000
+transform 1 0 0 0 1 0
+box 53820 12870 68834 15925
 << labels >>
 flabel metal4 s 66218 64872 66278 65072 0 FreeSans 448 90 0 0 clk
 port 0 nsew signal input
