@@ -1,7 +1,7 @@
 magic
 tech gf180mcuD
 magscale 1 10
-timestamp 1781217588
+timestamp 1769529272
 << metal4 >>
 rect 6522 64872 6582 65072
 rect 7978 64872 8038 65072
@@ -190,7 +190,7 @@ timestamp 1736960190
 transform 1 0 5800 0 1 16072
 box 0 612 3600 9688
 use W_PIX_C_hs  wxc0
-timestamp 1763918262
+timestamp 1742332666
 transform 1 0 10000 0 1 16072
 box 0 612 7120 11168
 use W_PIX_A_davis  wxa1
@@ -202,7 +202,7 @@ timestamp 1736960190
 transform 1 0 21920 0 1 16072
 box 0 612 3600 9688
 use W_PIX_C_hs  wxc1
-timestamp 1763918262
+timestamp 1742332666
 transform 1 0 26120 0 1 16072
 box 0 612 7120 11168
 use W_PIX_A_davis  wxa2
@@ -214,7 +214,7 @@ timestamp 1736960190
 transform 1 0 38040 0 1 16072
 box 0 612 3600 9688
 use W_PIX_C_hs  wxc2
-timestamp 1763918262
+timestamp 1742332666
 transform 1 0 42240 0 1 16072
 box 0 612 7120 11168
 use W_PIX_A_davis  wxa3
@@ -226,7 +226,7 @@ timestamp 1736960190
 transform 1 0 5800 0 1 32536
 box 0 612 3600 9688
 use W_PIX_C_hs  wxc3
-timestamp 1763918262
+timestamp 1742332666
 transform 1 0 10000 0 1 32536
 box 0 612 7120 11168
 use W_PIX_A_davis  wxa4
@@ -238,7 +238,7 @@ timestamp 1736960190
 transform 1 0 21920 0 1 32536
 box 0 612 3600 9688
 use W_PIX_C_hs  wxc4
-timestamp 1763918262
+timestamp 1742332666
 transform 1 0 26120 0 1 32536
 box 0 612 7120 11168
 use W_PIX_A_davis  wxa5
@@ -250,7 +250,7 @@ timestamp 1736960190
 transform 1 0 38040 0 1 32536
 box 0 612 3600 9688
 use W_PIX_C_hs  wxc5
-timestamp 1763918262
+timestamp 1742332666
 transform 1 0 42240 0 1 32536
 box 0 612 7120 11168
 use W_PIX_A_davis  wxa6
@@ -262,7 +262,7 @@ timestamp 1736960190
 transform 1 0 5800 0 1 49000
 box 0 612 3600 9688
 use W_PIX_C_hs  wxc6
-timestamp 1763918262
+timestamp 1742332666
 transform 1 0 10000 0 1 49000
 box 0 612 7120 11168
 use W_PIX_A_davis  wxa7
@@ -274,7 +274,7 @@ timestamp 1736960190
 transform 1 0 21920 0 1 49000
 box 0 612 3600 9688
 use W_PIX_C_hs  wxc7
-timestamp 1763918262
+timestamp 1742332666
 transform 1 0 26120 0 1 49000
 box 0 612 7120 11168
 use W_PIX_A_davis  wxa8
@@ -286,7 +286,7 @@ timestamp 1736960190
 transform 1 0 38040 0 1 49000
 box 0 612 3600 9688
 use W_PIX_C_hs  wxc8
-timestamp 1763918262
+timestamp 1742332666
 transform 1 0 42240 0 1 49000
 box 0 612 7120 11168
 use W_bus  wbus
@@ -294,7 +294,7 @@ timestamp 1778830946
 transform 1 0 0 0 1 0
 box 200 6800 53770 58630
 use W_top  wtop
-timestamp 1755388894
+timestamp 1701494005
 transform 1 0 0 0 1 0
 box 422 62 69138 65010
 use D_ant_diodes  xant

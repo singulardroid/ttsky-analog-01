@@ -194,7 +194,7 @@ timestamp 1795560558
 transform 1 0 6488 0 1 7528
 box -362 -390 362 390
 use W_PIX_C_hs  wiring
-timestamp 1763918262
+timestamp 1742332666
 transform 1 0 0 0 1 0
 box 0 612 7120 11168
 << labels >>

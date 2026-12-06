@@ -246,6 +246,38 @@ def main():
         sub_[sub_ == 0] = BIG
     log = []
     say = lambda m: (print(m), log.append(m))
+    # 2b. KEEP_FROM=<an earlier top.json>: the wires of that run stay as they are, except for the nets named in ONLY,
+    # which are routed again around them. For a change inside one pixel or block (its terminals moved): the rest of
+    # the tile-level wiring is not disturbed. A kept wire that now lies on or beside foreign metal is reported.
+    # The report only catches wires clearly inside the spacing; Magic DRC on the tile (check_tile.py) is the test.
+    # 6 Dec, after pixel C was wired again (its Metal3 moved under 12 event lines that cross the C columns):
+    #   KEEP_FROM=<top.json of the tile before> ONLY=vlog_c0,vlog_c1,vdiff_c0,vdiff_c1,off_a0,off_a4,off_a5,off_a6,off_b2,off_b5,off_c6,off_c7,on_b0,on_b2,on_b6,on_c4
+    # A run without KEEP_FROM routes everything from nothing and, with the present order (FIRST), loses off_b2, off_b7
+    # and xsel/p4_0 on this tile.
+    kept_w, kept_v = {}, {}
+    if os.environ.get("KEEP_FROM"):
+        old = json.load(open(os.environ["KEEP_FROM"]))
+        redo = set(os.environ.get("ONLY", "").split(","))
+        gapc = int(math.ceil(SPC / RES)) - 3          # clearly inside the spacing (the raster rounds outwards)
+        clash = defaultdict(int)
+        for tn, sh in old["wires"].items():
+            if tn in redo or not sh:
+                continue
+            me = idof(tn)
+            for s_ in sh:
+                x1, y1, x2, y2 = cells(tuple(s_[1:]))
+                win = R[s_[0]][max(0, y1 - gapc):y2 + gapc, max(0, x1 - gapc):x2 + gapc]
+                if np.any((win != 0) & (win != me)):
+                    clash[tn] += 1
+            kept_w[tn] = [(s_[0], tuple(s_[1:])) for s_ in sh]
+            kept_v[tn] = [tuple(v_) for v_ in old["vias"].get(tn, [])]
+        for tn, sh in kept_w.items():
+            for lay, r in sh:
+                paint(lay, r, idof(tn))
+            for x, y in kept_v[tn]:
+                vx1, vy1, vx2, vy2 = cells((x - CUTH, y - CUTH, x + CUTH, y + CUTH))
+                V[vy1:vy2, vx1:vx2] = 1
+        say(f"kept {len(kept_w)} nets from {os.environ['KEEP_FROM']}; kept wires beside foreign metal: {dict(clash) or 'none'}")
     say(f"raster {NX} x {NY}, {len(term)} nets with terminals, set-up {time.time() - t0:.0f} s")
 
     # 3. node grid
@@ -373,6 +405,9 @@ def main():
 
     wires = defaultdict(list)                     # net -> [(layer, rect)]
     vias = defaultdict(list)                      # net -> [(x, y)]
+    for tn in kept_w:
+        wires[tn] += kept_w[tn]
+        vias[tn] += kept_v[tn]
 
     own = set()
 
@@ -551,6 +586,9 @@ def main():
         res[tn] = why or "ok"
         if why not in ("nothing to join", "no terminals"):
             say(f"  {tn:12s} {'ok' if why is None else why}  ({time.time() - t1:.1f} s)")
+    if os.environ.get("KEEP_FROM"):                # what the earlier run reported for the nets that were kept
+        for n, v in old["result"].items():
+            res.setdefault(n, v)
     done = [n for n, v in res.items() if v == "ok"]
     bad = {n: v for n, v in res.items() if v not in ("ok", "nothing to join", "no terminals")}
     say(f"routed {len(done)} nets, failed {len(bad)}: {sorted(bad)}; {time.time() - t0:.0f} s")
@@ -597,6 +635,8 @@ def main():
     # 6b. exact same-net gaps (shape edges on 0.01 um, below the raster): bridge FACING pairs closer than the spacing
     nexact = 0
     for tn in list(wires):
+        if tn in kept_w:                       # kept as it was, bridges included
+            continue
         me = idof(tn)
         for lay in LAY:
             mine = sorted({r for l_, r in wires[tn] if l_ == lay})

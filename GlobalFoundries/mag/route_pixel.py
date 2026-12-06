@@ -319,7 +319,7 @@ def build(kind):
         for p, n in zip(plist, best):
             p.net = n
             fixed.setdefault(n, []).append(centre(p.rects))
-    return dict(cell=cell, W=W, pins=pins, obst=obst, ports=ports, rep=rep, devs=devs, viakeep=viakeep)
+    return dict(cell=cell, W=W, pins=pins, obst=obst, ports=ports, rep=rep, devs=devs, viakeep=viakeep, kind=kind)
 
 
 # ------------------------------------------------------------------------------------------------ raster
@@ -417,7 +417,32 @@ MARGIN = 8.0      # um above and below a job's pins that are searched first; the
 AGGRESSORS = ("TX_B", "RST_B", "SEL") if os.environ.get("KEEP", "1") == "1" else ()   # KEEP=0: no keep-apart rule                                                   # frame control
 VICTIMS = ("PD", "VLOG", "VSF", "VDIFF", "vfb", "vint", "vs", ".X", "on_a", "off_a")    # ".X": the amplifier input
 KEEP_SAME, KEEP_OVER = 1.2, 0.3
-COST_KEEP_SAME, COST_KEEP_OVER = 2.5, 1.2        # per step of 0.1 um
+# Pixel C has more nodes that hold a charge or wait for millivolts, and more lines that switch while they do: the
+# auto-zero lines (AZ and its three inverter outputs) switch after the reset switch has opened, so every femtofarad
+# from them to the amplifier input X stays there as charge (10 % of the first wiring, about 0.1 fF net, was the limit
+# in simulation); the photoreceptor nodes PD and VLOG answer a kick with a glitch that the amplifier multiplies by 50;
+# the comparator inputs gon / goff float after the auto-zero. KEEP_PAIRS: kind -> list of (nets, the nets they must
+# keep away from). With all of them (KEEPC=2) no seed settled; KEEPC=1 keeps the pairs that decide.
+_DIG_C = ("AZ", "AZB", "AZi", "AZB2", "EVEN", "EVB", "ON", "OFF", "onx", "offx", "on_b", "tbon", "tboff", "RST",
+          "RST_B", "TX_B", "SEL")
+_AZ_C = ("AZ", "AZB", "AZi", "AZB2")
+KEEPC = os.environ.get("KEEPC", "5")     # 5: the set the committed wiring of C was made with; 1, 3, 4: smaller sets that were tried; 2: every line; 0: none
+KEEP_PAIRS = {"0": {},
+              "1": {"C": [(("X", "PD"), _AZ_C), (("VLOG",), _AZ_C + ("ON", "onx", "OFF"))]},
+              "3": {"C": [(("X", "PD", "VLOG"), _AZ_C + ("ON", "OFF", "onx", "offx", "on_b", "EVB", "EVEN"))]},
+              "4": {"C": [(("X", "PD", "VLOG"), _AZ_C + ("ON", "OFF", "onx", "offx", "on_b", "EVB", "EVEN")),
+                          (("X",), ("gon", "goff")), (("PD", "VLOG"), ("tbon", "tboff"))]},
+              "5": {"C": [(("X", "PD", "VLOG"), _AZ_C + ("ON", "OFF", "onx", "offx", "on_b", "EVB", "EVEN", "tbon", "tboff", "RST")),
+                          (("gon",), _AZ_C + ("EVB", "EVEN", "ON", "OFF", "offx", "on_b", "tboff", "RST", "SEL", "RST_B", "TX_B")),
+                          (("goff",), _AZ_C + ("EVB", "EVEN", "ON", "OFF", "onx", "on_b", "tbon", "RST", "SEL", "RST_B", "TX_B")),
+                          (("X",), ("gon", "goff"))]},
+              "2": {"C": [(("PD", "VLOG", "vfb", "X"), _DIG_C),
+                          (("gon",), tuple(n for n in _DIG_C if n not in ("tbon", "RST"))),
+                          (("goff",), tuple(n for n in _DIG_C if n not in ("tboff", "RST")))]}}[KEEPC]
+COST_KEEP_SAME, COST_KEEP_OVER = float(os.environ.get("COST_KEEP", 2.5)), 1.2        # per step of 0.1 um
+POLISH = int(os.environ.get("POLISH", 0))      # rounds of the polishing pass (see polish()); 0 = none
+POLISH_MULT = float(os.environ.get("POLISH_MULT", 6.0))
+RETRY = int(os.environ.get("RETRY", 2))        # further rounds for jobs that were given up in the first one
 BUDGET = int(os.environ.get("BUDGET", 60))       # exchanges (a blocked job displacing others) before an attempt is dropped
 SEEDS = {"A": 6, "B": 0, "C": 0}   # kind -> seed that is known to settle for the committed placement (found by a run without it)
 FEW = 4           # contact strips with at most this many via positions along them get one reserved position
@@ -449,13 +474,24 @@ class Router:
         agg = [n for n in nets if n in AGGRESSORS]
         vic = [n for n in nets if is_v(n)]
         self.enemy = {}                    # net -> lookup table over net ids: True for the nets it must keep away from
+        foes = {}
         for mine, others in ((agg, vic), (vic, agg)):
             for n in mine:
+                foes.setdefault(n, set()).update(others)
+        for mine, others in KEEP_PAIRS.get(P.get("kind"), []):
+            for a in mine:
+                for b in others:
+                    if a in self.nid and b in self.nid:
+                        foes.setdefault(a, set()).add(b)
+                        foes.setdefault(b, set()).add(a)
+        self.foes = foes
+        for n, others in foes.items():
+            if others:
                 lut = np.zeros(4096, bool)
                 lut[[self.nid[o] for o in others]] = True
-                if others:
-                    self.enemy[n] = lut
+                self.enemy[n] = lut
         self.keep_sum = 0.0
+        self.keep_mult = 1.0
         self.coords()
         self.hist = np.zeros(2 * self.NN, np.float32)
         self.pathbuf = np.zeros(2 * self.NN, np.int32)
@@ -671,29 +707,33 @@ class Router:
         return out.ravel()
 
     def keep_score(self):
-        """how much frame-control metal lies close to event-path metal in the present wiring (um^2 of control-wire
-        metal on Metal2/3 within KEEP_SAME um of event-path metal on the same layer, plus the area directly above or
-        below it). 0 = fully apart. Used to compare wirings."""
+        """how much metal of nets that must keep apart lies close to each other in the present wiring (um^2 of Metal2/3
+        of a net within KEEP_SAME um of metal of one of its opposite nets on the same layer, plus the area directly
+        above or below it; every pair counted from both sides, halved). 0 = fully apart. Used to compare wirings."""
         g = self.g
-        la, lv = np.zeros(4096, bool), np.zeros(4096, bool)
-        for n, i in self.nid.items():
-            if n in AGGRESSORS:
-                la[i] = True
-            elif n in self.enemy:
-                lv[i] = True
-        if not la.any() or not lv.any():
+        if not self.enemy:
             return 0.0
         k = int(round(KEEP_SAME / R))
         score = 0.0
-        masks = {lay: (la[g.netof[g.occ[lay]]], lv[g.netof[g.occ[lay]]]) for lay in range(4)}
-        for lay in (1, 2):
-            a, v = masks[lay]
-            if a.any() and v.any():
-                score += float((a & (wsum(v, -k, k + 1) > 0)).sum()) * R * R
-            for other in (lay - 1, lay + 1):
-                if a.any() and masks[other][1].any():
-                    score += float((a & masks[other][1]).sum()) * R * R
-        return round(score, 3)
+        ids = {lay: g.netof[g.occ[lay]] for lay in range(4)}
+        for n, lut in self.enemy.items():
+            i = self.nid[n]
+            for lay in (1, 2):
+                a = ids[lay] == i
+                if not a.any():
+                    continue
+                jj, ii = np.nonzero(a.any(1))[0], np.nonzero(a.any(0))[0]
+                j0, j1 = max(0, jj[0] - k), min(a.shape[0], jj[-1] + k + 1)      # only the part of the raster the net is in
+                i0, i1 = max(0, ii[0] - k), min(a.shape[1], ii[-1] + k + 1)
+                a = a[j0:j1, i0:i1]
+                f = lut[ids[lay][j0:j1, i0:i1]]
+                if f.any():
+                    score += float((a & (wsum(f, -k, k + 1) > 0)).sum()) * R * R
+                for other in (lay - 1, lay + 1):
+                    f = lut[ids[other][j0:j1, i0:i1]]
+                    if f.any():
+                        score += float((a & f).sum()) * R * R
+        return round(score / 2, 3)
 
     def cost_for(self, net):
         c = self.hist + self.zone
@@ -870,6 +910,8 @@ class Router:
         cost = self.cost_for(net)
         kc = self.keep_cost(net, rows)
         if kc is not None:
+            if self.keep_mult != 1.0:
+                kc = kc * self.keep_mult
             cost += kc
         vcost = np.zeros(NN, np.float32)
         self.contested = []
@@ -1056,10 +1098,31 @@ def merge_segments(shapes):
     return list(dict.fromkeys((lay, tuple(round(v, 3) for v in r)) for lay, r in out))
 
 
-def run(kind, log=print, first=None, attempts=20):
+# Settings a kind was routed with, where they differ from the defaults (the environment still wins). Pixel C: the
+# first pass only has to get through (low keep-apart cost), the polishing pass then pulls the pairs apart.
+KIND_SET = {"C": dict(COST_KEEP=1.0, POLISH=4, POLISH_MULT=10.0, BUDGET=150)} if KEEPC == "5" else {}
+
+
+def kind_settings(kind):
+    global COST_KEEP_SAME, POLISH, POLISH_MULT, BUDGET
+    for k, v in KIND_SET.get(kind, {}).items():
+        if k in os.environ:
+            continue
+        if k == "COST_KEEP":
+            COST_KEEP_SAME = v
+        elif k == "POLISH":
+            POLISH = v
+        elif k == "POLISH_MULT":
+            POLISH_MULT = v
+        elif k == "BUDGET":
+            BUDGET = v
+
+
+def run(kind, log=print, first=None, attempts=None):
     """routes one pixel kind. first: seed to start with (default: SEED from the environment, else SEEDS[kind]);
     attempts: how many seeds in a row to try"""
     t0 = time.time()
+    kind_settings(kind)
     P = build(kind)
     rt = Router(P)
     bynet = {}
@@ -1110,6 +1173,7 @@ def run(kind, log=print, first=None, attempts=20):
     nrip, dead = 0, []
     if first is None:
         first = int(os.environ.get("SEED", SEEDS.get(kind, 0)))
+    attempts = int(os.environ.get("ATTEMPTS", 20)) if attempts is None else attempts
     for pas in range(attempts):
         seed = first + pas
         rng = random.Random(seed)
@@ -1120,53 +1184,89 @@ def run(kind, log=print, first=None, attempts=20):
         queue = sorted(order, key=lambda j: -trouble[j])
         rips, dead, seen = {}, [], {}
         budget, used = BUDGET, 0
-        while queue and used <= budget:
-            n = queue.pop(0)
-            ok, sh, vi, why = rt.route(n)
-            if ok:
-                rt.commit(n, sh, vi)
-                continue
-            rt.unroute(n)
-            ok, sh, vi, why2 = rt.route(n, soft=True)
-            if not ok:
-                dead.append(n)
-                trouble[n] += 8
-                log(f"  {n}: cannot be routed ({why}; trial: {why2})")
-                continue
-            vic = rt.victims(n, sh, vi)
-            key = (n, tuple(sorted(vic)))
-            seen[key] = seen.get(key, 0) + 1
-            rt.bump(rt.contested)
-            if seen[key] > 6 or not vic:           # the same nets keep throwing each other out
-                dead.append(n)
-                trouble[n] += 8
-                for v in vic:
-                    trouble[v] += 4
-                log(f"  {n}: gives up at {why} (in the way: {sorted(vic)})")
-                continue
-            for v in vic:
-                rt.unroute(v)
-                rips[v] = rips.get(v, 0) + 1
-                trouble[v] += 1
-            trouble[n] += 2
-            nrip += 1
-            used += 1
-            ok2, sh2, vi2, why3 = rt.route(n)
-            if ok2:
-                rt.commit(n, sh2, vi2)
-            else:
+        for rnd in range(RETRY + 1):       # jobs that were given up get another go once the rest has settled
+            while queue and used <= budget:
+                n = queue.pop(0)
+                ok, sh, vi, why = rt.route(n)
+                if ok:
+                    rt.commit(n, sh, vi)
+                    continue
                 rt.unroute(n)
-                dead.append(n)
-            log(f"  {n}: blocked at {why}; took out {sorted(vic)}" + ("" if ok2 else f"; still blocked at {why3}"))
-            queue = sorted(sorted(vic), key=lambda v: (-rips[v], rng.random())) + queue
+                ok, sh, vi, why2 = rt.route(n, soft=True)
+                if not ok:
+                    dead.append(n)
+                    trouble[n] += 8
+                    log(f"  {n}: cannot be routed ({why}; trial: {why2})")
+                    continue
+                vic = rt.victims(n, sh, vi)
+                key = (n, tuple(sorted(vic)))
+                seen[key] = seen.get(key, 0) + 1
+                rt.bump(rt.contested)
+                if seen[key] > 6 or not vic:           # the same nets keep throwing each other out
+                    dead.append(n)
+                    trouble[n] += 8
+                    for v in vic:
+                        trouble[v] += 4
+                    log(f"  {n}: gives up at {why} (in the way: {sorted(vic)})")
+                    continue
+                for v in vic:
+                    rt.unroute(v)
+                    rips[v] = rips.get(v, 0) + 1
+                    trouble[v] += 1
+                trouble[n] += 2
+                nrip += 1
+                used += 1
+                ok2, sh2, vi2, why3 = rt.route(n)
+                if ok2:
+                    rt.commit(n, sh2, vi2)
+                else:
+                    rt.unroute(n)
+                    dead.append(n)
+                log(f"  {n}: blocked at {why}; took out {sorted(vic)}" + ("" if ok2 else f"; still blocked at {why3}"))
+                queue = sorted(sorted(vic), key=lambda v: (-rips[v], rng.random())) + queue
+            left = [j for j in order if j not in rt.wires]
+            if not left or used > budget:
+                break
+            if rnd < RETRY:
+                log(f"  round {rnd + 2}: {len(left)} left, trying them again")
+                queue, seen, dead = list(left), {}, []
         left = [j for j in order if j not in rt.wires]
         log(f"  seed {seed}: {len(order) - len(left)} of {len(order)} jobs routed, {used} exchanges" + (f", {len(left)} left" if left else ""))
         dead = left
         if not left:
+            polish(rt, order, log)
             break
     log(f"{kind}: {total - len(dead)} of {total} jobs routed with seed {seed} ({used} exchanges), {time.time() - t0:.0f} s in all, failed: {dead}")
     rt.stats = dict(jobs=total, seed=seed, rip_ups=used, grid=[rt.NX, rt.NY], keep_score=rt.keep_score())
     return P, rt, dead
+
+
+def polish(rt, order, log=print):
+    """after a complete wiring: every job of a net with keep-apart partners is taken out and routed again with the
+    keep-apart cost multiplied (POLISH_MULT), everything else staying where it is; POLISH rounds. A job that finds no
+    way like that goes back exactly as it was. The first pass has to trade distance against getting through at all;
+    this one only moves what can move."""
+    if not POLISH or not rt.enemy:
+        return
+    jobs = [j for j in order if rt.jobnet[j] in rt.enemy and j in rt.wires]
+    log(f"  polish: {len(jobs)} jobs, keep-apart score {rt.keep_score():.2f}")
+    for it in range(POLISH):
+        moved = 0
+        for j in jobs:
+            old = (list(rt.wires[j]), list(rt.viasout.get(j, [])))
+            rt.unroute(j)
+            rt.keep_mult = POLISH_MULT
+            ok, sh, vi, why = rt.route(j)
+            rt.keep_mult = 1.0
+            if ok:
+                rt.commit(j, sh, vi)
+                moved += (rt.wires[j], rt.viasout[j]) != old
+            else:
+                rt.unroute(j)
+                rt.commit(j, old[0], old[1])
+        log(f"  polish round {it + 1}: {moved} jobs changed, keep-apart score {rt.keep_score():.2f}")
+        if not moved:
+            break
 
 
 def attempt(args):
@@ -1301,7 +1401,13 @@ def close_notches(rt, net):
 
 LNAME = {0: "metal1", 1: "metal2", 2: "metal3", 3: "metal4"}
 # Same-net corner gaps that close_notches() does not see (diagonal), found by check_pixel.py: kind -> [(layer, rect, net)]
-PATCH = {"C": [(1, (9.91, 24.52, 10.81, 25.29), "VDB")]}     # seed 0: two VDB pads 0.14 um apart on the diagonal
+# For the wiring of C made with KEEPC=5 (seed 0): two Metal2 steps of VSS between a via pad and a notch fill (one block over both), and the balancing stub: a
+# finger of AZi beside the amplifier input X. The auto-zero lines switch after the reset switch has opened, so what
+# they couple into X stays there as charge; AZB (rising) had 0.39 fF to X against 0.23 fF from AZ and AZi (falling),
+# and the pixel fired at every enable. The stub adds about 0.25 fF on the falling side (0.1 fF per um of its length).
+PATCH = {"5": {"C": [(1, (0.91, 38.11, 1.57, 39.1), "VSS"),
+                     (1, (17.65, 38.97, 20.23, 39.25), "AZi"), (1, (18.88, 39.25, 19.16, 39.96), "AZi")]},
+         "0": {"C": [(1, (9.91, 24.52, 10.81, 25.29), "VDB")]}}.get(KEEPC, {})     # "0": first wiring of C, two VDB pads 0.14 um apart on the diagonal
 
 
 def write_wiring(P, rt, kind, dead=()):

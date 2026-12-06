@@ -23,7 +23,7 @@ fraction, and an **OFF** event when it gets darker.
 |---|---|---|---|
 | A (A0–A8) | DAVIS | event pixel plus a 4T global-shutter frame (APS) readout on the same photodiode | about 20 % |
 | B (B0–B8) | DVS | the classic event-only pixel: pixel A without the frame readout | about 20 % |
-| C (C0–C8) | high-sensitivity DAVIS | amplifier gain 50, auto-zeroed comparators, thresholds set by capacitors | about 4–5 % in the schematic; about 5 % ON and 13 % OFF in the layout (see the known limits) |
+| C (C0–C8) | high-sensitivity DAVIS | amplifier gain 50, auto-zeroed comparators, thresholds set by capacitors | about 4–5 % in the schematic; about 6 % ON and 11 % OFF in the layout (see the known limits) |
 
 Each pixel has:
 
@@ -86,14 +86,16 @@ of A and B, which the chip cannot do.
 - **Pixel A can give false events during a frame exposure.** In the simulation of the extracted layout, pixel A
   gave 2 events in constant light while RST_B and TX_B were pulsed. For event measurements keep the APS in reset.
 - **One global reset.** Events that arrive in other pixels while RST is high are lost.
-- **Pixel C does not work with the control order it was designed for.** In the simulation of the extracted
-  layout, the control lines couple into the floating nodes of the pixel (AZ into the amplifier input and into the
-  photoreceptor output). With RST released first, AZ 3 µs later and EVEN 2 µs after that, the pixel gives an OFF
-  event at every enable. It works when the board releases AZ first, then RST, then EVEN, with fast edges and long
-  holds (see "How to test"): one ON and one OFF event for a ±50 % step and no false events, at 1 nA and at 100 pA.
-  The price is a wider OFF threshold (about 13 % instead of 5 %), an amplifier gain of 27.7 dB instead of 30 dB,
-  and a pixel that is blind for a few hundred microseconds after every event. This was simulated at the typical
-  corner only, without wire resistance.
+- **Pixel C works in its designed control order only with a narrow margin.** In the first layout the control
+  lines coupled into the floating nodes of the pixel and it gave an OFF event at every enable. The pixel was wired
+  again with these lines kept apart (AZB into the amplifier input 1.63 fF → 0.38 fF, AZ into the photoreceptor
+  output 1.82 fF → 0.18 fF). In the simulation of the extracted layout the designed order (RST released first, AZ
+  3 µs later, EVEN 2 µs after that) now works at 1 nA: quiet in constant light, 2 ON and 1 OFF events for a ±50 %
+  step, thresholds about 6 % ON and 11 % OFF. The margin is small: 10 % more coupling on one wire brings the false
+  events back, and at 100 pA the pixel gives a few false events in the first 110 µs after start-up. If it misbehaves
+  on silicon, use the other order (AZ released first, then RST, then EVEN, see "How to test"), which works at 1 nA
+  and at 100 pA in simulation. The photoreceptor bandwidth is about 16 kHz instead of 40 kHz in the schematic, the
+  amplifier gain 27.8 dB instead of 30 dB. Typical corner only, without wire resistance.
 - Four antenna diodes (bare n+ diffusion to substrate) sit on RST, RST_B, TX_B and SEL. They add about 1.3 µm² of
   junction to each of these inputs and nothing else.
 - All three pixels were simulated from the extracted layout at the typical corner. Corners, temperature and
@@ -121,17 +123,16 @@ Events, arrays A and B:
 
 Events, array C:
 
-1. Set VON to about 0.5 V and VOFF to about 2.0 V (photocurrent near 1 nA per pixel). At about 100 pA use
-   VON 1.0 V and VOFF 2.5 V; with VON 0.5 V the pixel oscillates there.
-2. Choose group 4, 5 or 6. While C is tested, ignore the outputs of arrays A and B.
-3. After every event raise RST and `uio[6]` (AZ) and lower `uio[7]` (EVEN), then release them in this order:
-   AZ first, RST second, EVEN last. At 1 nA: lower AZ after 50 µs, lower RST after 200 µs, raise EVEN 120 µs after
-   RST fell. At 100 pA: 0.3 ms, 2.5 ms and 2 ms. Events appear only while EVEN is high.
-4. Drive RST with a fast edge (faster than 100 ns). A slow RST edge shifts the amplifier output by about 0.1 V and
-   the pixel fires on its own.
-5. Raise and lower STEP as for A and B. One +50 % step should give one ON event, the step back one OFF event.
-6. The order the pixel was designed for (RST first, AZ 3 µs later, EVEN 2 µs after that, VON 0.32 V, VOFF 0.5 V)
-   gives an OFF event at every enable in the layout simulation. It is worth trying on silicon as a comparison.
+1. Choose group 4, 5 or 6. While C is tested, ignore the outputs of arrays A and B.
+2. Designed order first: set VON to about 0.32 V and VOFF to about 0.5 V. After every event pulse RST high for
+   10 µs with `uio[6]` (AZ) high and `uio[7]` (EVEN) low; lower RST; lower AZ about 3 µs later; raise EVEN about
+   2 µs after that. Events appear only while EVEN is high.
+3. Raise and lower STEP as for A and B. One +50 % step should give one or two ON events, the step back one OFF event.
+4. If the pixel fires on its own, switch to the other order: after every event raise RST and AZ and lower EVEN,
+   then release AZ first, RST second, EVEN last. Start with VON 0.5 V and VOFF 2.0 V and holds of 50 µs (AZ),
+   200 µs (RST) and 120 µs (EVEN after RST fell) at 1 nA; at 100 pA use 0.3 ms, 2.5 ms and 2 ms. In this order the
+   ON threshold at VON 0.5 V is wide (about 16 %); trim VON per chip.
+5. Drive RST with a fast edge (faster than 100 ns) in both orders.
 
 Analog monitor:
 
